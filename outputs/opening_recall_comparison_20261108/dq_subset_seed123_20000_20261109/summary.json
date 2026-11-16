@@ -1,0 +1,32 @@
+{
+  "schema_version": "opening-benchmark.dq-subset.v1",
+  "seed": 123,
+  "selection_rule": "ascending SHA256 of 123, role, and complete pano identity; sample only valid raw labels and existing image files",
+  "roles": {
+    "fit": {
+      "source_sha256": "71f16987e40a87d5c714d89d20eb2d09d5bf92fdcdb01161e14d6e57ed2b3a9f",
+      "eligible_images": 54033,
+      "excluded": {
+        "source_issues": 1
+      },
+      "selected_images": 20000,
+      "selected_houses": 1260,
+      "images_with_doors": 17841,
+      "door_instances": 33546,
+      "selected_sha256": "0b5f3e47dfb28b74975d963f5f5fa76feb9ac072ab1a23fee1552ea7640cd248"
+    },
+    "selection": {
+      "source_sha256": "26430674f1ceecbe7dc38b85bdbc091743bc661451982d45f176eb1830463612",
+      "eligible_images": 3364,
+      "excluded": {},
+      "selected_images": 500,
+      "selected_houses": 77,
+      "images_with_doors": 440,
+      "door_instances": 861,
+      "selected_sha256": "2f7884e6f3aa3a8dfbd0be371d2e0126238c63cd454b659a4c7fb581c5425125"
+    }
+  },
+  "test_data_read": false,
+  "note": "original annotations are unreviewed; not a 500-image test set",
+  "protocol_sha256": "b6c1aecf607e3db8b1692c45fdd42a0cfc244f8eaa9c38db3b863b746eccc5ad"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "opening-benchmark.door-batch-statement.v1",
+  "status": "development_batch_statement_not_independent_per_instance_state_audit",
+  "reviewer": "srk",
+  "recorded_at_utc": "2026-11-08T13:48:24.150879+00:00",
+  "user_statement": "我统计的都是打开的门，正常的图片也是打开的门，先不管这个问题了",
+  "interpretation": "previously confirmed visible doors treated as open; two explicitly described closed doors stay closed; unreviewed/unknown items unchanged",
+  "door_state_source": "reviewer_batch_statement",
+  "changed_instance_count": 45,
+  "confirmed_visible_door_state_counts": {
+    "open": 45,
+    "closed": 2
+  },
+  "reviewed_images": 24,
+  "unreviewed_images": 8,
+  "source_labels_sha256": "d5dc83f958dd532bad0e21ba8bbdec0d6c15fcd18849d1531810b66a7af034e3",
+  "labels_sha256": "582451848deeec087b107a40c1829a86a43f089e87eef9b5ae6f4b239c248d26",
+  "changes_sha256": "bb39693a806383dce0b6f5e53b68a8d5e36849b1a8aaf80f9137889c12a5f132",
+  "limitations": [
+    "batch user confirmation, not new instance-by-instance state review",
+    "development houses only; not an independent test sample",
+    "no state assumed for unreviewed or unconfirmed instances"
+  ],
+  "no_training_or_performance_evaluation": true
+}

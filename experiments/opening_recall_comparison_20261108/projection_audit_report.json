@@ -1,0 +1,16 @@
+{
+  "schema_version": "opening-benchmark.projection-audit.v1",
+  "status": "passed",
+  "instances_checked": 118,
+  "max_circular_u_error": 1.1102230246251565e-16,
+  "max_v_error": 1.6653345369377348e-16,
+  "official_pixel_divisors": [
+    1023,
+    511
+  ],
+  "canonical_coordinate": "continuous_longitude_turns",
+  "labels_sha256": "641fb2fff36b40bff4b917253f228a2012a94e379dd3fa7a2bcefac906bd6cb1",
+  "official_transform_sha256": "cdb4a6555392e50e5f1c801fa42fabfeda731ffd756ef095f46ebd35d6b195c0",
+  "import_compatibility": "temporary np.float=float for legacy type annotations",
+  "scope": "geometric coordinate agreement only; visibility, annotation correctness and predictions not evaluated"
+}

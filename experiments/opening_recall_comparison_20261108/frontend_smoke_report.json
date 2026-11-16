@@ -1,0 +1,35 @@
+{
+  "schema_version": "opening-benchmark.frontend-smoke.v1",
+  "status": "passed",
+  "diagnostic_only": true,
+  "image_count": 1,
+  "pano_id": "0002/panos/floor_01_partial_room_23_pano_43.jpg",
+  "image_sha256": "efa03310ea986c01de182d25877568b57bd127e422bc745a3bb11f83f2b756f9",
+  "cache_index_sha256": "bb384614e844e030f14e93bdf84082e76ad87939da1b005232de33dc4ef0ee2e",
+  "feature_sha256": "b390094bd6070e06382c60dc38ed3ac1f49feac6a855b1ef82f5e0887b9ce1fa",
+  "backbone_checkpoint_sha256": "377b84d120b28aaf4538cd867cd59f1caee165ca1e5e427e3d3b6d7b8d400f98",
+  "branch_order": "extended_first",
+  "ground_truth_read": false,
+  "array_shapes": {
+    "feature_1d": [
+      256,
+      512
+    ],
+    "feature_2d": [
+      1024,
+      16,
+      64
+    ],
+    "depth_enclosed": [
+      256
+    ],
+    "depth_extended": [
+      256
+    ],
+    "ratio": [
+      1
+    ]
+  },
+  "all_finite": true,
+  "limitation": "Historical layout checkpoint exposure unknown; functional interface check only, not accuracy or performance."
+}

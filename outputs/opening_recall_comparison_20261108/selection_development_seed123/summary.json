@@ -1,0 +1,36 @@
+{
+  "schema_version": "opening-benchmark.selection-dev.v1",
+  "status": "prepared_not_reviewed",
+  "role": "selection",
+  "seed": 123,
+  "source_label_sha256": "26430674f1ceecbe7dc38b85bdbc091743bc661451982d45f176eb1830463612",
+  "source_image_count": 3364,
+  "eligible_by_file_existence": 3364,
+  "excluded_by_file_existence": {},
+  "selected_images": 32,
+  "selected_houses": 8,
+  "selected_pairs": 25,
+  "review": {
+    "images": 32,
+    "prediction_blind": true,
+    "index": "index.html"
+  },
+  "door_state_source": "unreviewed_unknown; reviewer global normal-open statement not applied per instance",
+  "training_labels_ready": false,
+  "formal_performance_evaluated": false,
+  "note": "Selection/model-selection houses, not calibration or test; file existence checked before model outcomes.",
+  "artifacts_sha256": {
+    "inputs.jsonl": "2adb091533754b397aec98e127ab54da47998bc29232f92c67dcad0089437de1",
+    "labels.unreviewed.jsonl": "ad0185f4030c7a7ffb7be161e7907975cbfbe2026e8a7a0e63495928ce09a249",
+    "pairs.inputs.jsonl": "f877275278d7d7c00890f9b2a927a7f26d8031f9a455bae658202eb96f6a2058",
+    "pair_labels.template.jsonl": "f533a08a631d7d689a8abb3ae6e55250367bb1cb5253639d1c2998a3137c1ccb"
+  },
+  "salve_conversion": {
+    "prediction_records": 32,
+    "status_counts": {
+      "ok": 32
+    },
+    "sha256": "e577aa32fceec265f94fdac13e93b957ebd5a7482784ac1fb1c12eaab08c77de",
+    "interpretation": "file/schema conversion only; no performance evaluated"
+  }
+}

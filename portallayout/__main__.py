@@ -17,6 +17,7 @@ COMMANDS = {
         "encode": ("tools/encode_floor_openings.py", "Encode opening representations"),
         "pairs": ("tools/run_opening_pairs.py", "Build labels, train, match, or calibrate pairs"),
         "report": ("tools/report_opening_matches.py", "Offline matching diagnostics"),
+        "benchmark": ("tools/opening_benchmark.py", "Prepare and run the opening comparison"),
     },
     "floor": {
         "run": ("tools/run_floor_layout.py", "Prepare, train, calibrate, infer, or evaluate floors"),

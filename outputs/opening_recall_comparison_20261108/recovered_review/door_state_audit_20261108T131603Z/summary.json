@@ -1,0 +1,22 @@
+{
+  "schema_version": "opening-benchmark.door-state-audit.v1",
+  "status": "door_state_incomplete_do_not_use_as_open_door_ground_truth",
+  "reviewed_view_door_instances": 47,
+  "door_state_counts": {
+    "unknown": 45,
+    "closed": 2
+  },
+  "known_closed_source": "reviewer explicitly clarified two doors are closed; per-view instances",
+  "other_door_state_interpretation": "unknown; confirmed visible does not establish open or closed",
+  "opening_category_note": "not a door-open-state label; physical visibility and cross-room usefulness require separate review",
+  "existing_implementation": "confirmed visible door and opening instances are positives regardless of door state",
+  "zind_geometry_limitation": "official README states complete and visible geometry do not extend through doors because open/closed state is not recorded",
+  "formal_open_door_evaluation_ready": false,
+  "formal_open_door_training_ready": false,
+  "source_label_sha256": "abe12c26de2c084bbd32dcc47d5488b76f1b4da2b8b7fa6637108fc2231385d9",
+  "source_closed_door_clarifications_sha256": "7bcfc903d7b20be31fbf82d43ce35a51bcd9bf05c65c4d7fe78f0d2cc298e125",
+  "source_zind_readme_path": "/home/feixia/pythonProject/AAAsrk/zind/README.md",
+  "source_zind_readme_sha256": "78aa6d7f12c42a3bd7dc9c8c5e41e2fadf9fb824fde5600943b9761a664a9dc9",
+  "ledger_sha256": "602928dd88198bf67eb9e7a7235de22e9391e0982505574addc31701c927328a",
+  "caution": "counts per viewed image, not unique physical doors; no changes made to reviewed labels"
+}
