@@ -1,0 +1,31 @@
+{
+  "schema_version": "opening-benchmark.dq-preflight.v1",
+  "status": "passed",
+  "synthetic_only": true,
+  "real_images_used": false,
+  "optimizer_updates": 0,
+  "input_shape": [
+    1,
+    3,
+    512,
+    1024
+  ],
+  "logits_shape": [
+    1,
+    1,
+    1024
+  ],
+  "boxes_shape": [
+    1,
+    5,
+    1024
+  ],
+  "device": "cuda",
+  "dtype": "float32",
+  "torch_version": "1.12.0",
+  "torch_cuda_version": "11.3",
+  "gpu_name": "NVIDIA GeForce RTX 4060 Ti",
+  "peak_allocated_mib": 1689.6,
+  "upstream_model_sha256": "b3d01cf9310cc86f2fad020f520a0b41705d0c335f693a0772835d9dae28ef78",
+  "limitation": "synthetic gradient check excludes optimizer state and does not measure real training time or memory"
+}

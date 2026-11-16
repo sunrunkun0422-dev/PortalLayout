@@ -1,0 +1,40 @@
+{
+  "schema_version": "opening-benchmark.development.v1",
+  "status": "prepared_not_reviewed",
+  "seed": 123,
+  "selected_images": 32,
+  "selected_houses": 8,
+  "source_cohort_images": 1842,
+  "source_cohort_sha256": "41d39e371aa516144384452c207707bff025b36401550cc72177ab25e15383f6",
+  "source_floor_manifests_fingerprint": "c6f019c0bef17ffa32cdcb582e3e8cfd7ae826f57cc0222d9ff1760710ce4fe6",
+  "source_annotation_sha256": {
+    "0002": "1b270a9c02548c5cd8ec8393ec959034a37081c2612662ef70c9c4305accbba0",
+    "0652": "c338eff7ebafce472c98f124834b90e267f20b6062672363da24de664745ceca",
+    "0061": "36293b7fb2536f2370a06fcc883eb73c5b8556b84767201596a94a7d7e780eed",
+    "0423": "5d4c7cbbb73205da9f144620002f4696fdc78f855135b2a6e27f84e7848c7ba9",
+    "0476": "b53f28d1b901dbda01f4c58edc64ba941554b68c34eb3fb63cab682592936868",
+    "1484": "0fd64ab90ed3f4b0fee9b1392b9de2bccbb9217945327f2bb726c58632d22a36",
+    "1264": "589c8d592c6965c59d089abba7d79ed9656d3e3a6a5b76c7000865df84b86d33",
+    "1018": "92d05af0a74504c77636e15f452150766f54e5d1424ed6c8ff5602f114c0fb8b"
+  },
+  "raw_annotation_instances_unreviewed": {
+    "door": 49,
+    "opening": 38,
+    "window": 31
+  },
+  "review": {
+    "images": 32,
+    "prediction_blind": true,
+    "index": "index.html"
+  },
+  "public_image_pairs": 48,
+  "pair_relations": "unreviewed_unknown",
+  "artifacts_sha256": {
+    "inputs.jsonl": "e43bfdc8696ec69d2db2f3bb19a12315e1261a398328b7bdb51c415462e848f0",
+    "labels.unreviewed.jsonl": "641fb2fff36b40bff4b917253f228a2012a94e379dd3fa7a2bcefac906bd6cb1",
+    "pairs.inputs.jsonl": "61d64dd3d2a2f5f626c9c2669dbbbfcb05f53a3ec703de78ea81f4e626e9f594",
+    "pair_review_template.jsonl": "b5386b2c88782fb70ab840859a2ee9f78309af78c40bc23a4f64c9e2b5a33b31"
+  },
+  "unreviewed_empty_is_confirmed_negative": false,
+  "formal_performance_evaluated": false
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "opening-benchmark.review-recovery-import.v1",
+  "status": "partially_imported",
+  "imported_at_utc": "2026-11-08T13:03:45.353258+00:00",
+  "reviewer": "srk",
+  "source_browser_snapshot_sha256": "9dd8ea6509423ffcf8f06fe33983712670c26cd05defbce116e20848a0fae8c6",
+  "source_labels_sha256": "641fb2fff36b40bff4b917253f228a2012a94e379dd3fa7a2bcefac906bd6cb1",
+  "explicit_user_confirmation": "68 instances marked confirmed with previously unknown visibility are visible",
+  "visibility_confirmations": 68,
+  "imported_images": 22,
+  "blocked_images": 2,
+  "untouched_unreviewed_images": 10,
+  "fully_complete_images": 1,
+  "imported_instance_status_counts": {
+    "confirmed": 72,
+    "rejected": 4,
+    "unknown": 4
+  },
+  "imported_confirmed_categories": {
+    "door": 42,
+    "opening": 11,
+    "window": 19
+  },
+  "blocked_pano_ids": [
+    "0476/panos/floor_01_partial_room_21_pano_6.jpg",
+    "0002/panos/floor_01_partial_room_04_pano_53.jpg"
+  ],
+  "reviewed_at_semantics": "visibility confirmation and import time; original browser review time not recorded",
+  "source_browser_modified": false,
+  "formal_training_or_evaluation_performed": false,
+  "artifacts": {
+    "reviews.recovered.jsonl": "2b6efe3b97a4288230b2e052fbbc924c3605e20e9533b91d199ee074dda09636",
+    "labels.reviewed.jsonl": "b75c6faea7377ec5f4581e1d19ea482cab206660a1cb1b701e0097d7ef791569",
+    "blocked_conflicts.jsonl": "b9a6a1ae52a9023efcd38f818768017ef1f6dce9b7d576afa9f13777b1adebfb",
+    "explicit_visibility_confirmations.jsonl": "6bdc03da6a65c94379ab1cbfa6a8b3f6bcfd3ac3fb9eaac81a52ae026abfec7a"
+  }
+}

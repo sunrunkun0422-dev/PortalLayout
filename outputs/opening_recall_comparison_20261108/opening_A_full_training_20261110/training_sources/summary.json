@@ -1,0 +1,22 @@
+{
+  "schema_version": "opening-benchmark.raw-head-training-inputs.v1",
+  "cache_index_sha256": "e60155fca68ac59510130c297bda9ce8e2da552463cb0bc875dffd9a876839d7",
+  "roles": {
+    "fit": {
+      "source_sha256": "86ba35eb5b129bc0661a64d47d26973199521b3f529e94ec52a872c3803f99e1",
+      "selected_sha256": "86ba35eb5b129bc0661a64d47d26973199521b3f529e94ec52a872c3803f99e1",
+      "source_images": 54033,
+      "included_images": 54033,
+      "houses": 1260,
+      "skipped": []
+    },
+    "selection": {
+      "source_sha256": "2f7884e6f3aa3a8dfbd0be371d2e0126238c63cd454b659a4c7fb581c5425125",
+      "selected_sha256": "2f7884e6f3aa3a8dfbd0be371d2e0126238c63cd454b659a4c7fb581c5425125",
+      "source_images": 500,
+      "included_images": 500,
+      "houses": 77,
+      "skipped": []
+    }
+  }
+}

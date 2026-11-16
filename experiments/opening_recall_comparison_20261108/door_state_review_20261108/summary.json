@@ -1,0 +1,24 @@
+{
+  "schema_version": "opening-benchmark.door-state-preparation.v1",
+  "status": "state_review_needed",
+  "door_target_policy": "open_only",
+  "closed_door_policy": "known_non_target_false_positive_when_evaluable",
+  "partial_and_unknown_policy": "ignored_not_positive_or_false_positive",
+  "reviewed_images": 24,
+  "unreviewed_images": 8,
+  "confirmed_visible_door_state_counts": {
+    "unknown": 45,
+    "closed": 2
+  },
+  "known_closed_clarifications": 2,
+  "source_labels_sha256": "abe12c26de2c084bbd32dcc47d5488b76f1b4da2b8b7fa6637108fc2231385d9",
+  "source_clarifications_sha256": "7bcfc903d7b20be31fbf82d43ce35a51bcd9bf05c65c4d7fe78f0d2cc298e125",
+  "labels_sha256": "d5dc83f958dd532bad0e21ba8bbdec0d6c15fcd18849d1531810b66a7af034e3",
+  "review_inputs_sha256": "b22cdf566a08f0093169774f99a6858f961de75bdca63bd41a8445ecf3fd6712",
+  "review": {
+    "images": 24,
+    "prediction_blind": true,
+    "index": "index.html"
+  },
+  "note": "No other door state inferred; image completeness refers to inventory, not open-state completeness."
+}

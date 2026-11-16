@@ -1,0 +1,42 @@
+{
+  "schema_version": "opening-benchmark.review-closed-doors.v1",
+  "status": "24_reviewed_8_unknown",
+  "clarification_received_at_utc": "2026-11-08T13:11:17.515110+00:00",
+  "reviewer_clarification": "8张没有勾选的是因为图像太复杂了，两张复核的是因为门是闭合的",
+  "visibility_semantics": "door position or door panel identifiable, independent of whether the door is open",
+  "source_previous_import_summary_sha256": "54e825e6bd0eb0c87e934b8e8be23cd6fe274bb4716401cd369f82e2cde33893",
+  "source_browser_snapshot_sha256": "9dd8ea6509423ffcf8f06fe33983712670c26cd05defbce116e20848a0fae8c6",
+  "source_original_labels_sha256": "641fb2fff36b40bff4b917253f228a2012a94e379dd3fa7a2bcefac906bd6cb1",
+  "resolved_closed_door_count": 2,
+  "reviewed_images": 24,
+  "unreviewed_complex_images": 8,
+  "fully_complete_images": 1,
+  "reviewed_instance_status_counts": {
+    "confirmed": 81,
+    "rejected": 4,
+    "unknown": 4
+  },
+  "reviewed_confirmed_categories": {
+    "door": 47,
+    "opening": 13,
+    "window": 21
+  },
+  "unreviewed_images": [
+    "0061/panos/floor_01_partial_room_04_pano_6.jpg",
+    "1484/panos/floor_01_partial_room_08_pano_19.jpg",
+    "0652/panos/floor_01_partial_room_08_pano_31.jpg",
+    "1484/panos/floor_01_partial_room_04_pano_39.jpg",
+    "1484/panos/floor_01_partial_room_12_pano_41.jpg",
+    "1484/panos/floor_01_partial_room_11_pano_31.jpg",
+    "0061/panos/floor_01_partial_room_05_pano_4.jpg",
+    "0061/panos/floor_01_partial_room_05_pano_5.jpg"
+  ],
+  "caution": "Developer-set manual review is preliminary; closed state is a reviewer note, not a native ZInD attribute.",
+  "formal_training_or_evaluation_performed": false,
+  "artifacts": {
+    "reviews.closed_doors.jsonl": "75a5bba4039837ccf5c0c87450084ec73e7c063a42e54e2d4188a8235553f679",
+    "reviews.all.jsonl": "ba2426794e0a9db3fd80ec3cdd52c66afb7fb7a40983ecce72706a645333f9c2",
+    "labels.reviewed.jsonl": "abe12c26de2c084bbd32dcc47d5488b76f1b4da2b8b7fa6637108fc2231385d9",
+    "closed_door_clarifications.jsonl": "7bcfc903d7b20be31fbf82d43ce35a51bcd9bf05c65c4d7fe78f0d2cc298e125"
+  }
+}
