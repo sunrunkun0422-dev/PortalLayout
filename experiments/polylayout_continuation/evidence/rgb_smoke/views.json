@@ -1,0 +1,38 @@
+[
+  {
+    "image_path": "../../../../data/ZInD/0340/panos/floor_01_partial_room_14_pano_7.jpg",
+    "center": [
+      -0.10147511042547139,
+      1.905393886427756
+    ],
+    "rotation": -133.46755414120605,
+    "camera_height_m": 1.4623566894957167
+  },
+  {
+    "image_path": "../../../../data/ZInD/0340/panos/floor_01_partial_room_14_pano_8.jpg",
+    "center": [
+      2.8387670428322127,
+      1.36436136380964
+    ],
+    "rotation": -335.8667954865124,
+    "camera_height_m": 1.4623566894957167
+  },
+  {
+    "image_path": "../../../../data/ZInD/0340/panos/floor_01_partial_room_14_pano_23.jpg",
+    "center": [
+      -1.1010118777567024,
+      2.304678129175831
+    ],
+    "rotation": -265.1941722351071,
+    "camera_height_m": 1.4623566894957167
+  },
+  {
+    "image_path": "../../../../data/ZInD/0340/panos/floor_01_partial_room_13_pano_9.jpg",
+    "center": [
+      1.6456171996653646,
+      3.106466003745934
+    ],
+    "rotation": 330.24241942061235,
+    "camera_height_m": 1.4623566894957167
+  }
+]

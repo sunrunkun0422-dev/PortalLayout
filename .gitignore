@@ -71,3 +71,23 @@ dist/
 !/experiments/**/report.json
 !/experiments/**/summary.json
 !/experiments/**/*_report.json
+
+# PortalLayout-MV source and locally generated experiment assets.
+!/experiments/polylayout_four_view/*.py
+!/experiments/polylayout_continuation/*.py
+!/experiments/polylayout_zind/*.py
+!/experiments/zind_partition_feasibility/*.py
+!/experiments/zind_partition_feasibility/tests/*.py
+!/experiments/zind_partition_feasibility/config.yaml
+/experiments/polylayout_four_view/runs/
+/experiments/polylayout_continuation/runs/
+/experiments/spatial_continuation/runs/
+/experiments/continuity_evidence/runs/
+/experiments/partition_transfer/runs/
+/experiments/polylayout_zind/vendor/
+/experiments/polylayout_gap_diagnosis/vendor/
+/experiments/zind_partition_feasibility/outputs/
+/experiments/polylayout_0528_all55/
+/deliverables/polylayout_0528_all55/
+/.worktrees/
+/.ai/HANDOFF.md

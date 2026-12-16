@@ -1415,14 +1415,11 @@ def opening_matching_loss(
     candidate_assignment_component = zero
     consistency_loss = zero
 
-    if expansion_target_a is not None and expansion_target_b is not None:
-        expansion_target_a = expansion_target_a.to(outputs["G_A_open"])
-        expansion_target_b = expansion_target_b.to(outputs["G_B_open"])
-        expansion_loss = F.smooth_l1_loss(outputs["G_A_open"], expansion_target_a)
-        expansion_loss = expansion_loss + F.smooth_l1_loss(
-            outputs["G_B_open"], expansion_target_b
-        )
-        total = total + float(expansion_weight) * expansion_loss
+    for key, target in (("G_A_open", expansion_target_a), ("G_B_open", expansion_target_b)):
+        if target is not None:
+            prediction = outputs[key]
+            expansion_loss = expansion_loss + F.smooth_l1_loss(prediction, target.to(prediction))
+    total = total + float(expansion_weight) * expansion_loss
 
     if affinity_target_ab is not None:
         affinity_target_ab = affinity_target_ab.to(outputs["Aff_AB"])
@@ -1542,22 +1539,29 @@ def relative_pose_loss(
         raise ValueError("predicted and target transforms must have the same shape")
     if predicted_transform.ndim != 3 or predicted_transform.shape[-2:] != (3, 3):
         raise ValueError("transforms must have shape [B, 3, 3]")
+    dtype = torch.promote_types(predicted_transform.dtype, target_transform.dtype)
+    predicted_transform = predicted_transform.to(torch.promote_types(dtype, torch.float32))
     target_transform = target_transform.to(predicted_transform)
 
-    predicted_yaw = torch.atan2(predicted_transform[:, 1, 0], predicted_transform[:, 0, 0])
-    target_yaw = torch.atan2(target_transform[:, 1, 0], target_transform[:, 0, 0])
-    yaw_loss = (1.0 - torch.cos(predicted_yaw - target_yaw)).mean()
+    predicted_direction = predicted_transform[:, :2, 0]
+    target_direction = target_transform[:, :2, 0]
+    predicted_norm_sq = predicted_direction.square().sum(dim=-1)
+    target_norm_sq = target_direction.square().sum(dim=-1)
+    min_norm_sq = 1e-12
+
+    # A collapsed similarity transform has no yaw. Exclude it before atan2's backward.
+    valid_yaw = (predicted_norm_sq > min_norm_sq) & (target_norm_sq > min_norm_sq)
+    valid_predicted = predicted_direction[valid_yaw]
+    valid_target = target_direction[valid_yaw]
+    predicted_yaw = torch.atan2(valid_predicted[:, 1], valid_predicted[:, 0])
+    target_yaw = torch.atan2(valid_target[:, 1], valid_target[:, 0])
+    yaw_errors = 1.0 - torch.cos(predicted_yaw - target_yaw)
+    yaw_loss = yaw_errors.sum() / max(yaw_errors.numel(), 1)
     translation_loss = F.smooth_l1_loss(
         predicted_transform[:, :2, 2], target_transform[:, :2, 2]
     )
-    predicted_scale = torch.sqrt(
-        predicted_transform[:, 0, 0].square()
-        + predicted_transform[:, 1, 0].square()
-    ).clamp_min(1e-6)
-    target_scale = torch.sqrt(
-        target_transform[:, 0, 0].square()
-        + target_transform[:, 1, 0].square()
-    ).clamp_min(1e-6)
+    predicted_scale = predicted_norm_sq.clamp_min(min_norm_sq).sqrt()
+    target_scale = target_norm_sq.clamp_min(min_norm_sq).sqrt()
     scale_loss = F.smooth_l1_loss(predicted_scale.log(), target_scale.log())
     total = (
         float(yaw_weight) * yaw_loss

@@ -1,0 +1,71 @@
+{
+  "counts": {
+    "models": 36,
+    "epochs": 1232,
+    "steps": 30416,
+    "baseline_checks": 2172,
+    "floor_present_123_whole": 1506,
+    "floor_present_123_direct_gate": 1506,
+    "floor_present_123_weak_gate": 1506,
+    "floor_present_3407_whole": 1506,
+    "floor_present_3407_direct_gate": 1506,
+    "floor_present_3407_weak_gate": 1506,
+    "floor_present_2026_whole": 1506,
+    "floor_present_2026_direct_gate": 1506,
+    "floor_present_2026_weak_gate": 1506
+  },
+  "figures": 9,
+  "historical_deltas_ge_1e_6": [
+    {
+      "uid": "1028/floor_02/complete_room_02",
+      "seed": 2026,
+      "mode": "all",
+      "difference": 8.058207724426225e-06,
+      "identical_observations": true
+    },
+    {
+      "uid": "1028/floor_02/complete_room_02",
+      "seed": 2026,
+      "mode": "four",
+      "difference": 1.250404448760456e-06,
+      "identical_observations": true
+    }
+  ],
+  "weak_gate_all": {
+    "complex_test": {
+      "applied": 117,
+      "insufficient_distinct_centers": 138,
+      "below_threshold": 105,
+      "empty_region": 3,
+      "unobserved_segment": 1,
+      "calibration_infeasible": 439,
+      "degenerate_segment": 1
+    },
+    "target_test": {
+      "insufficient_distinct_centers": 35,
+      "below_threshold": 6,
+      "empty_region": 3,
+      "calibration_infeasible": 10
+    },
+    "source_test": {
+      "below_threshold": 23,
+      "applied": 15,
+      "insufficient_distinct_centers": 7,
+      "calibration_infeasible": 75
+    }
+  },
+  "pre_gate_overlap": {
+    "complex_test": {
+      "n": 661,
+      "median": 0.6655103300672714
+    },
+    "source_test": {
+      "n": 113,
+      "median": 0.021779229877894594
+    },
+    "target_test": {
+      "n": 16,
+      "median": 0.8778123507468807
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "T4_123": {
+    "uid": "0340/floor_01/complete_room_07",
+    "raw_iou": 0.8815490692864802,
+    "cached_iou": 0.881549075829622,
+    "max_abs_vertex_error_m": 2.7272708091885534e-07
+  },
+  "T2_123": {
+    "uid": "0340/floor_01/complete_room_07",
+    "raw_iou": 0.8795925134169517,
+    "cached_iou": 0.8795925037731168,
+    "max_abs_vertex_error_m": 2.4714736301945095e-07
+  },
+  "T4_123_visual": {
+    "uid": "0340/floor_01/complete_room_07",
+    "raw_iou": 0.8941020525340317,
+    "cached_iou": 0.8941020483765343,
+    "max_abs_vertex_error_m": 1.6803866165204795e-07
+  },
+  "T3_decoupled_123": {
+    "uid": "0340/floor_01/complete_room_07",
+    "raw_iou": 0.8985317409628198,
+    "cached_iou": 0.8985317464700368,
+    "max_abs_vertex_error_m": 2.2480240469135992e-07
+  }
+}

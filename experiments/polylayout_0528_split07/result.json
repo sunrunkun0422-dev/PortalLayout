@@ -1,0 +1,133 @@
+{
+  "house": "0528",
+  "floor": "floor_01",
+  "room": "complete_room_07",
+  "metrics": {
+    "baseline_independent": {
+      "status": "ok",
+      "predictions": {
+        "complete_room_07": "ok"
+      },
+      "iou_2d": 0.519529847150352,
+      "gt_covered_fraction": 0.5333587693071291,
+      "predicted_area_m2": 23.404648147219973,
+      "missed_area_m2": 19.50361431962634,
+      "extra_area_m2": 1.1125251063321322,
+      "planar_components": 1,
+      "coverage_of_raw_region": {
+        "partial_room_09": 0.005465587978465137,
+        "partial_room_11": 0.985905643146814
+      },
+      "iou_3d": 0.5111277380403115
+    },
+    "baseline_joint": {
+      "status": "ok",
+      "predictions": {
+        "complete_room_07": "ok"
+      },
+      "iou_2d": 0.4827324908297145,
+      "gt_covered_fraction": 0.4929822401805846,
+      "predicted_area_m2": 21.49199563369075,
+      "missed_area_m2": 21.191181126528544,
+      "extra_area_m2": 0.8874393997051122,
+      "planar_components": 1,
+      "coverage_of_raw_region": {
+        "partial_room_09": 0.0,
+        "partial_room_11": 0.9157240380868663
+      },
+      "iou_3d": 0.4750456835787748
+    },
+    "four_whole": {
+      "status": "ok",
+      "predictions": {
+        "complete_room_07": "ok"
+      },
+      "iou_2d": 0.9450592799069077,
+      "gt_covered_fraction": 0.9882845583553163,
+      "predicted_area_m2": 43.21774222187288,
+      "missed_area_m2": 0.48965552204363405,
+      "extra_area_m2": 1.9116603834023351,
+      "planar_components": 1,
+      "coverage_of_raw_region": {
+        "partial_room_09": 1.0,
+        "partial_room_11": 0.9783696633573322
+      },
+      "iou_3d": 0.9129836561984841
+    },
+    "four_split_union": {
+      "status": "ok",
+      "predictions": {
+        "partial_room_09": "ok",
+        "partial_room_11": "ok"
+      },
+      "iou_2d": 0.9576219281028445,
+      "gt_covered_fraction": 0.9984796237641522,
+      "predicted_area_m2": 43.515440249349204,
+      "missed_area_m2": 0.0635452458426613,
+      "extra_area_m2": 1.7832481346776845,
+      "planar_components": 1,
+      "coverage_of_raw_region": {
+        "partial_room_09": 1.0,
+        "partial_room_11": 0.9972234565613441
+      },
+      "iou_3d": 0.9183406464971923,
+      "split": {
+        "overlap_m2": 5.600009559236973,
+        "gap_m": 0.0,
+        "per_part_2d_iou_against_raw": {
+          "partial_room_09": 0.7483069961386805,
+          "partial_room_11": 0.9341641359052476
+        },
+        "per_part_predicted_area_m2": {
+          "partial_room_09": 25.710801661366204,
+          "partial_room_11": 23.404648147219973
+        }
+      }
+    }
+  },
+  "reference": {
+    "area_m2": 41.79573736051418,
+    "vertices": 12,
+    "partial_raw_union_2d_iou": 0.9980942066217983,
+    "raw_region_areas_m2": {
+      "partial_room_09": 19.23957275953434,
+      "partial_room_11": 22.476510561481103
+    },
+    "opening_lines_floor_xy_m": {
+      "partial_room_09": [
+        [
+          3.598395403485025,
+          11.811195317828178
+        ],
+        [
+          2.4532621693577057,
+          11.811195317828176
+        ]
+      ],
+      "partial_room_11": [
+        [
+          3.593003759554072,
+          11.811195317828181
+        ],
+        [
+          2.4465450608408412,
+          11.81119531782818
+        ]
+      ]
+    },
+    "opening_length_m": {
+      "partial_room_09": 1.1451332341273193,
+      "partial_room_11": 1.1464586987132308
+    },
+    "opening_hausdorff_distance_m": 0.006717108516864467
+  },
+  "evaluation": "Common metric poses without post-hoc registration. 2D bottom-face union via Shapely. 3D Boolean union and intersection via Manifold3D. Full-room GT is used for all four methods.",
+  "source_sha256": {
+    "experiments/polylayout_0528_split07/prediction.json": "2a42a7476f88dc1ee9b4197870092f648102b4ccd9b0093244cd9e1552ac5653",
+    "experiments/polylayout_0528_split07/selection.json": "7b94a3f3f09cea1fddcc13f2bc6012c88cb6af48cdbaac0dd82be0fb816a6ad7",
+    "experiments/polylayout_0528_floor01/prediction.json": "528399a557345e7f94bd4e763ef6d18fd469375487c39f0d8ebe0481994cbae2",
+    "experiments/polylayout_0528_floor01/scores.json": "af9d554f7b713d27c0cda04268dee72e85c721ace709f7ee7120024d2f3c5289",
+    "experiments/polylayout_zind_floor_axes/run/test/0528/floor_01/reference.json": "10b44ea756e10eeb1e438ca175675bfd07d229fed7723ef995f7764259033f0e",
+    "data/ZInD/0528/zind_data.json": "b48419f9b6c5baa1fc7b9ec691a79478e89ef91d82f2572f94dca895b1291d2f"
+  }
+}

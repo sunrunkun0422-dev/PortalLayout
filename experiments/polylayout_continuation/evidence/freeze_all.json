@@ -1,0 +1,172 @@
+{
+  "T1_123": {
+    "arm": "T1",
+    "seed": 123,
+    "epochs": 32,
+    "best_epoch": 20,
+    "best_iou": 0.834564116969025,
+    "sha256": "89d33f6857d9359b0c10ddf1720955bdd410e35ed1374ca05e3b4e84932c3e81",
+    "train_rooms": 1722,
+    "val_rooms": 210
+  },
+  "T2_123": {
+    "arm": "T2",
+    "seed": 123,
+    "epochs": 33,
+    "best_epoch": 21,
+    "best_iou": 0.8344405465775137,
+    "sha256": "2b55180b6d26f6fa74580a9a49c9f1c312f3bc17602454070197a8ec49183a44",
+    "train_rooms": 1722,
+    "val_rooms": 210
+  },
+  "T3_123": {
+    "arm": "T3",
+    "seed": 123,
+    "epochs": 31,
+    "best_epoch": 19,
+    "best_iou": 0.8339931896385635,
+    "sha256": "5612aee4e739712b852c354b6873d752a2c36419aa7bc00126dc25c92ca17c15",
+    "train_rooms": 1722,
+    "val_rooms": 210
+  },
+  "T4_123": {
+    "arm": "T4",
+    "seed": 123,
+    "epochs": 39,
+    "best_epoch": 27,
+    "best_iou": 0.8343969772832284,
+    "sha256": "faaec7f54d37dd6c0ee1332d733acd6551b22512fbe1955d3d68ab7c6d92a507",
+    "train_rooms": 1722,
+    "val_rooms": 210
+  },
+  "T1_3407": {
+    "arm": "T1",
+    "seed": 3407,
+    "epochs": 25,
+    "best_epoch": 13,
+    "best_iou": 0.8307881979803102,
+    "sha256": "ff8cc2cb6b2504edcbc2aaa786c494dbad578c61d46e3c2c4955e3e6d2389aab",
+    "train_rooms": 1722,
+    "val_rooms": 210
+  },
+  "T2_3407": {
+    "arm": "T2",
+    "seed": 3407,
+    "epochs": 43,
+    "best_epoch": 31,
+    "best_iou": 0.83229568404565,
+    "sha256": "2238386127390b8fb2498c66c7f2fc4388f878eed1597482c7659f3410981b25",
+    "train_rooms": 1722,
+    "val_rooms": 210
+  },
+  "T3_3407": {
+    "arm": "T3",
+    "seed": 3407,
+    "epochs": 33,
+    "best_epoch": 21,
+    "best_iou": 0.8347536653917261,
+    "sha256": "16e3782ce4d9dfeed6edbaaeb8e8832d52fbf1fb025c8d2b147d9a7abb1caf3a",
+    "train_rooms": 1722,
+    "val_rooms": 210
+  },
+  "T4_3407": {
+    "arm": "T4",
+    "seed": 3407,
+    "epochs": 33,
+    "best_epoch": 21,
+    "best_iou": 0.8333600609053088,
+    "sha256": "6458439c17f757eab97728cf34c272b57ddd50d1b541299e9ea17c3b0125feca",
+    "train_rooms": 1722,
+    "val_rooms": 210
+  },
+  "T1_2026": {
+    "arm": "T1",
+    "seed": 2026,
+    "epochs": 36,
+    "best_epoch": 24,
+    "best_iou": 0.8335426905119087,
+    "sha256": "97a3fee1b32a45bc350234b4c9a72b57b1b4e5f8ee8bd657164f596c08cc1916",
+    "train_rooms": 1722,
+    "val_rooms": 210
+  },
+  "T2_2026": {
+    "arm": "T2",
+    "seed": 2026,
+    "epochs": 43,
+    "best_epoch": 31,
+    "best_iou": 0.8351225446301223,
+    "sha256": "f94d5e0fb1df6c6f1cec050d25e1848cd196473cedc836716b200519c76d54de",
+    "train_rooms": 1722,
+    "val_rooms": 210
+  },
+  "T3_2026": {
+    "arm": "T3",
+    "seed": 2026,
+    "epochs": 36,
+    "best_epoch": 24,
+    "best_iou": 0.8335095054170154,
+    "sha256": "8362e908e12cbfded9a1e54f4c906bec7592286bc56303553bafceb95ebd6ee7",
+    "train_rooms": 1722,
+    "val_rooms": 210
+  },
+  "T4_2026": {
+    "arm": "T4",
+    "seed": 2026,
+    "epochs": 33,
+    "best_epoch": 21,
+    "best_iou": 0.833971140231502,
+    "sha256": "2fe15154f64287d92073df10e935e54e58e46afbe969eab3e746ae04feee734e",
+    "train_rooms": 1722,
+    "val_rooms": 210
+  },
+  "shift_123": {
+    "arm": "shift",
+    "seed": 123,
+    "epochs": 53,
+    "best_epoch": 41,
+    "best_iou": 0.832420301105385,
+    "sha256": "2868378159c154dfb53673b41bfeecbe423765e4cafdf53685fef3e235ebbce9",
+    "train_rooms": 1722,
+    "val_rooms": 210
+  },
+  "T4_123_labels10": {
+    "arm": "T4",
+    "seed": 123,
+    "epochs": 39,
+    "best_epoch": 27,
+    "best_iou": 0.8330100474751367,
+    "sha256": "4c9378f09889a819ba423477111cd7c14b6366069472754d2b461225a99dfed9",
+    "train_rooms": 1722,
+    "val_rooms": 210
+  },
+  "T4_123_labels25": {
+    "arm": "T4",
+    "seed": 123,
+    "epochs": 43,
+    "best_epoch": 31,
+    "best_iou": 0.83454468111525,
+    "sha256": "f11f7fb13e9bbfa60bdb1e653817221d3704617a11bbf0d49f56be8f706781d8",
+    "train_rooms": 1722,
+    "val_rooms": 210
+  },
+  "T4_123_labels50": {
+    "arm": "T4",
+    "seed": 123,
+    "epochs": 38,
+    "best_epoch": 26,
+    "best_iou": 0.8364971521141152,
+    "sha256": "77e4be0ba24c6f295a288ab51589d94477aa9ac51166f0d689b16983a2d52826",
+    "train_rooms": 1722,
+    "val_rooms": 210
+  },
+  "T4_123_visual": {
+    "arm": "T4",
+    "seed": 123,
+    "epochs": 46,
+    "best_epoch": 34,
+    "best_iou": 0.839045734966443,
+    "sha256": "b837383c3b4d9a8607c88fea808654fc2e2b16d80be35a8bb84c664b1976ead5",
+    "train_rooms": 1722,
+    "val_rooms": 210
+  }
+}

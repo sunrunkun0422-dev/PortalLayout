@@ -1,0 +1,341 @@
+{
+  "frontend": {
+    "joint_sha256": "863af5221762b30a13e09d4d2581ffebe8a56b58ba09e086e8b249ccd2e3c1b9",
+    "sources": {
+      "joint_train": {
+        "manifest_sha256": "becf463f01bbab4c26be690c832985f050a64d601928536c732cbe0712d7dd06",
+        "images": 27930,
+        "houses": 1073,
+        "overlap": {
+          "target_train": {
+            "homes": 161,
+            "rooms": 183,
+            "views": 732,
+            "shared_homes": 155,
+            "shared_views": 365,
+            "rooms_any_view": 162,
+            "rooms_all_views": 13
+          },
+          "target_val": {
+            "homes": 18,
+            "rooms": 19,
+            "views": 76,
+            "shared_homes": 0,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          },
+          "target_test": {
+            "homes": 17,
+            "rooms": 18,
+            "views": 72,
+            "shared_homes": 0,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          },
+          "test": {
+            "homes": 139,
+            "rooms": 362,
+            "views": 1448,
+            "shared_homes": 0,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          }
+        }
+      },
+      "opening_train": {
+        "manifest_sha256": "52d212b3f068d910492d6339f029622ddca9a52f153c80d2ba51fa23b744db3f",
+        "images": 21840,
+        "houses": 1260,
+        "overlap": {
+          "target_train": {
+            "homes": 161,
+            "rooms": 183,
+            "views": 732,
+            "shared_homes": 161,
+            "shared_views": 156,
+            "rooms_any_view": 156,
+            "rooms_all_views": 0
+          },
+          "target_val": {
+            "homes": 18,
+            "rooms": 19,
+            "views": 76,
+            "shared_homes": 0,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          },
+          "target_test": {
+            "homes": 17,
+            "rooms": 18,
+            "views": 72,
+            "shared_homes": 0,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          },
+          "test": {
+            "homes": 139,
+            "rooms": 362,
+            "views": 1448,
+            "shared_homes": 0,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          }
+        }
+      },
+      "warm_start_train": {
+        "manifest_sha256": "f609ad98a13e5d35e823661bff05c4b3b652d8a7b61364ff11edf90ba50d64db",
+        "images": 7284,
+        "houses": 1101,
+        "overlap": {
+          "target_train": {
+            "homes": 161,
+            "rooms": 183,
+            "views": 732,
+            "shared_homes": 152,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          },
+          "target_val": {
+            "homes": 18,
+            "rooms": 19,
+            "views": 76,
+            "shared_homes": 0,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          },
+          "target_test": {
+            "homes": 17,
+            "rooms": 18,
+            "views": 72,
+            "shared_homes": 0,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          },
+          "test": {
+            "homes": 139,
+            "rooms": 362,
+            "views": 1448,
+            "shared_homes": 0,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          }
+        }
+      },
+      "joint_val": {
+        "manifest_sha256": "628a5ecadcc01cecd04f5c4e60bd0512c422c1074a40559dc37f2271ec17f0ab",
+        "images": 2385,
+        "houses": 92,
+        "overlap": {
+          "target_train": {
+            "homes": 161,
+            "rooms": 183,
+            "views": 732,
+            "shared_homes": 6,
+            "shared_views": 9,
+            "rooms_any_view": 4,
+            "rooms_all_views": 1
+          },
+          "target_val": {
+            "homes": 18,
+            "rooms": 19,
+            "views": 76,
+            "shared_homes": 0,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          },
+          "target_test": {
+            "homes": 17,
+            "rooms": 18,
+            "views": 72,
+            "shared_homes": 0,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          },
+          "test": {
+            "homes": 139,
+            "rooms": 362,
+            "views": 1448,
+            "shared_homes": 0,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          }
+        }
+      },
+      "opening_val": {
+        "manifest_sha256": "acae7ecbd55d4f8b8aea7c7a8db4b8cbb434fe92992858ac0a4d4a26da7da1ec",
+        "images": 2687,
+        "houses": 157,
+        "overlap": {
+          "target_train": {
+            "homes": 161,
+            "rooms": 183,
+            "views": 732,
+            "shared_homes": 0,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          },
+          "target_val": {
+            "homes": 18,
+            "rooms": 19,
+            "views": 76,
+            "shared_homes": 18,
+            "shared_views": 16,
+            "rooms_any_view": 16,
+            "rooms_all_views": 0
+          },
+          "target_test": {
+            "homes": 17,
+            "rooms": 18,
+            "views": 72,
+            "shared_homes": 0,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          },
+          "test": {
+            "homes": 139,
+            "rooms": 362,
+            "views": 1448,
+            "shared_homes": 0,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          }
+        }
+      },
+      "warm_start_val": {
+        "manifest_sha256": "913605d4f3f65bec18fa75c4993b18fe7f5d755577df3bd634e1b4eb58f3627e",
+        "images": 897,
+        "houses": 133,
+        "overlap": {
+          "target_train": {
+            "homes": 161,
+            "rooms": 183,
+            "views": 732,
+            "shared_homes": 0,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          },
+          "target_val": {
+            "homes": 18,
+            "rooms": 19,
+            "views": 76,
+            "shared_homes": 18,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          },
+          "target_test": {
+            "homes": 17,
+            "rooms": 18,
+            "views": 72,
+            "shared_homes": 0,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          },
+          "test": {
+            "homes": 139,
+            "rooms": 362,
+            "views": 1448,
+            "shared_homes": 0,
+            "shared_views": 0,
+            "rooms_any_view": 0,
+            "rooms_all_views": 0
+          }
+        }
+      }
+    },
+    "train_union": {
+      "target_train": {
+        "homes": 161,
+        "rooms": 183,
+        "views": 732,
+        "shared_homes": 161,
+        "shared_views": 427,
+        "rooms_any_view": 178,
+        "rooms_all_views": 22
+      },
+      "target_val": {
+        "homes": 18,
+        "rooms": 19,
+        "views": 76,
+        "shared_homes": 0,
+        "shared_views": 0,
+        "rooms_any_view": 0,
+        "rooms_all_views": 0
+      },
+      "target_test": {
+        "homes": 17,
+        "rooms": 18,
+        "views": 72,
+        "shared_homes": 0,
+        "shared_views": 0,
+        "rooms_any_view": 0,
+        "rooms_all_views": 0
+      },
+      "test": {
+        "homes": 139,
+        "rooms": 362,
+        "views": 1448,
+        "shared_homes": 0,
+        "shared_views": 0,
+        "rooms_any_view": 0,
+        "rooms_all_views": 0
+      }
+    },
+    "note": "Joint val is an internal monitor on official train houses. Opening and warm-start val are model selection. Original Bi-Layout pretraining image and household membership unknown."
+  },
+  "external": {
+    "stanford": {
+      "archives": 7,
+      "benchmark_rooms": 160,
+      "benchmark_cuboids": 160,
+      "official_panorama_count_histogram": {
+        "2": 160
+      },
+      "complex_ground_truth_rooms": 0,
+      "note": "Official benchmark selections only. No raw point-cloud labels reconstructed."
+    },
+    "structured3d": {
+      "scenes": 100,
+      "distinct_floor_planes": 672,
+      "duplicate_links": 672,
+      "registered_stations": 672,
+      "four_center_rooms": 0,
+      "note": "Furniture and lighting variants at one location count once."
+    },
+    "mp3d": {
+      "labeled_rgb": 2295,
+      "buildings": 73,
+      "same_labels_in_sibling": true,
+      "fields": [
+        "cameraCeilingHeight",
+        "cameraHeight",
+        "layoutHeight",
+        "layoutObj2ds",
+        "layoutPoints",
+        "layoutWalls",
+        "panoId",
+        "userName"
+      ],
+      "verifiable_four_center_rooms": 0,
+      "note": "Per-image layout only. No registered camera extrinsics or complete-room ID."
+    }
+  }
+}

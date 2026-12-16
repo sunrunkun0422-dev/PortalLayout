@@ -1,0 +1,28 @@
+seed: 20261209
+workers: 2
+root: data/ZInD
+repeat_iou: 0.95
+partition_iou: 0.90
+max_overlap: 0.05
+endpoint_width_fraction: 0.25
+opening_angle_deg: 10
+opening_overlap: 0.70
+wall_distance_width_fraction: 0.05
+metric_match_m: [0.10, 0.25, 0.50]
+collinear_deg: 2
+collinear_diagonal: 0.002
+epsilon_diagonal: 0.000001
+neck_radii: [0.05, 0.10, 0.15]
+neck_min_area_fraction: 0.05
+complex_corners: 8
+complex_concave: 2
+manhattan_degrees: [3, 5, 10]
+manhattan_requirements: [0.90, 0.95, 0.98]
+main_manhattan: [5, 0.95]
+budgets: [2, 3, 4, 6]
+max_exact: 2000
+mc: 512
+bootstrap: 2000
+gain_threshold_pp: [1, 3, 5, 10]
+tie_pp: 0.1
+case_count: 40

@@ -1,3 +1,4 @@
+import math
 import unittest
 
 import torch
@@ -180,6 +181,39 @@ class CrossSceneMatcherTest(unittest.TestCase):
         self.assertTrue(torch.isfinite(losses["loss_total"]))
         self.assertIsNotNone(features_a.grad)
         self.assertIsNotNone(features_b.grad)
+
+    def test_expansion_loss_uses_each_annotated_side(self):
+        for use_a, use_b in ((True, False), (False, True), (True, True), (False, False)):
+            with self.subTest(use_a=use_a, use_b=use_b):
+                logits = torch.zeros(1, 1, requires_grad=True)
+                prediction_a = torch.zeros_like(logits, requires_grad=True)
+                prediction_b = torch.zeros_like(logits, requires_grad=True)
+                outputs = {
+                    "opening_logits_A": logits, "opening_logits_B": logits,
+                    "P_A_open": logits.sigmoid(), "P_B_open": logits.sigmoid(),
+                    "G_A_open": prediction_a, "G_B_open": prediction_b,
+                }
+                target = torch.zeros_like(logits)
+                losses = opening_matching_loss(
+                    outputs, target, target,
+                    expansion_target_a=target + 0.5 if use_a else None,
+                    expansion_target_b=target + 2.0 if use_b else None,
+                    expansion_weight=3.0,
+                )
+                expected = 0.125 * use_a + 1.5 * use_b
+                self.assertEqual(losses["loss_expansion"].item(), expected)
+                torch.testing.assert_close(
+                    losses["loss_total"], losses["loss_opening"] + 3.0 * expected
+                )
+                losses["loss_total"].backward()
+                for prediction, gradient in (
+                    (prediction_a, -1.5 if use_a else None),
+                    (prediction_b, -3.0 if use_b else None),
+                ):
+                    if gradient is None:
+                        self.assertIsNone(prediction.grad)
+                    else:
+                        self.assertEqual(prediction.grad.item(), gradient)
 
     def test_gt_guidance_is_matcher_only_and_opening_head_stays_trainable(self):
         torch.manual_seed(13)
@@ -399,6 +433,43 @@ class CrossSceneMatcherTest(unittest.TestCase):
 
         self.assertAlmostEqual(losses["loss_pose"].item(), 0.0, places=6)
         self.assertIsNotNone(transform.grad)
+
+    def _check_mixed_pose_gradients(self, device, dtype):
+        predicted = torch.eye(3, device=device, dtype=dtype).repeat(4, 1, 1)
+        target = predicted.clone()
+        predicted[:, :2, 0] = predicted.new_tensor([[0, 2], [0, 0], [0, 1], [-5e-7, 0]])
+        target[:, :2, 0] = target.new_tensor([[1, 0], [0, 1], [0, 0], [1, 0]])
+        predicted[:, 0, 2] = 2
+        with torch.autocast(device_type=device, enabled=device == "cuda"):
+            losses = relative_pose_loss(predicted.requires_grad_(), target.requires_grad_())
+        self.assertAlmostEqual(losses["loss_yaw"].item(), 1.0, places=6)
+        expected_scale = (0.5 * math.log(2) ** 2 + 3 * (math.log(1e6) - 0.5)) / 4
+        self.assertAlmostEqual(losses["loss_scale"].item(), expected_scale, places=5)
+        for loss in losses.values():
+            self.assertEqual(loss.dtype, torch.float32 if dtype == torch.float16 else dtype)
+            self.assertTrue(torch.isfinite(loss))
+        losses["loss_pose"].backward()
+        for transform in (predicted, target):
+            self.assertTrue(torch.isfinite(transform.grad).all())
+            self.assertTrue((transform.grad[:, 0, 2].abs() > 0).all())
+
+    def test_relative_pose_mixed_valid_and_degenerate_gradients(self):
+        self._check_mixed_pose_gradients("cpu", torch.float64)
+
+    @unittest.skipUnless(torch.cuda.is_available(), "requires CUDA")
+    def test_relative_pose_mixed_gradients_under_cuda_autocast(self):
+        self._check_mixed_pose_gradients("cuda", torch.float16)
+
+    def test_relative_pose_yaw_is_differentiable_for_all_degenerate_directions(self):
+        predicted = torch.eye(3).repeat(2, 1, 1)
+        target = predicted.clone()
+        predicted[0, :2, 0] = 0
+        target[1, :2, 0] = 0
+        yaw = relative_pose_loss(predicted.requires_grad_(), target.requires_grad_())["loss_yaw"]
+        self.assertEqual(yaw.item(), 0.0)
+        yaw.backward()
+        for transform in (predicted, target):
+            torch.testing.assert_close(transform.grad, torch.zeros_like(transform))
 
 
 if __name__ == "__main__":

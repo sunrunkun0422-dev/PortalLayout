@@ -1,0 +1,315 @@
+{
+  "dataset": "PortalLayout-ZInD-v1",
+  "source": "ZInD merger",
+  "official_splits": {
+    "train": {
+      "all_rgb": {
+        "houses": 1260,
+        "floors": 2168,
+        "rooms": 18002,
+        "rgb": 54034,
+        "posed": 45320,
+        "centers": 45319,
+        "zero": 3286,
+        "single": 6459,
+        "multi": 8257
+      },
+      "multiroom": {
+        "houses": 1260,
+        "floors": 2108,
+        "rooms": 17942,
+        "rgb": 53733,
+        "posed": 45052,
+        "centers": 45051,
+        "zero": 3282,
+        "single": 6454,
+        "multi": 8206
+      },
+      "known_all": {
+        "houses": 1167,
+        "floors": 1957,
+        "rooms": 16156,
+        "rgb": 48005,
+        "posed": 45320,
+        "centers": 45319,
+        "zero": 1440,
+        "single": 6459,
+        "multi": 8257
+      },
+      "metric": {
+        "houses": 1167,
+        "floors": 1957,
+        "rooms": 16156,
+        "rgb": 48005,
+        "posed": 45320,
+        "centers": 45319,
+        "zero": 1440,
+        "single": 6459,
+        "multi": 8257
+      },
+      "metric_multiroom": {
+        "houses": 1167,
+        "floors": 1901,
+        "rooms": 16100,
+        "rgb": 47732,
+        "posed": 45052,
+        "centers": 45051,
+        "zero": 1440,
+        "single": 6454,
+        "multi": 8206
+      },
+      "all_rooms_covered": {
+        "houses": 786,
+        "floors": 1138,
+        "rooms": 8657,
+        "rgb": 26922,
+        "posed": 26189,
+        "centers": 26189,
+        "zero": 0,
+        "single": 3941,
+        "multi": 4716
+      },
+      "strict_two": {
+        "houses": 66,
+        "floors": 72,
+        "rooms": 372,
+        "rgb": 1715,
+        "posed": 1681,
+        "centers": 1681,
+        "zero": 0,
+        "single": 0,
+        "multi": 372,
+        "selected": 744
+      },
+      "partial_two": {
+        "houses": 1089,
+        "floors": 1552,
+        "rooms": 14232,
+        "rgb": 42722,
+        "posed": 40320,
+        "centers": 40319,
+        "zero": 1290,
+        "single": 5363,
+        "multi": 7579,
+        "selected": 15158
+      }
+    },
+    "val": {
+      "all_rgb": {
+        "houses": 157,
+        "floors": 278,
+        "rooms": 2212,
+        "rgb": 6664,
+        "posed": 5306,
+        "centers": 5306,
+        "zero": 492,
+        "single": 710,
+        "multi": 1010
+      },
+      "multiroom": {
+        "houses": 157,
+        "floors": 267,
+        "rooms": 2201,
+        "rgb": 6620,
+        "posed": 5262,
+        "centers": 5262,
+        "zero": 492,
+        "single": 709,
+        "multi": 1000
+      },
+      "known_all": {
+        "houses": 141,
+        "floors": 244,
+        "rooms": 1903,
+        "rgb": 5664,
+        "posed": 5306,
+        "centers": 5306,
+        "zero": 183,
+        "single": 710,
+        "multi": 1010
+      },
+      "metric": {
+        "houses": 141,
+        "floors": 244,
+        "rooms": 1903,
+        "rgb": 5664,
+        "posed": 5306,
+        "centers": 5306,
+        "zero": 183,
+        "single": 710,
+        "multi": 1010
+      },
+      "metric_multiroom": {
+        "houses": 141,
+        "floors": 233,
+        "rooms": 1892,
+        "rgb": 5620,
+        "posed": 5262,
+        "centers": 5262,
+        "zero": 183,
+        "single": 709,
+        "multi": 1000
+      },
+      "all_rooms_covered": {
+        "houses": 94,
+        "floors": 134,
+        "rooms": 985,
+        "rgb": 3215,
+        "posed": 3109,
+        "centers": 3109,
+        "zero": 0,
+        "single": 406,
+        "multi": 579
+      },
+      "strict_two": {
+        "houses": 11,
+        "floors": 11,
+        "rooms": 76,
+        "rgb": 330,
+        "posed": 321,
+        "centers": 321,
+        "zero": 0,
+        "single": 0,
+        "multi": 76,
+        "selected": 152
+      },
+      "partial_two": {
+        "houses": 124,
+        "floors": 189,
+        "rooms": 1652,
+        "rgb": 4938,
+        "posed": 4628,
+        "centers": 4628,
+        "zero": 167,
+        "single": 593,
+        "multi": 892,
+        "selected": 1784
+      }
+    },
+    "test": {
+      "all_rgb": {
+        "houses": 158,
+        "floors": 291,
+        "rooms": 2271,
+        "rgb": 6750,
+        "posed": 5370,
+        "centers": 5370,
+        "zero": 522,
+        "single": 728,
+        "multi": 1021
+      },
+      "multiroom": {
+        "houses": 158,
+        "floors": 285,
+        "rooms": 2265,
+        "rgb": 6733,
+        "posed": 5358,
+        "centers": 5358,
+        "zero": 520,
+        "single": 728,
+        "multi": 1017
+      },
+      "known_all": {
+        "houses": 141,
+        "floors": 252,
+        "rooms": 1929,
+        "rgb": 5692,
+        "posed": 5370,
+        "centers": 5370,
+        "zero": 180,
+        "single": 728,
+        "multi": 1021
+      },
+      "metric": {
+        "houses": 141,
+        "floors": 252,
+        "rooms": 1929,
+        "rgb": 5692,
+        "posed": 5370,
+        "centers": 5370,
+        "zero": 180,
+        "single": 728,
+        "multi": 1021
+      },
+      "metric_multiroom": {
+        "houses": 141,
+        "floors": 248,
+        "rooms": 1925,
+        "rgb": 5680,
+        "posed": 5358,
+        "centers": 5358,
+        "zero": 180,
+        "single": 728,
+        "multi": 1017
+      },
+      "all_rooms_covered": {
+        "houses": 99,
+        "floors": 155,
+        "rooms": 1092,
+        "rgb": 3404,
+        "posed": 3304,
+        "centers": 3304,
+        "zero": 0,
+        "single": 466,
+        "multi": 626
+      },
+      "strict_two": {
+        "houses": 12,
+        "floors": 14,
+        "rooms": 57,
+        "rgb": 254,
+        "posed": 252,
+        "centers": 252,
+        "zero": 0,
+        "single": 0,
+        "multi": 57,
+        "selected": 114
+      },
+      "partial_two": {
+        "houses": 132,
+        "floors": 202,
+        "rooms": 1741,
+        "rgb": 5033,
+        "posed": 4739,
+        "centers": 4739,
+        "zero": 167,
+        "single": 644,
+        "multi": 930,
+        "selected": 1860
+      }
+    }
+  },
+  "audit": {
+    "status": "passed",
+    "houses": 1575,
+    "floors": 2737,
+    "unique_rgb_hashes": 67448,
+    "verified_links": 67448,
+    "manifest_digest": "dd39b9a3944a95921dc95f8f49a967a92d12ec6d30f7c743b5bdce11e770b728"
+  },
+  "model_inference": false,
+  "prior_test_diagnostic_use": true,
+  "common_two_room_keys": 987,
+  "strict_two_test": [
+    "0218/floor_00",
+    "0278/floor_01",
+    "0311/floor_01",
+    "0311/floor_02",
+    "0322/floor_02",
+    "0528/floor_01",
+    "0969/floor_01",
+    "0969/floor_02",
+    "1025/floor_03",
+    "1069/floor_03",
+    "1175/floor_01",
+    "1436/floor_00",
+    "1490/floor_01",
+    "1506/floor_01"
+  ],
+  "regression_0528": {
+    "floor": "0528/floor_01",
+    "groups_poses_and_draw_match": true,
+    "reference_area_m2": 121.79454041857744,
+    "reference": "experiments/polylayout_0528_all55/inventory.json"
+  }
+}
