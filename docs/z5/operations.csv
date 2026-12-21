@@ -1,0 +1,345 @@
+﻿编号,环节,操作,输入,计算或条件,输出,源码位置
+V.01.01,冻结前端与双路查询,统一图幅,同房 RGB 全景,双三次插值到宽 1024、高 512 像素。,RGB 图,portallayout/continuation/wall_features.py:103
+V.01.02,冻结前端与双路查询,归一化像素,RGB 图,三通道像素转浮点后除以 255。,图像张量 I,portallayout/continuation/wall_features.py:192
+V.01.03,冻结前端与双路查询,提取图像特征,I,冻结的 Bi-Layout 编码 RGB，保留二维金字塔和高度压缩后的列特征。,金字塔、列特征,portallayout/models/bi_layout.py:181
+V.01.04,冻结前端与双路查询,按方位排列,列特征,将方位维换到通道维之前，保留解码前特征供开口头使用。,256 列特征 X,portallayout/models/bi_layout.py:194
+V.01.05,冻结前端与双路查询,编码方位,X,用正弦位置编码标识各列。,位置特征,portallayout/models/bi_layout.py:199
+V.01.06,冻结前端与双路查询,解码局部边界,列特征、位置特征,用局部分支的内容查询和位置查询解码。,局部特征,portallayout/models/bi_layout.py:205
+V.01.07,冻结前端与双路查询,解码延伸边界,列特征、位置特征,用原分支的内容查询和位置查询解码。,延伸特征,portallayout/models/bi_layout.py:214
+V.01.08,冻结前端与双路查询,读出局部深度,局部特征,逐列执行局部深度头。,new_depth,portallayout/models/bi_layout.py:137
+V.01.09,冻结前端与双路查询,读出延伸深度,延伸特征,逐列执行原深度头。,depth,portallayout/models/bi_layout.py:127
+V.02.01,米制观测与房高,指定分支语义,两支深度,按 extended_first 映射 new_depth 为局部、depth 为延伸，不按大小重排。,原始 zₙ、z_f,portallayout/models/cross_scene_matcher.py:270
+V.02.02,米制观测与房高,恢复局部墙距,zₙ、相机高 h,"n = h × max(|zₙ|, 0.001)。",局部墙距 n，米,experiments/polylayout_four_view/frontend.py:54
+V.02.03,米制观测与房高,恢复延伸墙距,z_f、h,"f = h × max(|z_f|, 0.001)。",延伸墙距 f，米,experiments/polylayout_four_view/frontend.py:55
+V.02.04,米制观测与房高,逐列读高度比,两支解码特征,每支各用线性头将每列投至 1 维。,两组 256 维序列,portallayout/models/bi_layout.py:141
+V.02.05,米制观测与房高,聚合整图高度比,两组高度序列,每支各沿 256 个方位线性映射到一个标量。,两个高度比,portallayout/models/bi_layout.py:143
+V.02.06,米制观测与房高,平均两支比例,两个高度比,相加后除以 2。,单图高度比 a,portallayout/models/bi_layout.py:163
+V.02.07,米制观测与房高,恢复单图房高,a、h,仅当 a 有限且为正时，Hᵢ = h(1+a)，否则缺失。,各机位房高 Hᵢ,experiments/polylayout_four_view/frontend.py:69
+V.02.08,米制观测与房高,汇总房高,同房有效 Hᵢ,房间拟合时取有效房高的中位数。全部缺失则保留缺失。,固定房高 H,experiments/polylayout_continuation/geometry.py:147
+V.03.01,逐列开口概率,稳定深度,zₙ、z_f,"逐元素取 max(|z|,10⁻⁶)，使用未乘相机高的量。",u、v,portallayout/models/cross_scene_matcher.py:323
+V.03.02,逐列开口概率,求正差,u、v,"Δ = max(v−u,0)。",绝对延伸量 Δ,portallayout/models/cross_scene_matcher.py:325
+V.03.03,逐列开口概率,求相对差,Δ、u,"t = min(Δ/u,10)。",相对延伸量 t,portallayout/models/cross_scene_matcher.py:326
+V.03.04,逐列开口概率,求对数比,u、v,"将 log(v/u) 截到 [0,4]。",对数比 l,portallayout/models/cross_scene_matcher.py:327
+V.03.05,逐列开口概率,相对峰值,相对差 t,除以全图 256 列的最大 t，分母下限为 10⁻⁶。,峰值占比,portallayout/models/cross_scene_matcher.py:330
+V.03.06,逐列开口概率,幅度门控,相对差 t,计算 t/(t+0.1)。,幅度因子,portallayout/models/cross_scene_matcher.py:331
+V.03.07,逐列开口概率,形成几何先验,峰值占比、幅度因子,对应位置相乘。,开口先验 G,portallayout/models/cross_scene_matcher.py:332
+V.03.08,逐列开口概率,特征标准化,X,沿特征通道做层归一化。,X′,portallayout/models/cross_scene_matcher.py:335
+V.03.09,逐列开口概率,拼接几何量,X′ 与 Δ、t、l,沿通道拼接。,逐列开口特征,portallayout/models/cross_scene_matcher.py:335
+V.03.10,逐列开口概率,压缩通道,逐列开口特征,1×1 卷积投至 128 维。,128 维响应,portallayout/models/cross_scene_matcher.py:336
+V.03.11,逐列开口概率,激活通道,投影响应,逐元素 GELU。,128 维特征,portallayout/models/cross_scene_matcher.py:336
+V.03.12,逐列开口概率,方位补列,128 维特征,两端各从另一端补入 2 列。,260 列特征,portallayout/models/cross_scene_matcher.py:337
+V.03.13,逐列开口概率,编码局部上下文,补齐序列,沿方位做核宽 5 的卷积。,256 列响应,portallayout/models/cross_scene_matcher.py:338
+V.03.14,逐列开口概率,上下文激活,卷积响应,逐元素 GELU。,上下文,portallayout/models/cross_scene_matcher.py:338
+V.03.15,逐列开口概率,读开口通道,上下文,1×1 卷积输出两个通道，取第一支。,学习项 ℓ,portallayout/models/cross_scene_matcher.py:339
+V.03.16,逐列开口概率,转为先验分数,G,4(G−0.5)。,先验 logit,portallayout/models/cross_scene_matcher.py:343
+V.03.17,逐列开口概率,合并分数,学习项与先验,ℓ+4(G−0.5)。,总 logit,portallayout/models/cross_scene_matcher.py:344
+V.03.18,逐列开口概率,得到开口概率,总 logit,执行 sigmoid。下游始终读取连续值。,开口概率 p,portallayout/models/cross_scene_matcher.py:345
+V.04.01,已知位姿与多机位分窗,生成局部射线,256 个方位列,按列中心生成全景相机的局部水平射线。,局部方向,experiments/polylayout_four_view/frontend.py:40
+V.04.02,已知位姿与多机位分窗,转到世界坐标,局部方向、已知偏航角,ZInD 先作坐标约定转换，再按偏航角旋转。,世界单位射线 rᵢᵤ,experiments/polylayout_four_view/frontend.py:42
+V.04.03,已知位姿与多机位分窗,判定整房窗口,同房机位数 V,多机位房 V≤4 时全部入窗。V>4 时逐个机位作主视图。,主视图索引,portallayout/continuation/round2_full.py:64
+V.04.04,已知位姿与多机位分窗,求平面间距,米制平面中心 cᵢ,对每对机位求欧氏距离。,机位间距矩阵,portallayout/continuation/round2_full.py:66
+V.04.05,已知位姿与多机位分窗,排除自身,机位间距矩阵,将对角元设为正无穷，避免同位置机位的排序歧义。,候选间距,portallayout/continuation/round2_full.py:68
+V.04.06,已知位姿与多机位分窗,选最近邻机,候选间距,每行稳定升序排序，取最近三个邻机。,三邻机索引,portallayout/continuation/round2_full.py:70
+V.04.07,已知位姿与多机位分窗,合并重复窗口,主机位与三邻机,以排序后的四个索引作键，同一组共用一次前向计算。,窗口与所属主机位,portallayout/continuation/round2_full.py:72
+V.04.08,已知位姿与多机位分窗,读取投影高度,机位记录,ZInD 用给定相机高，Stanford 用外参中的相机世界 Z 坐标。,相机高度坐标 zᵢ,portallayout/continuation/wall_features.py:195
+V.05.01,单图外观与同点匹配特征,取冻结特征图,二维金字塔,取索引 1 的第二层。单图外观与跨视图匹配从这里分支。,特征图 F,portallayout/continuation/wall_features.py:193
+V.05.02,单图外观与同点匹配特征,池化图像高度,F,沿图像高度求均值。,每列的通道向量,portallayout/continuation/wall_features.py:148
+V.05.03,单图外观与同点匹配特征,压缩通道分组,通道向量,按顺序平分为 32 组，组内求均值。,32 通道序列,portallayout/continuation/wall_features.py:148
+V.05.04,单图外观与同点匹配特征,映射列中心,列 u、特征宽 w,t = (u+0.5)w/256−0.5。,连续特征列 t,portallayout/continuation/wall_features.py:150
+V.05.05,单图外观与同点匹配特征,插值列外观,t、32 通道序列,首尾循环，在相邻两列之间线性插值。,外观 V×256×32,portallayout/continuation/wall_features.py:152
+V.05.06,单图外观与同点匹配特征,外观标准化,32 维列外观,对每列作 LayerNorm。,归一化外观,portallayout/models/layout_termination.py:135
+V.05.07,单图外观与同点匹配特征,压缩外观,归一化外观,线性投影 32→8。,8 维列外观,portallayout/models/layout_termination.py:135
+V.05.08,单图外观与同点匹配特征,生成固定投影,原通道数 C,用种子 20261220 生成 64×C 个 ±1 权值，再除以 √64。,固定投影矩阵,portallayout/continuation/wall_features.py:140
+V.05.09,单图外观与同点匹配特征,压缩匹配特征,F、固定投影矩阵,对原二维特征图做固定 1×1 卷积。,64 通道匹配图,portallayout/continuation/wall_features.py:155
+V.05.10,单图外观与同点匹配特征,补环形边界,64 通道匹配图,左侧补末列，右侧补首列。,环绕匹配图,portallayout/continuation/wall_features.py:156
+V.06.01,沿射线构造三维候选点,构建距离网格,米制距离,0.05–0.95、1–15.75、16–20.5 m，步长依次为 0.1、0.25、0.5 m。,80 个格中心 gₖ,portallayout/continuation/wall_features.py:18
+V.06.02,沿射线构造三维候选点,构建高度层,主视图 zᵢ,加上 −1、−0.5、0、0.5、1 米五个偏移。,五层高度 zᵢₗ,portallayout/continuation/wall_features.py:168
+V.06.03,沿射线构造三维候选点,分块距离轴,80 个格中心,每 16 格一批，控制特征采样显存。,5 个距离块,portallayout/continuation/wall_features.py:173
+V.06.04,沿射线构造三维候选点,生成平面点,cᵢ、rᵢᵤ、gₖ,Xᵢᵤₖ = cᵢ + gₖ rᵢᵤ。,候选平面坐标 X,portallayout/continuation/wall_features.py:174
+V.06.05,沿射线构造三维候选点,附加高度,X、zᵢₗ,每个平面点分别拼接五个高度。,三维候选点 Q,portallayout/continuation/wall_features.py:176
+V.06.06,沿射线构造三维候选点,转到目标机位,Q、目标相机中心 Cⱼ,Δ = Q−Cⱼ。目标相机包括主机和同窗邻机。,相对三维向量 Δ,portallayout/continuation/wall_features.py:109
+V.06.07,沿射线构造三维候选点,投影至全景图,Δ、目标机位姿态,ZInD 用首列方向和旋向算经纬。Stanford 先还原 X 镜像，再按外参转到相机系。,"连续全景坐标 u,v",portallayout/continuation/wall_features.py:115
+V.06.08,沿射线构造三维候选点,环绕经度,投影横坐标 u,u 对 1 取余，使左右接缝连续。,环形横坐标,portallayout/continuation/wall_features.py:126
+V.07.01,五高度跨视图相关,转换采样坐标,u、v、补边后宽 W,横轴取 2[u(W−2)+1]/W−1，纵轴取 2v−1。,归一化采样坐标,portallayout/continuation/wall_features.py:132
+V.07.02,五高度跨视图相关,插值二维特征,环绕匹配图、采样坐标,双线性插值，竖直越界用边缘值，align_corners=False。,各机位同点特征,portallayout/continuation/wall_features.py:133
+V.07.03,五高度跨视图相关,归一化向量,各机位同点特征,按通道做 L2 归一化。,单位特征,portallayout/continuation/wall_features.py:182
+V.07.04,五高度跨视图相关,抽取主视图,目标机位×主机位特征,以两个机位轴的对角线取得点在主视图中的特征。,主视图单位特征,portallayout/continuation/wall_features.py:183
+V.07.05,五高度跨视图相关,求同点余弦,主视图与目标机位单位特征,在同一世界坐标处对 64 个通道作内积。,逐高度余弦,portallayout/continuation/wall_features.py:184
+V.07.06,五高度跨视图相关,整理邻机顺序,逐高度余弦,剔除主机自身，余下机位按索引升序排列。,每格每邻机 5 个值,portallayout/continuation/wall_features.py:185
+V.07.07,五高度跨视图相关,量化缓存,余弦值,"截到 [−1,1]，乘 127 后用 torch.round 取最近整数并转 int8。",分块量化值,portallayout/continuation/wall_features.py:186
+V.07.08,五高度跨视图相关,恢复距离轴,分块量化值,沿距离维拼接，V 为当前窗口机位数。,V×256×80×(V−1)×5,portallayout/continuation/wall_features.py:187
+V.07.09,五高度跨视图相关,还原余弦值,缓存相关量,按当前视图顺序索引，再转半精度并除以 127。,5 维相关特征,portallayout/continuation/layout_runner.py:88
+V.08.01,邻机几何的连续列采样,求相机基线,主机 cᵢ、邻机 cⱼ,B = ‖cᵢ−cⱼ‖₂。,基线 B,portallayout/models/layout_termination.py:17
+V.08.02,邻机几何的连续列采样,求邻机观测方向,平面点 X、cⱼ,b = X−cⱼ。,相对向量 b,portallayout/models/layout_termination.py:18
+V.08.03,邻机几何的连续列采样,求投影距离,b,ρ = ‖b‖₂。,点到邻机距离 ρ,portallayout/models/layout_termination.py:19
+V.08.04,邻机几何的连续列采样,判断方位旋向,"邻机前两条射线 r₀,r₁",取二维叉积 r₀×r₁ 的符号。,旋向 ε,portallayout/models/layout_termination.py:21
+V.08.05,邻机几何的连续列采样,求相对方位角,邻机首列 r₀、b,"θ = atan2(r₀×b, r₀·b)。",方位角 θ,portallayout/models/layout_termination.py:23
+V.08.06,邻机几何的连续列采样,映射连续列,θ、ε,v = εθ × 256/(2π)。,邻机连续列 v,portallayout/models/layout_termination.py:25
+V.08.07,邻机几何的连续列采样,插值邻机观测,"v、邻机 n,f,p",按 v 的小数部分线性插值，左右列索引对 256 取余。,"邻机 nⱼ,fⱼ,pⱼ",portallayout/models/layout_termination.py:38
+V.08.08,邻机几何的连续列采样,计算视线夹角,b、ρ、主射线 r,"κ = (b·r)/max(ρ,10⁻⁵)。",夹角余弦 κ,portallayout/models/layout_termination.py:27
+V.09.01,构造 11 维几何量与联合证据,标准化墙距差,nⱼ、fⱼ、ρ,分别计算 (nⱼ−ρ)、(fⱼ−ρ) 除以 0.25+0.1ρ，截到 ±8。,2 维偏差,portallayout/models/layout_termination.py:152
+V.09.02,构造 11 维几何量与联合证据,计算对数距离,ρ、nⱼ、fⱼ、B,四个距离分别取 log(1+x)。,4 维尺度量,portallayout/models/layout_termination.py:154
+V.09.03,构造 11 维几何量与联合证据,计算角度分量,κ,"保留 κ，同时求 √max(0,1−κ²)。",2 维角度量,portallayout/models/layout_termination.py:156
+V.09.04,构造 11 维几何量与联合证据,压缩距离差,nⱼ、fⱼ、ρ、gₖ,分别对 fⱼ−nⱼ 和 ρ−gₖ 取 tanh。,2 维有界差值,portallayout/models/layout_termination.py:157
+V.09.05,构造 11 维几何量与联合证据,按训练顺序拼接,前述 10 项、pⱼ,依次为两偏差、三对数距离、pⱼ、对数基线、两角度量、两有界差。,11 维几何特征,portallayout/models/layout_termination.py:152
+V.09.06,构造 11 维几何量与联合证据,拼接同点相关,11 维几何、5 维相关,按同一主列、距离格和邻机拼接两支。,16 维联合输入,portallayout/models/layout_termination.py:160
+V.09.07,构造 11 维几何量与联合证据,投影联合输入,16 维联合输入,线性映射 16→32。,第一层响应,portallayout/models/layout_termination.py:136
+V.09.08,构造 11 维几何量与联合证据,激活联合输入,第一层响应,逐元素 GELU。,32 维隐特征,portallayout/models/layout_termination.py:136
+V.09.09,构造 11 维几何量与联合证据,映射证据,32 维隐特征,线性投影 32→32。,第二层响应,portallayout/models/layout_termination.py:136
+V.09.10,构造 11 维几何量与联合证据,激活证据,第二层响应,逐元素 GELU。,邻机证据 e,portallayout/models/layout_termination.py:136
+V.10.01,邻机三态回注与有效视图统计,预测三态得分,邻机证据 e,逐格逐邻机用线性层将 32 维映射至 3 维。,三态 logits,portallayout/models/layout_termination.py:163
+V.10.02,邻机三态回注与有效视图统计,归一化三态,三态 logits,沿类别维做 softmax，类别为支持边界、边界前方、边界后方。,三态概率向量,portallayout/models/layout_termination.py:164
+V.10.03,邻机三态回注与有效视图统计,嵌入软状态,三态概率向量,无偏置线性投影 3→32。,状态嵌入,portallayout/models/layout_termination.py:138
+V.10.04,邻机三态回注与有效视图统计,回注软状态,状态嵌入、e,将嵌入逐项加回原邻机证据，不对类别取硬判定。,更新证据 e′,portallayout/models/layout_termination.py:164
+V.10.05,邻机三态回注与有效视图统计,排除退化投影,基线 B、点距 ρ,只保留 B 和 ρ 均大于 0.0001 m 的邻机。,有效掩码 m,portallayout/models/layout_termination.py:165
+V.10.06,邻机三态回注与有效视图统计,计算有效分母,m,"N = max(1,Σⱼ mⱼ)。",归一化分母 N,portallayout/models/layout_termination.py:167
+V.10.07,邻机三态回注与有效视图统计,求邻机均值,e′、m、N,μ = Σⱼ mⱼ e′ⱼ/N。,32 维均值 μ,portallayout/models/layout_termination.py:168
+V.10.08,邻机三态回注与有效视图统计,求邻机方差,e′、m、N、μ,ν = Σⱼ mⱼ(e′ⱼ−μ)²/N，逐通道计算。,32 维方差 ν,portallayout/models/layout_termination.py:169
+P.01.01,融合本列外观与距离编码,编码原始观测,n、f、p,"拼接 log(1+n)、log(1+f)、p、tanh(f−n)、clip((f−n)/max(n,0.05),±4)。",5 维列观测,portallayout/models/layout_termination.py:180
+P.01.02,融合本列外观与距离编码,广播逐列信息,5 维观测、8 维外观,沿最后一维拼接，复用到每列全部 80 个格。,每格 13 维本列特征,portallayout/models/layout_termination.py:182
+P.01.03,融合本列外观与距离编码,标准化远端差,gₖ、f,uₖ = (gₖ−f)/(0.18+0.05f)。,相对远端偏移 uₖ,portallayout/models/layout_termination.py:183
+P.01.04,融合本列外观与距离编码,编码距离格,gₖ、n、uₖ,拼接 log(1+gₖ)、tanh((gₖ−n)/0.25)、tanh(uₖ)。,3 维格编码,portallayout/models/layout_termination.py:184
+P.01.05,融合本列外观与距离编码,合并四路信息,μ、ν、本列特征、格编码,按 32+32+13+3 拼接，最后一维是通道，区别于 80 个距离格。,80 维格特征,portallayout/models/layout_termination.py:186
+P.01.06,融合本列外观与距离编码,投影融合通道,80 维格特征,逐格执行线性映射 80→64。,64 维融合特征,portallayout/models/layout_termination.py:139
+P.02.01,方位与距离的二维残差编码,重排张量,B×V×256×80×64,合并批次与视图轴，将通道移到方位轴之前。,(B·V)×64×256×80,portallayout/models/layout_termination.py:187
+P.02.02,方位与距离的二维残差编码,环绕方位,残差块输入 x,方位维前端补末列，后端补首列。距离轴不环绕。,扩展方位特征,portallayout/models/layout_termination.py:122
+P.02.03,方位与距离的二维残差编码,提取二维邻域,扩展方位特征,3×3 无偏置卷积，距离两端各补 1 格零。,64 通道响应,portallayout/models/layout_termination.py:117
+P.02.04,方位与距离的二维残差编码,归一化通道,卷积响应,执行 BatchNorm2d，推理采用训练期统计。,标准化响应,portallayout/models/layout_termination.py:118
+P.02.05,方位与距离的二维残差编码,非线性变换,标准化响应,逐元素应用 GELU。,残差项,portallayout/models/layout_termination.py:118
+P.02.06,方位与距离的二维残差编码,加入残差,残差项、x,与块输入相加。三个独立残差块串联，后两块重复上述操作。,编码特征 h,portallayout/models/layout_termination.py:122
+P.02.07,方位与距离的二维残差编码,读出五个通道,编码特征 h,逐格线性映射 64→5，恢复批次、机位、列、距离格轴。,"aₖ,bₖ,cₖ,eₖ,δₖ",portallayout/models/layout_termination.py:188
+P.03.01,把墙距先验转为终止条件,构建远端先验,uₖ、可学习参数 α,πₖ = −α log(1+uₖ²)，α 初值 1.5。,80 个先验对数分数,portallayout/models/layout_termination.py:190
+P.03.02,把墙距先验转为终止条件,聚合后续格,π₁…π₈₀,对后续格的 exp(π) 之和取对数，逆序累积得到 Rₖ = log Σ(j>k) exp(πⱼ)。,后续对数总量 Rₖ,portallayout/models/layout_termination.py:53
+P.03.03,把墙距先验转为终止条件,转为条件先验,πₖ、Rₖ,在前 79 格取 Hₖ = πₖ−Rₖ。末格吸收剩余概率。,条件 logit Hₖ,portallayout/models/layout_termination.py:53
+P.03.04,把墙距先验转为终止条件,叠加网络证据,aₖ、bₖ、Hₖ,zₖ = bₖ−aₖ+Hₖ。,终止 logit zₖ,portallayout/models/layout_termination.py:56
+P.04.01,首次终止位置的概率分布,计算未停对数值,zₖ,前 79 格分别取 log σ(−zₖ)。,逐格条件未停对数值,portallayout/models/layout_termination.py:58
+P.04.02,首次终止位置的概率分布,累积进入概率,逐格条件未停对数值,从近到远做前缀和，首格前补 0，得到到达各格的对数概率。,进入对数概率 Uₖ,portallayout/models/layout_termination.py:43
+P.04.03,首次终止位置的概率分布,计算终止对数值,zₖ,前 79 格取 log σ(zₖ)，第 80 格填 0，即到达后必停。,条件终止对数值 Tₖ,portallayout/models/layout_termination.py:60
+P.04.04,首次终止位置的概率分布,计算首停对数值,Uₖ、Tₖ,log pₖ = Uₖ + Tₖ。这里 pₖ 表示本格首次终止概率。,首停对数概率,portallayout/models/layout_termination.py:60
+P.04.05,首次终止位置的概率分布,还原概率质量,首停对数概率,取 exp 得到 pₖ。80 格概率总和为 1。,80 格终止质量 pₖ,portallayout/models/layout_termination.py:196
+P.05.01,独立穿越事件分支,预测穿越倾向,前 79 格的 cₖ、eₖ,yₖ = eₖ−cₖ−4。Z5 不把终止条件传入穿越头。,穿越 logit yₖ,portallayout/models/layout_termination.py:57
+P.05.02,独立穿越事件分支,累积未穿越概率,yₖ,对 log σ(−yₖ) 求前缀和，首格前补 0。,未穿越对数概率 Vₖ,portallayout/models/layout_termination.py:59
+P.05.03,独立穿越事件分支,计算首穿概率,Vₖ、yₖ,在前 79 格求 exp[Vₖ + log σ(yₖ)]，第 80 格填 0。,逐格首穿概率,portallayout/models/layout_termination.py:61
+P.05.04,独立穿越事件分支,读取无穿越事件,V₈₀,末项对应前 79 格全部未穿越的对数概率。该支不直接输入几何拟合。,无穿越对数概率,portallayout/models/layout_termination.py:61
+P.06.01,连续距离、期望与窗口汇总,修正格中心,gₖ、距离残差 δₖ,sₖ = gₖ + δₖ。保留每格连续偏移。,修正支持位置 sₖ,portallayout/models/wall_posterior.py:41
+P.06.02,连续距离、期望与窗口汇总,求期望墙距,pₖ、sₖ,"d = max(0.03,Σₖ pₖsₖ)，沿 80 格求和。",每列期望墙距 d,portallayout/models/layout_termination.py:197
+P.06.03,连续距离、期望与窗口汇总,核对导出一致性,导出 pₖ、sₖ 和网络 d,重算期望值，与网络值比较。绝对和相对容差均为 10⁻⁶。,一致性检查结果,portallayout/models/wall_posterior.py:43
+P.06.04,连续距离、期望与窗口汇总,分离几何输入,已核对的 pₖ、sₖ、d,仅导出 mass、support、depth。拟合起点用 d，分布精修用 pₖ 和 sₖ。,三组后端输入,portallayout/models/wall_posterior.py:45
+P.06.05,连续距离、期望与窗口汇总,写回主机位,各窗口预测、主机位索引,超过四机位时只写当前窗口负责的主机位，同一机位只写一次。,整房全部机位预测,portallayout/continuation/round2_full.py:121
+T.01.01,从同一份期望墙距生成五套采样,枚举采样相位,256 个方位列,"按（步长，起始列）依次取 (1,0)、(2,0)、(2,1)、(4,0)、(4,2)","五套 (s,o)",portallayout/continuity_evidence/pool.py:12
+T.01.02,从同一份期望墙距生成五套采样,生成索引,"相位 (s,o)",从第 o 列起，每隔 s 列取一列，按 0 起始编号,索引序列 I,portallayout/continuation/module_study.py:12
+T.01.03,从同一份期望墙距生成五套采样,抽取观测,I、同房全部机位,各机位同步截取 I 上的射线与逐列观测，保留机位中心和室高,相位观测,portallayout/continuation/module_study.py:13
+T.01.04,从同一份期望墙距生成五套采样,抽取目标,I、Z5 期望墙距 d,"取 d[:,I] 供几何拟合。T2 字符串指定求解方式，不再运行网络",相位墙距,portallayout/continuation/module_study.py:15
+T.01.05,从同一份期望墙距生成五套采样,核对机位,相位观测,要求数据维度匹配且至少有两个不同平面中心,可拟合机位组,experiments/polylayout_continuation/geometry.py:24
+T.01.06,从同一份期望墙距生成五套采样,初始化权重,相位墙距,为每条射线设置相同权重 1,单位权重,experiments/polylayout_continuation/geometry.py:127
+T.01.07,从同一份期望墙距生成五套采样,检查距离,相位墙距,剔除含非有限值或非正墙距的候选,有效墙距,experiments/polylayout_continuation/geometry.py:128
+T.01.08,从同一份期望墙距生成五套采样,归一化方向,方位射线 r,取 r/‖r‖。若缺有效方向，当前候选失败,单位射线,experiments/polylayout_four_view/radial.py:53
+T.02.01,估计单房曼哈顿方向,生成端点,中心 c、单位射线 r、墙距 d,计算每列平面点 c+d r,端点序列 X,experiments/polylayout_four_view/radial.py:95
+T.02.02,估计单房曼哈顿方向,确定跨度,当前相位列数 N,"取 k=max(1,⌊N/64⌋)",邻列跨度 k,experiments/polylayout_four_view/radial.py:96
+T.02.03,估计单房曼哈顿方向,估计边向量,X、k,用循环列计算 eᵢ=Xᵢ₊ₖ−Xᵢ,局部方向向量 e,experiments/polylayout_four_view/radial.py:97
+T.02.04,估计单房曼哈顿方向,计算长度,e,计算 L=‖e‖₂,边长 L,experiments/polylayout_four_view/radial.py:98
+T.02.05,估计单房曼哈顿方向,筛选邻边,L、该机位墙距 d,"只保留 0.02 m＜L＜max(0.6 m,0.32 median(d)) 的边",有效边,experiments/polylayout_four_view/radial.py:99
+T.02.06,估计单房曼哈顿方向,取方向角,有效边 e,"计算 α=atan2(eᵧ,eₓ)",局部角度 α,experiments/polylayout_four_view/radial.py:101
+T.02.07,估计单房曼哈顿方向,机位内投票,α、L,按长度加权平均 exp(4iα)，跳过无有效边的机位,每机位方向票,experiments/polylayout_four_view/radial.py:102
+T.02.08,估计单房曼哈顿方向,机位间汇总,方向票,对可用机位等权求均值。全无支持则候选失败,房间方向复数 z,experiments/polylayout_four_view/radial.py:105
+T.03.01,从每个机位建形并融合,还原主轴,房间方向复数 z,取 θ=arg(z)/4，将相差 90° 的方向视作等价,初始朝向 θ,experiments/polylayout_continuation/geometry.py:64
+T.03.02,从每个机位建形并融合,转入局部系,X、θ,以行向量计算 X R(θ)，把主轴转到局部坐标轴,局部端点,experiments/polylayout_four_view/radial.py:119
+T.03.03,从每个机位建形并融合,按方位排序,方位射线 r,"按 atan2(rᵧ,rₓ) 递增排序",环形顺序,experiments/polylayout_four_view/radial.py:120
+T.03.04,从每个机位建形并融合,封闭星形,局部端点、环形顺序,顺序连点并闭合，若无效或面积非正则候选失败,每机位可见多边形,experiments/polylayout_four_view/radial.py:121
+T.03.05,从每个机位建形并融合,估计尺度,相位墙距 d,对每个机位取墙距中位数，再跨机位取中位数,房间尺度 b,experiments/polylayout_four_view/radial.py:125
+T.03.06,从每个机位建形并融合,合并多视图,可见多边形,在同一局部坐标系求几何并集,可见区域 Ω,experiments/polylayout_four_view/radial.py:126
+T.03.07,从每个机位建形并融合,试连通轮廓,多分量 Ω、b,"依次用半径 max(0.10,0.12b)、max(0.25,0.30b) 米闭运算，取首个非空单多边形",连通区域或未连通,experiments/polylayout_four_view/radial.py:133
+T.03.08,从每个机位建形并融合,处理残余断连,两次闭运算结果,若两次均未连通，取 Ω 的凸包，仅用于初始化,建形区域,experiments/polylayout_four_view/radial.py:139
+T.04.01,固定候选的正交墙段连接,提取外轮廓,建形区域,只保留外环，去除内孔,单环轮廓,experiments/polylayout_four_view/radial.py:140
+T.04.02,固定候选的正交墙段连接,逐级简化,外环、b,"依次用 max(0.04 m, f b) 简化，f 取 0.025、0.055、0.10、0.20",逆时针顶点,experiments/polylayout_four_view/radial.py:146
+T.04.03,固定候选的正交墙段连接,量化法向轴,相邻顶点差 e,以绝对变化较小的坐标轴为该边法向轴,法向轴编号 n,experiments/polylayout_four_view/radial.py:148
+T.04.04,固定候选的正交墙段连接,检查转折数,n,统计环上法向轴改变次数，只接受 4 至 24 次,可用转折,experiments/polylayout_four_view/radial.py:150
+T.04.05,固定候选的正交墙段连接,合并同向边,可用转折,从首个转折处开始，沿环把法向轴相同的相邻边分为一组,墙段组,experiments/polylayout_four_view/radial.py:153
+T.04.06,固定候选的正交墙段连接,定位墙线,组内边中点、长度,按边长加权平均中点在法向轴上的坐标,墙偏移向量 a,experiments/polylayout_four_view/radial.py:157
+T.04.07,固定候选的正交墙段连接,验收正交轮廓,相邻墙线交点,取首个有效、面积＞0.01 m² 且覆盖所有机位的轮廓，失败则试下一简化级,初始墙段,experiments/polylayout_four_view/radial.py:160
+T.04.08,固定候选的正交墙段连接,矩形初始化,全部简化级失败,以局部外轮廓包围盒的四条边初始化，仍需拟合,备用墙段,experiments/polylayout_four_view/radial.py:164
+T.05.01,在每个候选内部优化朝向与墙位,组装拟合变量,θ、墙偏移 a,将 θ 和各墙偏移按环序串接,初值 x₀,experiments/polylayout_continuation/geometry.py:66
+T.05.02,在每个候选内部优化朝向与墙位,限制搜索范围,x₀、b,"朝向最多变化 ±12°，各墙偏移最多变化 ±B，B=max(0.4 m,0.5b)",上下界,experiments/polylayout_continuation/geometry.py:68
+T.05.03,在每个候选内部优化朝向与墙位,抽拟合列,相位列数 N,"每机位按 linspace(0,N−1,m) 取整数索引，m=min(96,N)",拟合射线,experiments/polylayout_continuation/geometry.py:71
+T.05.04,在每个候选内部优化朝向与墙位,求首交,当前参数 x、拟合射线,求有限墙段首交及导数，距离上限 3 max(d)+B。计算细节见墙距项,距离 h 与雅可比 J,experiments/polylayout_continuation/geometry.py:82
+T.05.05,在每个候选内部优化朝向与墙位,缩放距离残差,h、目标 d、m,计算 √(64/m)·(h−d)，普通候选没有额外自由空间残差,逐射线残差,experiments/polylayout_continuation/geometry.py:84
+T.05.06,在每个候选内部优化朝向与墙位,限制初值漂移,x、x₀,"计算 diag(0.10,0.15,…)(x−x₀)",正则残差,experiments/polylayout_continuation/geometry.py:76
+T.05.07,在每个候选内部优化朝向与墙位,鲁棒求解,两类残差、雅可比、上下界,用 soft_l1，尺度 0.20，最多 18 次函数评估，ftol 与 xtol 均为 0.002,拟合解 x*,experiments/polylayout_continuation/geometry.py:99
+T.05.08,在每个候选内部优化朝向与墙位,分步验收,x₀、x*,按 1、1/2、1/4、0 插值，取首个合法、面积＞0.01 m² 且覆盖机位的轮廓,候选或失败,experiments/polylayout_continuation/geometry.py:103
+T.06.01,在原始全部方向上统一评分,关闭投票掩码,全部 V×256 列,设置 M 全假，所有列参与评分，近墙投票项为 0,全列评分范围,portallayout/continuation/round2_solver.py:26
+T.06.02,在原始全部方向上统一评分,排除失败,候选状态,给失败候选分配 +∞，跳过后续几何评分,无效代价,portallayout/continuation/verify.py:96
+T.06.03,在原始全部方向上统一评分,求射线交点,单位射线 r、墙段向量 e、墙起点减机位 Δ,计算 t=(Δ×e)/(r×e)，u=(Δ×r)/(r×e),射线距离与段内比例,experiments/polylayout_four_view/radial.py:25
+T.06.04,在原始全部方向上统一评分,过滤越界交点,t、u、r×e,保留 abs(r×e)＞10⁻⁹、0≤u≤1、t＞0 的交点，否则记 +∞,可见交点距离,experiments/polylayout_four_view/radial.py:27
+T.06.05,在原始全部方向上统一评分,重算首交,全部墙段交点,沿每条原始射线取最小距离，不沿用拟合列子集,全列首交 h,portallayout/continuation/verify.py:101
+T.06.06,在原始全部方向上统一评分,距离误差,h、原始 d,"平均 min(abs(h−d),1)",距离代价 L,portallayout/continuation/verify.py:106
+T.06.07,在原始全部方向上统一评分,提前截断,h、原始 d,"平均 clip(d−h−0.10,0,1)",自由空间代价 F,portallayout/continuation/verify.py:107
+T.06.08,在原始全部方向上统一评分,合成候选代价,L、F、边数 K,计算 S=L+0.25F+0.0005K,候选分数 S,portallayout/continuation/verify.py:109
+T.07.01,选出 A0 或保留失败,选择相位,五个分数 S,取首个最小值的索引,相位编号 j,portallayout/continuation/module_study.py:21
+T.07.02,选出 A0 或保留失败,检验最低分,Sⱼ,有限时返回对应轮廓，否则返回索引 −1 与空值,可用候选或空,portallayout/continuation/module_study.py:22
+T.07.03,选出 A0 或保留失败,登记失败,空候选,写入 no_valid_candidate，保留失败状态,无有效预测,portallayout/continuation/round2_solver.py:28
+T.07.04,选出 A0 或保留失败,绑定初值,有效候选、观测、Z5 输出,将所选轮廓与该房的全部观测、分布、边缘数据关联,共享精修输入,portallayout/continuation/round2_solver.py:30
+T.07.05,选出 A0 或保留失败,输出基线,所选初始结果,A0 直接输出初始结果，跳过五轮精修,A0,portallayout/continuation/round2_solver.py:79
+T.07.06,选出 A0 或保留失败,分发消融,同一份共享精修输入,每种精修配置独立从相同初值开始,C0 或 A1 至 A7,portallayout/continuation/round2_solver.py:80
+D.01.01,用 A0 初始化固定拓扑参数,保留失败结果,A0 状态,初始失败的房间直接传递原状态，不加入精修,有效房间集合,portallayout/geometry/wall_refinement.py:296
+D.01.02,用 A0 初始化固定拓扑参数,求局部原点,本房所有机位中心,取平面坐标的算术均值,原点 O,portallayout/geometry/wall_refinement.py:170
+D.01.03,用 A0 初始化固定拓扑参数,平移机位,机位中心、O,每个机位中心减去 O,局部机位 c,portallayout/geometry/wall_refinement.py:171
+D.01.04,用 A0 初始化固定拓扑参数,平移顶点,A0 顶点、O,每个轮廓顶点减去 O,局部顶点 X,portallayout/geometry/wall_refinement.py:173
+D.01.05,用 A0 初始化固定拓扑参数,确定初始角,首条边向量 e,"取 θ=atan2(eᵧ,eₓ)",初始角 θ,portallayout/geometry/wall_refinement.py:175
+D.01.06,用 A0 初始化固定拓扑参数,固定法向轴,边向量、θ,旋转入局部系后，取绝对分量较小的轴。墙数与环序固定,各墙法向轴 n,portallayout/geometry/wall_refinement.py:177
+D.01.07,用 A0 初始化固定拓扑参数,提取偏移,X、θ、n,取每条边起点在对应法向轴上的坐标,各墙偏移 a,portallayout/geometry/wall_refinement.py:179
+D.01.08,用 A0 初始化固定拓扑参数,初始化参数,θ、a、A0 室高,将 θ、a 拼成 x₀，令 x=x₀。C0 与 A1 至 A7 均固定室高,精修起点 x₀,portallayout/geometry/wall_refinement.py:185
+D.02.01,逐射线查找有限墙段首交,展开全部射线,V 台机位的原始观测,把 V×256 个方向展平成 N 条射线，每条关联自己的机位,射线与中心,portallayout/geometry/wall_refinement.py:199
+D.02.02,逐射线查找有限墙段首交,旋转观测,当前 θ、中心 c、射线 r,用 R(θ) 将行向量 c、r 转到房间轴系,局部 c、r,experiments/polylayout_continuation/geometry.py:35
+D.02.03,逐射线查找有限墙段首交,限定墙段范围,墙 j 相邻两墙的偏移,以二者最小值和最大值为切向端点，向外各放宽 10⁻⁷ m,"区间 [l,u]",experiments/polylayout_continuation/geometry.py:40
+D.02.04,逐射线查找有限墙段首交,与墙线求交,墙偏移 aⱼ、法向轴 n、c、r,求 t=(aⱼ−c[n])/r[n],墙线交距 t,experiments/polylayout_continuation/geometry.py:44
+D.02.05,逐射线查找有限墙段首交,求切向坐标,t、c、r、n,计算 q=c[1−n]+t r[1−n],切向坐标 q,experiments/polylayout_continuation/geometry.py:45
+D.02.06,逐射线查找有限墙段首交,筛选有限段,r[n]、q、t,要求 abs(r[n])＞10⁻⁹、l≤q≤u、t＞10⁻⁶ m，其他交点置 +∞,有效交距,experiments/polylayout_continuation/geometry.py:46
+D.02.07,逐射线查找有限墙段首交,取最近命中,每条射线对全部墙的交距,沿墙段维取最小交距及对应索引,首墙 j、距离 t,experiments/polylayout_continuation/geometry.py:48
+D.02.08,逐射线查找有限墙段首交,限制首交距离,t、全部期望墙距 d,"令 C=3 max(d)+max(0.4 m,0.5 median(d))，取 h=min(t,C)",首交 h、上限 C,portallayout/geometry/wall_refinement.py:201
+D.03.01,固定命中墙时求局部导数,初始化雅可比,N 条射线、参数 x,建立全零矩阵，每条射线对应一行,矩阵 J,experiments/polylayout_continuation/geometry.py:53
+D.03.02,固定命中墙时求局部导数,限定梯度范围,首交距 t、上限 C,只更新 t＜C 的行。未命中或达到上限的行保持零,有效导数行,experiments/polylayout_continuation/geometry.py:54
+D.03.03,固定命中墙时求局部导数,求逆方向分量,首墙 j 的法向轴 n,取 z=1/r[n],局部斜率 z,experiments/polylayout_continuation/geometry.py:56
+D.03.04,固定命中墙时求局部导数,墙位偏导,j、z,将 z 写入第 j 面墙偏移参数的列,∂h/∂aⱼ,experiments/polylayout_continuation/geometry.py:57
+D.03.05,固定命中墙时求局部导数,角度偏导,n、q、z,将 (2n−1)qz 写入朝向参数列,∂h/∂θ 与完整 J,experiments/polylayout_continuation/geometry.py:58
+D.04.01,分布开启时按 80 格重新分配权重,取对数质量,每格终止概率 pₖ,求 log pₖ，零质量格保留 −∞,对数质量,portallayout/geometry/wall_refinement.py:215
+D.04.02,分布开启时按 80 格重新分配权重,计算格偏差,首交 h、残差修正后的距离 sₖ,逐射线计算 Δₖ=h−sₖ,各格偏差,portallayout/geometry/wall_refinement.py:153
+D.04.03,分布开启时按 80 格重新分配权重,计算匹配分数,Δₖ、log pₖ、核宽 σ=0.20 m,取 ℓₖ=log pₖ−Δₖ²/(2σ²),各格对数权重,portallayout/geometry/wall_refinement.py:154
+D.04.04,分布开启时按 80 格重新分配权重,平移分数,每条射线的 ℓ,减去该射线 80 格的最大分数,稳定对数权重,portallayout/geometry/wall_refinement.py:155
+D.04.05,分布开启时按 80 格重新分配权重,恢复权重,平移后的分数,逐格取指数,非归一化权重 wₖ,portallayout/geometry/wall_refinement.py:156
+D.04.06,分布开启时按 80 格重新分配权重,计算分布梯度,wₖ、Δₖ、σ,对 h 的负对数混合密度梯度为 ΣwₖΔₖ/(σ²Σwₖ),逐射线梯度 v,portallayout/geometry/wall_refinement.py:157
+D.04.07,分布开启时按 80 格重新分配权重,设置局部曲率,核宽 σ,以 1/σ²=25 m⁻² 构造局部二次上界,精度 λ,portallayout/geometry/wall_refinement.py:227
+D.05.01,点估计对照与公共矩阵组装,点估计残差,首交 h、Z5 期望墙距 d,关闭分布时，计算 e=h−d,残差 e,portallayout/geometry/wall_refinement.py:223
+D.05.02,点估计对照与公共矩阵组装,鲁棒重加权,e,C0、A2、A3、A6 使用 λ=1/(0.2²√(1+(e/0.2)²)),逐射线精度 λ,portallayout/geometry/wall_refinement.py:230
+D.05.03,点估计对照与公共矩阵组装,点估计梯度,λ、e,计算 v=λe,逐射线梯度 v,portallayout/geometry/wall_refinement.py:235
+D.05.04,点估计对照与公共矩阵组装,投影局部曲率,J、所选分支精度 λ,计算 Hᴅ=Jᵀdiag(λ)J/N。标量 λ 对全部射线广播,墙距矩阵 Hᴅ,portallayout/geometry/wall_refinement.py:236
+D.05.05,点估计对照与公共矩阵组装,投影距离梯度,J、所选分支梯度 v,计算 gᴅ=Jᵀv/N,墙距梯度 gᴅ,portallayout/geometry/wall_refinement.py:237
+E.01.01,准备全景观测与相机坐标系,启用边缘项,消融配置,A2、A4、A6、A7 采用真实灰度边缘。关闭时跳过本分支。,边缘模式,portallayout/continuation/round2_solver.py:12
+E.01.02,准备全景观测与相机坐标系,转为灰度,按机位排序的 RGB 全景,对每张图调用 OpenCV 的 RGB2GRAY，保留像素强度。,灰度图 I,portallayout/geometry/wall_refinement.py:31
+E.01.03,准备全景观测与相机坐标系,构造相机基,ZInD 前两列射线,首列归一化为前向。前两列行列式符号决定水平朝向，竖轴朝下。,旋转 R，列偏移 u₀=0.5/256,portallayout/geometry/wall_refinement.py:37
+E.01.04,准备全景观测与相机坐标系,校正相机基,Stanford 发布的位姿,旋转矩阵第一列变号，抵消世界 X 轴镜像。,旋转 R，列偏移 u₀=0.5,portallayout/geometry/wall_refinement.py:33
+E.01.05,准备全景观测与相机坐标系,检查高度,灰度观测与初始室高 H,启用边缘项时要求观测存在、H 有限且为正。缺失时该房精修失败。,固定的室高 H,portallayout/geometry/wall_refinement.py:190
+E.01.06,准备全景观测与相机坐标系,确定机位高,机位高度或世界高程 z,ZInD 读给定高度。Stanford 用 z−median(z)+训练高度先验。,相对地面高度 hᵥ,portallayout/geometry/wall_refinement.py:192
+E.02.01,墙段中点采样与遮挡剔除,重建角点,相邻墙的法向轴和偏移,沿每个坐标轴取对应墙线的偏移，得到两条相邻墙线的交点。,局部角点 Pₘ,experiments/polylayout_four_view/radial.py:108
+E.02.02,墙段中点采样与遮挡剔除,分割墙段,每面墙的采样序号 i,sᵢ=(i+0.5)/32，i 从 0 到 31。,32 个中点参数,portallayout/geometry/wall_refinement.py:104
+E.02.03,墙段中点采样与遮挡剔除,求墙上点,Pₘ、Pₘ₊₁、sᵢ,Qᵢ=(1−sᵢ)Pₘ+sᵢPₘ₊₁，末墙接回首点。,局部采样点 Qᵢ,portallayout/geometry/wall_refinement.py:105
+E.02.04,墙段中点采样与遮挡剔除,构造视线,局部机位 c、点 Qᵢ,Δ=Qᵢ−c，令射线在 t=1 到达采样点。,方向向量 Δ,portallayout/geometry/wall_refinement.py:83
+E.02.05,墙段中点采样与遮挡剔除,求壁面交参,法向轴 j、墙偏移 b、c、Δ,t=(b−cⱼ)/Δⱼ。平行线不会产生有效遮挡。,候选交点参数 t,portallayout/geometry/wall_refinement.py:90
+E.02.06,墙段中点采样与遮挡剔除,检验有限段,t、切向轴 k=1−j,将 cₖ+tΔₖ 与相邻两墙的偏移区间比较，端点容差 10⁻⁸ m。,交点在墙段内的标记,portallayout/geometry/wall_refinement.py:91
+E.02.07,墙段中点采样与遮挡剔除,排除遮挡,有效交点 t,任一墙段满足 0<t<1−10⁻⁷ 时剔除该机位的该点。,机位与样点可见掩码,portallayout/geometry/wall_refinement.py:92
+E.02.08,墙段中点采样与遮挡剔除,取可见对,可见掩码,取非零下标。若本房无可见点，本轮不加入边缘增量。,机位 v 与采样点索引,portallayout/geometry/wall_refinement.py:107
+E.03.01,分层赋权与墙顶、墙底投影,统计样点,机位 v、墙段 m 的可见掩码,沿该墙的 32 个点求和。,可见点数 Nₘᵥ,portallayout/geometry/wall_refinement.py:111
+E.03.02,分层赋权与墙顶、墙底投影,统计机位,Nₘᵥ,对每面墙统计 Nₘᵥ>0 的机位数。,可见机位数 Vₘ,portallayout/geometry/wall_refinement.py:112
+E.03.03,分层赋权与墙顶、墙底投影,统计墙段,Vₘ,统计至少有一台机位可见的墙段。,可见墙数 M,portallayout/geometry/wall_refinement.py:113
+E.03.04,分层赋权与墙顶、墙底投影,分配权重,M、Vₘ、Nₘᵥ,w=1/(2 M Vₘ Nₘᵥ)，系数 2 均分给墙底和墙顶。,每次观测的权重 w,portallayout/geometry/wall_refinement.py:115
+E.03.05,分层赋权与墙顶、墙底投影,复制投影点,各可见采样点及其权重,每点生成上下两份，下缘标为 l=0，上缘标为 l=1。,墙地线与墙顶线样本,portallayout/geometry/wall_refinement.py:116
+E.03.06,分层赋权与墙顶、墙底投影,转回平面,局部点 Q、房间旋转 B,按行向量计算 q=Q Bᵀ，原点仍为本房机位中心均值。,中心化平面点 q,portallayout/geometry/wall_refinement.py:118
+E.03.07,分层赋权与墙顶、墙底投影,计算相对坐标,q、机位 cᵥ、H、hᵥ、l,拼接平面差 q−cᵥ 和高度差 lH−hᵥ。,三维差向量 ΔP,portallayout/geometry/wall_refinement.py:120
+E.03.08,分层赋权与墙顶、墙底投影,转入相机系,ΔP、机位旋转 R,"(x,y,z)ᵀ=R ΔP，三轴分别朝右、下、前。",相机坐标 x、y、z,portallayout/geometry/wall_refinement.py:52
+E.04.01,全景像素定位与法线两侧取样位置,求水平半径,相机坐标 x、z,"ρ=√max(x²+z²,10⁻¹⁴)。",水平半径 ρ,portallayout/geometry/wall_refinement.py:53
+E.04.02,全景像素定位与法线两侧取样位置,求水平像素,x、z、图宽 W、u₀,"u=W[u₀+atan2(x,z)/(2π)]−0.5。仅错位对照额外加 W/4。",水平方位 u,portallayout/geometry/wall_refinement.py:55
+E.04.03,全景像素定位与法线两侧取样位置,求垂直像素,y、ρ、图高 Hᵢ,"v=Hᵢ[0.5+atan2(y,ρ)/π]−0.5。",垂直位置 v,portallayout/geometry/wall_refinement.py:56
+E.04.04,全景像素定位与法线两侧取样位置,求横向导数,R 的各行 Rx、Ry、Rz,Jᵤ=W(zRx−xRz)/(2πρ²)。,u 对 ΔP 的导数 Jᵤ,portallayout/geometry/wall_refinement.py:57
+E.04.05,全景像素定位与法线两侧取样位置,求纵向导数,相机坐标、旋转矩阵各行,Jᵥ=Hᵢ[ρ²Ry−y(xRx+zRz)]/[πρ(ρ²+y²)]。,v 对 ΔP 的导数 Jᵥ,portallayout/geometry/wall_refinement.py:58
+E.04.06,全景像素定位与法线两侧取样位置,求平面切向,房间旋转 B、墙法向轴 j,取 Bᵀ 的第 1−j 行，索引从 0 起。,墙段切向量 T,portallayout/geometry/wall_refinement.py:125
+E.04.07,全景像素定位与法线两侧取样位置,求图像法向,Jᵤ、Jᵥ、T,"将投影切向旋转 90°，取 n=(−Jᵥ(xy)·T, Jᵤ(xy)·T)。",像素平面法向 n,portallayout/geometry/wall_refinement.py:126
+E.04.08,全景像素定位与法线两侧取样位置,偏移采样点,"像素坐标 (u,v)、n","取 (u,v)±2n/max(‖n‖,10⁻¹²)。线性化时固定该法向。",法向两侧各 2 像素的位置,portallayout/geometry/wall_refinement.py:128
+E.05.01,双线性采样与对比度残差,处理水平接缝,两侧采样横坐标 u,左右列取 floor(u)、floor(u)+1，均按图宽取模。,循环列索引,portallayout/geometry/wall_refinement.py:67
+E.05.02,双线性采样与对比度残差,处理上下界,两侧采样纵坐标 v,"v′ 限于 [0,Hᵢ−1]。上行取 min(floor(v′),Hᵢ−2)，下行加 1。",相邻行索引,portallayout/geometry/wall_refinement.py:68
+E.05.03,双线性采样与对比度残差,求插值权重,u、v′、上行索引,a=u−floor(u)，b=v′−上行索引。,单元内偏移 a、b,portallayout/geometry/wall_refinement.py:70
+E.05.04,双线性采样与对比度残差,读取四邻域,相邻行列索引与 I,分别读左上、右上、左下、右下四个灰度。,灰度 A、B、C、D,portallayout/geometry/wall_refinement.py:72
+E.05.05,双线性采样与对比度残差,求水平梯度,A、B、C、D、b,Gᵤ=[(B−A)(1−b)+(D−C)b]/255。,灰度对 u 的导数,portallayout/geometry/wall_refinement.py:76
+E.05.06,双线性采样与对比度残差,求垂直梯度,A、B、C、D、a,Gᵥ=[(C−A)(1−a)+(D−B)a]/255，v 被裁剪时取 0。,灰度对 v 的导数,portallayout/geometry/wall_refinement.py:77
+E.05.07,双线性采样与对比度残差,双线性插值,A、C、a、b、Gᵤ,两侧各算 I=[A(1−b)+Cb]/255+aGᵤ。,归一化灰度 I⁺、I⁻,portallayout/geometry/wall_refinement.py:78
+E.05.08,双线性采样与对比度残差,计算灰度差,两侧灰度 I⁺、I⁻,ΔI=I⁺−I⁻，保留亮暗方向供求导。,有符号灰度差 ΔI,portallayout/geometry/wall_refinement.py:133
+E.06.01,线性化对比度并加入单房方程,构造边缘残差,ΔI,"r=√[2 max(1−|ΔI|,10⁻¹²)]，局部对比越强，残差越小。",单样本残差 r,portallayout/geometry/wall_refinement.py:135
+E.06.02,线性化对比度并加入单房方程,投影灰度梯度,两侧灰度梯度、投影导数,gI=(Gᵤ⁺−Gᵤ⁻)Jᵤ+(Gᵥ⁺−Gᵥ⁻)Jᵥ。,灰度差对空间点的导数,portallayout/geometry/wall_refinement.py:136
+E.06.03,线性化对比度并加入单房方程,求残差导数,gI、ΔI、r,g=−sign(ΔI)gI/r。,空间导数 g,portallayout/geometry/wall_refinement.py:137
+E.06.04,线性化对比度并加入单房方程,求角度导数,平面点 q、g,Jθ=gᵧqₓ−gₓqᵧ。,朝向对应的雅可比列,portallayout/geometry/wall_refinement.py:141
+E.06.05,线性化对比度并加入单房方程,求墙位导数,g、B、法向轴 j,令 t=gₓᵧB。当前墙偏移的导数为 tⱼ。,本墙对应的雅可比列,portallayout/geometry/wall_refinement.py:138
+E.06.06,线性化对比度并加入单房方程,分配邻墙导数,切向分量 tₖ、采样参数 s,k=1−j，前墙和后墙分别取 (1−s)tₖ、stₖ。当前配置固定房高。,每个样点的雅可比行 J,portallayout/geometry/wall_refinement.py:144
+E.06.07,线性化对比度并加入单房方程,累加边缘曲率,J、权重对角阵 W,H ← H + 0.10 JᵀWJ，0.10 来自锁定配置。,加入边缘曲率的矩阵 H,portallayout/geometry/wall_refinement.py:242
+E.06.08,线性化对比度并加入单房方程,累加边缘梯度,J、W、r,g ← g + 0.10 JᵀWr。此处 g 为单房方程的梯度向量。,加入边缘项的梯度 g,portallayout/geometry/wall_refinement.py:243
+A.01.01,决定共享方向是否生效,读取方向开关,消融配置,A3、A5、A6、A7 请求软方向约束。A4 按房独立精修。,方向模式,portallayout/continuation/round2_solver.py:12
+A.01.02,决定共享方向是否生效,筛查有效房数,同组各房的初始拟合状态,初始轮廓有效的房间少于 2 间时强制关闭方向项。,实际方向模式,portallayout/continuation/round2_solver.py:45
+A.01.03,决定共享方向是否生效,读取锁定权重,第 16 号参数组合,取参数数组第三项 λₐ=0.03。,共享方向权重 λₐ,experiments/layout_transfer/round2_20261221/tuning/locked.json:7
+A.01.04,决定共享方向是否生效,汇集本轮角度,同一组进入精修的各房参数 xᵣ,每轮开始读 θᵣ=xᵣ[0]。同组房间仍保留各自的角度变量。,本轮角度集合,portallayout/geometry/wall_refinement.py:314
+A.02.01,将相差直角的朝向归为同轴,消去直角差,每房朝向 θᵣ,将角度乘以 4。相差 90° 的两个朝向由此相差一整圈。,四倍角 4θᵣ,portallayout/geometry/wall_refinement.py:273
+A.02.02,将相差直角的朝向归为同轴,映射到单位圆,4θᵣ,zᵣ=exp(4iθᵣ)，用复数表示方向。,单位方向 zᵣ,portallayout/geometry/wall_refinement.py:273
+A.02.03,将相差直角的朝向归为同轴,等权聚合,同组 R 间房的 zᵣ,z̄=Σᵣ zᵣ/R。每房等权，机位多的房间不额外加权。,复数均值 z̄,portallayout/geometry/wall_refinement.py:273
+A.02.04,将相差直角的朝向归为同轴,取圆均值方向,复数均值 z̄,"ψ=atan2(Im z̄,Re z̄)。",均值相位 ψ,portallayout/geometry/wall_refinement.py:273
+A.02.05,将相差直角的朝向归为同轴,还原共享主轴,ψ,φ=ψ/4，本轮各房计算方向项时固定 φ。,组内共享主轴 φ,portallayout/geometry/wall_refinement.py:273
+A.03.01,加入软约束并保留独立墙位,计算方向偏差,本房 θᵣ、共享 φ,a=2(θᵣ−φ)。等价惩罚为 λₐ[1−cos(2a)]。,双倍偏差 a,portallayout/geometry/wall_refinement.py:319
+A.03.02,加入软约束并保留独立墙位,求角度曲率,a、λₐ,ΔHθθ=16λₐ cos²(a)，这是非负的局部近似曲率。,角度曲率增量,portallayout/geometry/wall_refinement.py:320
+A.03.03,加入软约束并保留独立墙位,更新角度矩阵,单房 H、ΔHθθ,"仅 H[0,0] 加上 ΔHθθ。各房墙位之间不增加等式约束。",更新后的 H,portallayout/geometry/wall_refinement.py:320
+A.03.04,加入软约束并保留独立墙位,求角度梯度,a、λₐ,Δgθ=4λₐ sin(2a)。,角度梯度增量,portallayout/geometry/wall_refinement.py:321
+A.03.05,加入软约束并保留独立墙位,更新方向梯度,单房 g、Δgθ,仅 g[0] 加上 Δgθ，下一轮再估计共享主轴。,更新后的 g,portallayout/geometry/wall_refinement.py:321
+U.01.01,每轮组装各房间的局部系统,确定迭代预算,相同 A0 初值、消融配置,除 A0 外，C0 和 A1 至 A7 各自执行 5 轮，固定拓扑和室高,轮次 t=1…5,portallayout/continuation/round2_solver.py:47
+U.01.02,每轮组装各房间的局部系统,刷新共享方向,本轮有效房间朝向,仅软轴开启时计算共享方向，供本轮各房使用,方向参考 φ,portallayout/geometry/wall_refinement.py:314
+U.01.03,每轮组装各房间的局部系统,更新首交系统,当前 x、墙距观测,按当前命中墙重算 D 的矩阵和梯度,H、g 初值,portallayout/geometry/wall_refinement.py:317
+U.01.04,每轮组装各房间的局部系统,加入边缘曲率,H、E 的矩阵 Hₑ,启用 E 且有可见投影时，H 加 0.10 Hₑ,含边缘的 H,portallayout/geometry/wall_refinement.py:242
+U.01.05,每轮组装各房间的局部系统,加入边缘梯度,g、E 的梯度 gₑ,启用 E 且有可见投影时，g 加 0.10 gₑ,含边缘的 g,portallayout/geometry/wall_refinement.py:243
+U.01.06,每轮组装各房间的局部系统,加入初值曲率,H、角度与偏移参数,"将 R=diag(0.10²,0.15²,…) 加到 H",含正则的 H,portallayout/geometry/wall_refinement.py:244
+U.01.07,每轮组装各房间的局部系统,加入初值梯度,g、x、x₀、R,将 R(x−x₀) 加到 g,含正则的 g,portallayout/geometry/wall_refinement.py:245
+U.01.08,每轮组装各房间的局部系统,接入软方向项,H、g、φ,启用 A 时把方向项加入角度对应的曲率及梯度，权重 0.03,单房局部系统,portallayout/geometry/wall_refinement.py:318
+U.02.01,解更新量并按几何可行性回退,对角阻尼,单房矩阵 H,仅将 H 的对角元素乘 1.01,阻尼矩阵 H′,portallayout/geometry/wall_refinement.py:322
+U.02.02,解更新量并按几何可行性回退,解线性方程,H′、g,各房独立解 H′δ=−g,更新量 δ,portallayout/geometry/wall_refinement.py:325
+U.02.03,解更新量并按几何可行性回退,枚举步长,当前 x、δ,依次取 α=1、1/2、1/4、1/8,试探步长 α,portallayout/geometry/wall_refinement.py:261
+U.02.04,解更新量并按几何可行性回退,生成试探解,x、δ、α,取 x′=x+αδ,候选参数 x′,portallayout/geometry/wall_refinement.py:262
+U.02.05,解更新量并按几何可行性回退,重建角点,x′ 的墙偏移和固定法向轴,将相邻两条正交墙线求交,有序角点,experiments/polylayout_four_view/radial.py:111
+U.02.06,解更新量并按几何可行性回退,还原朝向,角点、候选朝向 θ′,将局部角点右乘 R(θ′)ᵀ,候选轮廓,portallayout/geometry/wall_refinement.py:249
+U.02.07,解更新量并按几何可行性回退,检验可行性,候选轮廓与机位,要求多边形有效、面积＞0.01 m² 且覆盖全部机位，不检验能量单调性,是否接受,portallayout/geometry/wall_refinement.py:256
+U.02.08,解更新量并按几何可行性回退,接受或保持,步长次序、验收结果,取首个可行解。若全部失败则保留原 x，再进入下一轮,本轮最终 x,portallayout/geometry/wall_refinement.py:265
+U.03.01,输出轮廓与整层覆盖,最终验收,五轮后的参数 x,再次检查几何可行性。未通过的精修结果保留失败状态,有效轮廓或失败,portallayout/geometry/wall_refinement.py:329
+U.03.02,输出轮廓与整层覆盖,恢复平面原点,局部轮廓、原点 O,对所有顶点加回 O，沿用初始室高,全局房间多边形,portallayout/geometry/wall_refinement.py:331
+U.03.03,输出轮廓与整层覆盖,恢复数据集坐标,房间多边形、镜像标志,Stanford 按镜像标志恢复坐标，ZInD 保持原坐标,原生坐标顶点,portallayout/evaluation/benchmark_portal.py:175
+U.03.04,输出轮廓与整层覆盖,写出单房结果,顶点、室高、地面标高,保存成功记录。失败时只返回状态与原因,逐房预测,portallayout/evaluation/benchmark_portal.py:177
+U.03.05,输出轮廓与整层覆盖,界定多机位房,房间观测列表,只有同房有效机位数≥2 才进入 Z5 多机位路径,多机位房间键,portallayout/continuation/round2_full.py:135
+U.03.06,输出轮廓与整层覆盖,分离共享单图,全景归档与多机位房间键,原始归档另合入单图。按简表口径，离线只取上述多机位键对应的独立预测,待合并预测,portallayout/continuation/round2_run.py:112
+U.03.07,输出轮廓与整层覆盖,剔除无效几何,多机位房间预测,保留成功且具有有效正面积平面轮廓的记录，缺失房仍留在完整真值中,有效轮廓集合,portallayout/evaluation/benchmark_geometry.py:188
+U.03.08,输出轮廓与整层覆盖,计算整层并集,有效轮廓集合,对原生坐标多边形求并集，若无有效预测则记 N/A,整层覆盖区域,portallayout/evaluation/benchmark_geometry.py:190
+L.01.01,生成有效墙距标签与深度回归项,真值射线求交,机位、完整轮廓,求前方最先命中的完整房间墙段距离。,目标墙距 y,experiments/polylayout_continuation/data.py:94
+L.01.02,生成有效墙距标签与深度回归项,限制可见范围,同一射线、可见区域,在机位有效且位于可见区域内时计算可见边界首交。,可见墙距 yᵥ,experiments/polylayout_continuation/data.py:100
+L.01.03,生成有效墙距标签与深度回归项,检查可见一致性,y、yᵥ,要求目标有限且 abs(yᵥ−y) ≤ 0.25 m。,可见掩码,experiments/polylayout_continuation/data.py:101
+L.01.04,生成有效墙距标签与深度回归项,筛除内部遮挡,障碍物首交、y,剔除提前命中内部障碍的射线，容差 10⁻⁶ m。,有效性标签,experiments/polylayout_continuation/data.py:102
+L.01.05,生成有效墙距标签与深度回归项,验证训练标签,y、有效性标签,仅保留有限、为正且标签有效的射线。,掩码 v,portallayout/models/layout_termination.py:205
+L.01.06,生成有效墙距标签与深度回归项,回归误差,d、y,取 e = d−y。,距离残差 e,portallayout/models/layout_termination.py:207
+L.01.07,生成有效墙距标签与深度回归项,鲁棒回归,距离残差 e,当 abs(e) < 0.1 时用 e²/0.2，其余用 abs(e)−0.05。,逐列距离损失,portallayout/models/layout_termination.py:207
+L.02.01,跨视图一致性损失,投影真值端点,y、c、r,将 cᵢ+yᵢrᵢ 投给各邻机。,邻列 v、距离 ρ,portallayout/models/layout_termination.py:97
+L.02.02,跨视图一致性损失,取最近列,v,四舍五入后对 256 取模。,列索引 j,portallayout/models/layout_termination.py:98
+L.02.03,跨视图一致性损失,双侧可见,两列掩码、ρ、基线,两列均有效，ρ>0.05 m 且基线>0.0001 m。,投影有效性,portallayout/models/layout_termination.py:100
+L.02.04,跨视图一致性损失,验证同一表面,yⱼ、ρ,要求 abs(yⱼ−ρ) ≤ 0.10+0.01ρ。,共视掩码,portallayout/models/layout_termination.py:102
+L.02.05,跨视图一致性损失,投影预测点,d、c、r,计算 cᵢ+dᵢrᵢ。,预测端点 X,portallayout/models/layout_termination.py:106
+L.02.06,跨视图一致性损失,计算邻机距离,X、邻机中心,取 ‖X−cⱼ‖₂。,预测距离 ρ′,portallayout/models/layout_termination.py:107
+L.02.07,跨视图一致性损失,抵消列量化误差,ρ′、ρ、dⱼ、yⱼ,计算 (ρ′−ρ)−(dⱼ−yⱼ)。,一致性残差,portallayout/models/layout_termination.py:108
+L.02.08,跨视图一致性损失,鲁棒化,一致性残差,使用 β=0.1 m 的 Smooth L1。,逐邻机损失,portallayout/models/layout_termination.py:109
+L.02.09,跨视图一致性损失,聚合邻机,损失、共视掩码,对每条射线仅平均共视邻机，空集合不纳入。,逐列一致性损失,portallayout/models/layout_termination.py:110
+L.03.01,墙面首次终止的软标签损失,限制标签范围,y、格中心 g,将 y 截至首末格之间。监督使用原始中心。,格内值 x,portallayout/models/layout_termination.py:85
+L.03.02,墙面首次终止的软标签损失,寻找相邻格,x、g,定位左右两格 k 和 k+1，在网格首末处保留合法索引。,k、k+1,portallayout/models/layout_termination.py:86
+L.03.03,墙面首次终止的软标签损失,计算插值系数,x、相邻格,w = (x−gₖ)/(gₖ₊₁−gₖ)。,右格权重 w,portallayout/models/layout_termination.py:88
+L.03.04,墙面首次终止的软标签损失,读取左格,终止对数质量、k,取 log pₖ。,a,portallayout/models/layout_termination.py:89
+L.03.05,墙面首次终止的软标签损失,读取右格,终止对数质量、k+1,取 log pₖ₊₁。,b,portallayout/models/layout_termination.py:90
+L.03.06,墙面首次终止的软标签损失,计算软标签损失,a、b、w,取 −[(1−w)a+wb]。,逐列终止损失,portallayout/models/layout_termination.py:91
+L.04.01,邻机三态的几何监督,取邻机列,候选平面点、位姿,把同一候选点投到邻机最近列，列号按 256 循环。,邻列索引,portallayout/datasets/layout_rays.py:59
+L.04.02,邻机三态的几何监督,比较边界位置,点到邻机距离、邻列 GT,取 Δ = ρ−yⱼ。,有符号距离差,portallayout/datasets/layout_rays.py:62
+L.04.03,邻机三态的几何监督,分三态,Δ,Δ 低于 −0.25 为空闲，高于 0.25 为墙后，其余为边界支持。,类别 1、2、0,portallayout/datasets/layout_rays.py:63
+L.04.04,邻机三态的几何监督,排除无效几何,标签、可见性,无效列、过短基线和退化点标为 −1。,几何标签,portallayout/datasets/layout_rays.py:67
+L.04.05,邻机三态的几何监督,对齐有效掩码,几何标签、网络有效性,仅保留标签≥0、网络支持且主列有效的位置。,状态掩码,portallayout/models/layout_termination.py:213
+L.04.06,邻机三态的几何监督,计算交叉熵,三态 logits、标签,逐格逐邻机做交叉熵，忽略 −1。,逐点损失,portallayout/models/layout_termination.py:214
+L.04.07,邻机三态的几何监督,聚合状态损失,状态掩码、逐点损失,在每条射线上，对有效距离格和有效邻机求平均。,逐列状态损失,portallayout/models/layout_termination.py:216
+L.05.01,首次穿越与无穿越事件,定位局部边界,机位、局部区域,求射线在相机所属局部区域的首次墙距。,w,experiments/polylayout_continuation/data.py:67
+L.05.02,首次穿越与无穿越事件,计算通口距离,匹配通口线段,求射线前方最近的已匹配通口。,m,experiments/polylayout_continuation/data.py:68
+L.05.03,首次穿越与无穿越事件,排除未匹配干扰,未匹配距离、w,要求射线有效、w 有限，未匹配通口距离大于 w+0.25 m。,可靠候选,experiments/polylayout_continuation/data.py:70
+L.05.04,首次穿越与无穿越事件,排除端点附近,局部命中点、通口端点,与所有通口端点距离须大于 0.05 m。,可靠掩码,experiments/polylayout_continuation/data.py:75
+L.05.05,首次穿越与无穿越事件,标记负例,y、w、m,可靠且 abs(y−w)≤0.25、m>w+0.25。,标签 0,experiments/polylayout_continuation/data.py:76
+L.05.06,首次穿越与无穿越事件,标记正例,y、w、m,可靠且 abs(m−w)≤0.25、y>m+0.25。其余未知。,标签 1 或 −1,experiments/polylayout_continuation/data.py:77
+L.05.07,首次穿越与无穿越事件,取首穿标签,正例、匹配通口,计算第一处匹配通口的米制距离。,首穿距离,portallayout/datasets/layout_rays.py:22
+L.05.08,首次穿越与无穿越事件,正例监督,首穿距离、首穿概率,在前 79 格复用软标签损失，距离须有限且为正。,首穿负对数似然,portallayout/models/layout_termination.py:223
+L.05.09,首次穿越与无穿越事件,负例监督,无穿越概率,对负例取 −log P(无穿越)，屏蔽未知标签。,逐列穿越损失,portallayout/models/layout_termination.py:224
+L.06.01,分层平均与反向更新,机位内平均,各项逐列损失,每一项按自己的有效列求平均，空集合不计。,每机位损失,portallayout/models/layout_termination.py:79
+L.06.02,分层平均与反向更新,房间内平均,各机位损失,按有效机位等权求平均。,每房损失,portallayout/models/layout_termination.py:81
+L.06.03,分层平均与反向更新,批内平均,各房损失,按有效房间等权求平均。,五个训练标量,portallayout/models/layout_termination.py:81
+L.06.04,分层平均与反向更新,加权求和,五项损失,L = Ld + 0.2 Lcons + 0.2 Lstop + 0.1 Lstate + 0.1 Lcross。,融合总损失,portallayout/models/layout_termination.py:225
+L.06.05,分层平均与反向更新,累积梯度,总损失、微批量,按微批样本数与有效批量之比缩放并反向传播。,累积梯度,portallayout/continuation/layout_runner.py:178
+L.06.06,分层平均与反向更新,撤销缩放,AMP 累积梯度,在裁剪前撤销混合精度缩放。,参数梯度,portallayout/continuation/layout_runner.py:181
+L.06.07,分层平均与反向更新,裁剪梯度,参数梯度,总范数限制为 1。,裁剪后梯度,portallayout/continuation/layout_runner.py:182
+L.06.08,分层平均与反向更新,更新网络,融合模型参数,执行 AdamW 步骤。前端冻结，几何求解器不回传梯度。,更新的 Z5 权重,portallayout/continuation/layout_runner.py:183

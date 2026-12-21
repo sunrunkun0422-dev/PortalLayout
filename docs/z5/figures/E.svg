@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2000" height="1080" viewBox="0 0 2000 1080"><title>②  把可见墙段投回全景图，寻找墙地与墙顶边界</title>
+<rect x="0" y="0" width="2000" height="1080" rx="0" fill="#fff" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="55" y="55" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#007861" >PortalLayout    /    Z5      +      精修开关 ②</text>
+<text x="1945" y="55" text-anchor="end" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#4b6579" >05    /    08</text>
+<text x="52" y="125" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="700" fill="#172e45" >②  把可见墙段投回全景图，寻找墙地与墙顶边界</text>
+<text x="55" y="182" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#314d63" >深度分支对全部水平射线求首交。边缘分支沿墙段取样，在像素上检验轮廓的投影是否落在强度变化明显的位置。</text>
+<path d="M55,207 L1945,207" stroke="#e3eaf1" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="56" y="257" width="536" height="357" rx="13" fill="#f6fbf9" stroke="#77b9aa" stroke-width="2" stroke-dasharray="none"/>
+<text x="324" y="302" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#007861" >E.02    墙段等间距采样</text>
+<path d="M112,362 L505,362 L505,470 L379,470 L379,560 L112,560 Z" stroke="#087560" fill="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="118.140625" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="130.421875" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<path d="M272,494 L142.703125,362" stroke="#b3d7ca" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="142.703125" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="154.984375" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="167.265625" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="179.546875" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<path d="M272,494 L191.828125,362" stroke="#b3d7ca" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="191.828125" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="204.109375" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="216.390625" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="228.671875" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<path d="M272,494 L240.953125,362" stroke="#b3d7ca" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="240.953125" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="253.234375" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="265.515625" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="277.796875" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<path d="M272,494 L290.078125,362" stroke="#b3d7ca" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="290.078125" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="302.359375" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="314.640625" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="326.921875" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<path d="M272,494 L339.203125,362" stroke="#b3d7ca" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="339.203125" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="351.484375" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="363.765625" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="376.046875" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<path d="M272,494 L388.328125,362" stroke="#b3d7ca" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="388.328125" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="400.609375" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="412.890625" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="425.171875" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<path d="M272,494 L437.453125,362" stroke="#b3d7ca" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="437.453125" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="449.734375" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="462.015625" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="474.296875" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<path d="M272,494 L486.578125,362" stroke="#b3d7ca" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="486.578125" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="498.859375" cy="362" r="4.6" fill="#007861" stroke="#fff" stroke-width="0.5"/>
+<circle cx="272" cy="494" r="9" fill="#172e45" stroke="#fff" stroke-width="2"/>
+<text x="273" y="534" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#4b6579" >机位</text>
+<path d="M272,494 L487,454" stroke="#cc5329" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<circle cx="487" cy="454" r="6" fill="#cc5329" stroke="none" stroke-width="2"/>
+<text x="504" y="521" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#cc5329" >遮挡示意</text>
+<g id="step-E.02-674-266">
+<rect x="674" y="266" width="346" height="154" rx="12" fill="#fff" stroke="#007861" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="692" y="299" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#007861" >E.02</text>
+<text x="847" y="321" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >遮挡检验</text>
+<text x="847" y="362" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >t = 1 到采样点</text>
+<text x="847" y="397" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >若此前命中其他墙则剔除</text>
+</g>
+<g id="step-E.03-1105-266">
+<rect x="1105" y="266" width="348" height="154" rx="12" fill="#fff" stroke="#007861" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="1123" y="299" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#007861" >E.03</text>
+<text x="1279" y="321" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >生成两组投影</text>
+<text x="1279" y="362" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >同一平面点</text>
+<text x="1279" y="397" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >各配墙底与墙顶高度</text>
+</g>
+<g id="step-E.04-1535-266">
+<rect x="1535" y="266" width="405" height="154" rx="12" fill="#fff" stroke="#007861" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="1553" y="299" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#007861" >E.04</text>
+<text x="1737.5" y="321" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >投影到全景像素</text>
+<text x="1737.5" y="362" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >求投影后的墙线切向</text>
+<text x="1737.5" y="397" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >旋转 90°，得到单位法线</text>
+</g>
+<path d="M592,344 L672,344" stroke="#007861" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M672,344 L657,337.1 L657,350.9 Z" stroke="#007861" fill="#007861" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1020,344 L1103,344" stroke="#007861" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1103,344 L1088,337.1 L1088,350.9 Z" stroke="#007861" fill="#007861" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1453,344 L1533,344" stroke="#007861" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1533,344 L1518,337.1 L1518,350.9 Z" stroke="#007861" fill="#007861" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="1535" y="493" width="405" height="340" rx="12" fill="#f7faf9" stroke="#77b9aa" stroke-width="2" stroke-dasharray="none"/>
+<text x="1736" y="536" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" fill="#007861" >E.04   沿法线偏移</text>
+<path d="M1572,567 L1905,567 L1905,639 L1572,728 Z" stroke="none" fill="#c5ddd6" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1572,728 L1905,639 L1905,777 L1572,777 Z" stroke="none" fill="#f5dfc7" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1572,728 L1905,639" stroke="#007861" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1721,619 L1755,748" stroke="#172e45" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="1738" cy="684" r="5" fill="#172e45" stroke="none" stroke-width="2"/>
+<circle cx="1721" cy="619" r="8" fill="#007861" stroke="#fff" stroke-width="2"/>
+<circle cx="1755" cy="748" r="8" fill="#cc5329" stroke="#fff" stroke-width="2"/>
+<text x="1789" y="622" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#007861" >+2 px</text>
+<text x="1823" y="755" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#cc5329" >−2 px</text>
+<path d="M1737,420 L1737,491" stroke="#007861" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1737,491 L1743.9,476 L1730.1,476 Z" stroke="#007861" fill="#007861" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<g id="step-E.01-56-674">
+<rect x="56" y="674" width="536" height="158" rx="12" fill="#fff" stroke="#007861" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="74" y="707" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#007861" >E.01</text>
+<text x="324" y="729" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >RGB 全景 → 灰度图</text>
+<text x="324" y="770" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >读取相机基、机位高与房高</text>
+<text x="324" y="805" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >水平环绕，竖直裁边</text>
+</g>
+<g id="step-E.05-1105-558">
+<rect x="1105" y="558" width="348" height="203" rx="12" fill="#fff" stroke="#007861" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="1123" y="591" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#007861" >E.05</text>
+<text x="1279" y="613" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >双线性取样</text>
+<text x="1279" y="654" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >分别得到 I⁺ 和 I⁻</text>
+<text x="1279" y="689" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >计算 ΔI = I⁺ − I⁻</text>
+<text x="1279" y="724" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >按 255 归一化</text>
+</g>
+<g id="step-E.06-671-558">
+<rect x="671" y="558" width="349" height="203" rx="12" fill="#fff" stroke="#007861" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="689" y="591" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#007861" >E.06</text>
+<text x="845.5" y="613" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >局部线性化</text>
+<text x="845.5" y="654" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >r = √[2(1 − |ΔI|)]</text>
+<text x="845.5" y="689" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >固定本轮投影法线</text>
+<text x="845.5" y="724" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >加权累积 JᵀWJ 与 JᵀWr</text>
+</g>
+<path d="M1535,659 L1455,659" stroke="#007861" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1455,659 L1470,665.9 L1470,652.1 Z" stroke="#007861" fill="#007861" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1105,659 L1022,659" stroke="#007861" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1022,659 L1037,665.9 L1037,652.1 Z" stroke="#007861" fill="#007861" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M592,753 L625,753 L625,815 L1279,815 L1279,763" stroke="#007861" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1279,763 L1272.1,778 L1285.9,778 Z" stroke="#007861" fill="#007861" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="836" y="862" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#007861" >边缘权重 0.10  →  U.01</text>
+<path d="M55,893 L1945,893" stroke="#e3eaf1" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="54" y="924" width="7" height="109" rx="0" fill="#007861" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="87" y="961" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="700" fill="#007861" >Eₑ = Σ w(1 − |I⁺ − I⁻|)     ·     w = 1 / (2 × 可见墙数 × 该墙的可见机位数 × 该机位的可见样本数)</text>
+<text x="87" y="1019" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#172e45" >保持分布与软轴开启，A7 相对 A5 提高 0.0434 个百分点，95% 区间 [+0.032, +0.055]。纹理和阴影也会产生强边缘。</text>
+</svg>

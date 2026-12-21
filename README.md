@@ -1,3 +1,5 @@
+> 修改记录：2026-12-21 21:09 CST - 更新 Z5 多视图流程、四组对照和不补单机位的整层指标。
+
 > 修改记录：2026-12-16 20:51 CST - 发布 PortalLayout-MV 多视图版本，补充方法、实验口径、复现条件与上游来源。
 
 > 修改记录：2026-11-06 13:38 CST - 补充 GitHub 快照包含范围与本地实验资产说明。
@@ -7,6 +9,35 @@
 > 修改记录：2026-11-05 19:21 CST - 项目更名 PortalLayout，整理代码导航与统一命令入口；原首页及修改记录完整保存在历史说明。
 
 # PortalLayout-MV
+
+**Z5 · 已知位姿的多视图全景房间布局重建**　2026-12-21
+
+输入同一房间的 RGB 全景图、已知位姿、米制尺度和房间归属，输出逐房轮廓。整层评估在同一坐标系中合并各房预测。跨房间匹配和位姿估计另行评测。
+
+[方法与复现条件](docs/z5/README.md) · [结构图 SVG](docs/z5/figures/PortalLayout_Z5.svg) · [344 项操作与源码](docs/z5/operations.csv) · [消融结果](docs/z5/ablation.csv) · [评测汇总](docs/z5/results.csv)
+
+[![Z5 从多视图证据、墙距分布到候选选择和墙段精修的完整流程](docs/z5/figures/PortalLayout_Z5.png)](docs/z5/figures/PortalLayout_Z5.svg)
+
+1. **跨视图深度融合**将候选墙点投影到其他机位，融合图像特征与几何信息，估计射线上各个距离处的终止概率。[特征提取](portallayout/continuation/wall_features.py) · [学习目标](portallayout/models/layout_termination.py)
+2. **轮廓选择**用五种射线采样方案拟合房间，依据观测一致性选定初始轮廓。[选择器](portallayout/continuation/module_study.py)
+3. **墙段精修**用墙距分布和投影图像边缘约束墙的位置。联合估计还可用同组房间的方向信息。[配置](portallayout/continuation/round2_solver.py) · [几何求解](portallayout/geometry/wall_refinement.py)
+
+## 平面 2D IoU
+
+| 测试条件 | PolyLayout | 跨视图深度融合 Z5/A0 | 当前方案 |
+|---|---:|---:|---:|
+| ZInD 全景整层，246 / 248 层共同有效 | 76.05% | 79.30% | **79.83%** · A7 |
+| ZInD 严格双图，14 层，每层 5 抽 | 71.18% | 84.19% | **84.38%** · A7 |
+| ZInD 固定四图，362 房 | 73.65% | 88.25% | **88.63%** · A4 |
+| Stanford 全部全景，160 房 | **95.41%** | 84.47% | 84.60% · A7 |
+
+**整层保留全部 1,925 间真值房。** 各方法分别预测 1,017 间多机位房。728 间仅有单机位，180 间没有有效机位，均不补入轮廓。两层没有任何多机位房，记为 N/A。[整层计分代码](portallayout/evaluation/multiview_floors.py)
+
+当前方案在 ZInD 全景整层上比 PolyLayout 高 3.78 个百分点，在 Stanford 上低 10.81 个百分点。比较采用本地运行记录，PolyLayout 的两组全景结果使用变长联合适配。各组样本有重叠，测试集曾用于诊断。协议和跨数据集局限见[评测说明](docs/z5/README.md)。
+
+<details>
+<summary>上一版 PortalLayout-MV（v0.4）的方法、结果、依赖与上游说明</summary>
+
 
 **已知位姿的多视图全景房间布局重建 · Multi-View Panoramic Room Layout Reconstruction**
 
@@ -62,6 +93,8 @@ python -m pytest -q -rs tests/test_spatial_continuation.py tests/test_continuity
 本分支复用 [Bi-Layout](docs/archive/upstream.md) 和 PortalLayout 的全景前端。原版 [PolyLayout](https://github.com/ghanning/PolyLayout/tree/e4220b702fa01181802f001a28fb7ff8631fd0da) 用于对照和分组研究。[本地适配器](portallayout/evaluation/polylayout_joint.py)调整不同机位数下的批处理和浮点归约顺序，[分块计算](portallayout/evaluation/polylayout_blocks.py)用于降低显存占用。保留上游署名与 [Apache 2.0 许可证](LICENSE)。
 
 对照实验使用同级的 `../PolyLayout/.venv/bin/python` 和 [MultiViewRoomLayout](https://github.com/ghanning/MultiViewRoomLayout)，另需 [DeepLSD](https://github.com/cvg/DeepLSD) 与 [OmniCV-Lib](https://github.com/ghanning/OmniCV-Lib)。[适配入口](experiments/polylayout_four_view/polylayout_backend.py)列出本地目录。原版权重为 ScanNet++ 微调版，还需 DINOv2、DeepLSD 权重，以及 mapbox_earcut 和 Manifold3D 等依赖。
+
+</details>
 
 ---
 

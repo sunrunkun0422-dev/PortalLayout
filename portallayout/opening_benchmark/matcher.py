@@ -83,6 +83,8 @@ def external_prediction_record(pano_id, prediction, arrays, auxiliary_probabilit
         openings.append({"candidate_id": candidate["candidate_id"], "token_interval_inclusive": [start, end],
             "crosses_seam": start > end, "geometry_status": "unavailable", "wall_index": None,
             "endpoints_local": None, "source_method": prediction["source_method"],
+            "interval": native.as_dict(), "score": candidate.get("score"),
+            "candidate_source": candidate.get("candidate_source", prediction["source_method"]),
             "quantization_iou": circular_iou(native, quantized)})
     mapping_error = None
     if intervals and geometry["valid"]:
@@ -149,9 +151,35 @@ def validate_pose_calibration(calibration, checkpoint_sha, threshold, proven):
     return True
 
 
+def fixed_candidate_rankings(left, right, output, record_a, record_b):
+    """Forced top-1 on identical candidate cells. Width assumes shared camera height."""
+    ia, ib = output['indices_a'].tolist(), output['indices_b'].tolist()
+    cosine = torch.nn.functional.normalize(left.descriptors[ia], dim=-1) @ torch.nn.functional.normalize(
+        right.descriptors[ib], dim=-1).T
+    def width(record, index):
+        points = record['prediction']['openings'][index].get('endpoints_local')
+        return float(np.linalg.norm(np.subtract(*points))) if points is not None else 0.
+    scores = {'matcher': [], 'cosine': [], 'width_ratio': []}
+    for i, a in enumerate(ia):
+        for j, b in enumerate(ib):
+            ids = (left.candidate_ids[a], right.candidate_ids[b])
+            scores['matcher'].append((float(output['scores'][i, j]), *ids))
+            scores['cosine'].append((float(cosine[i, j]), *ids))
+            wa, wb = width(record_a, a), width(record_b, b)
+            if min(wa, wb) > 0:
+                scores['width_ratio'].append((min(wa, wb) / max(wa, wb), *ids))
+    rankings = {}
+    for method, values in scores.items():
+        if values:
+            score, a, b = min(values, key=lambda item: (-item[0], item[1:]))
+            rankings[method] = dict(score=score, candidate_a=a, candidate_b=b, scorable_cells=len(values))
+    return rankings
+
+
 def match_external_pairs(pair_inputs, predictions, auxiliary_predictions, feature_index, cache_root,
                          checkpoint_path, threshold, device="cpu", diagnostic_allow_unverified=False,
-                         calibration=None, calibration_sha256=None):
+                         calibration=None, calibration_sha256=None, report_rankings=False,
+                         report_assignment=False):
     """Use one checkpoint, feature cache and A probability map for all sources."""
     pairs = [validate_pair_input(x) for x in pair_inputs]
     source = {x["pano_id"]: x for x in predictions}
@@ -216,6 +244,15 @@ def match_external_pairs(pair_inputs, predictions, auxiliary_predictions, featur
                 elif result["status"] != "assigned":
                     row.update(status="inference_failed", error=result["status"])
                 else:
+                    if report_assignment:
+                        row["assignment"] = {
+                            "ids_a": [encoded[a].candidate_ids[i] for i in result["indices_a"].tolist()],
+                            "ids_b": [encoded[b].candidate_ids[i] for i in result["indices_b"].tolist()],
+                            **{key: result[key].tolist() for key in ("scores", "conditional_ab", "conditional_ba")},
+                        }
+                    if report_rankings:
+                        row["forced_rankings"] = fixed_candidate_rankings(encoded[a], encoded[b], result,
+                                                                         source_records[a], source_records[b])
                     all_matches = mutual_matches(result, 0.0)
                     if all_matches:
                         best_raw = sorted(all_matches, key=lambda m: (-m["confidence"], m["index_a"], m["index_b"]))[0]

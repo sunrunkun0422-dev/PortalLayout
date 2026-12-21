@@ -11,11 +11,12 @@ import torch
 from portallayout.models.opening_pair_matcher import OpeningPairMatcher, assignment_loss
 from portallayout.models.opening_representation import OpeningRepresentationEncoder
 from portallayout.utils.frozen_opening_cache import pair_views
-from portallayout.utils.opening_pair_checkpoint import checkpoint_payload, save_checkpoint, weights_hash
+from portallayout.utils.opening_pair_checkpoint import checkpoint_payload, load_checkpoint, save_checkpoint, weights_hash
 from portallayout.utils.opening_representation_adapter import prepare_opening_representation_batch
 from portallayout.utils.room_feature_cache import content_hash, fingerprint, write_json_atomic
 
-from .matcher import external_prediction_record
+from .matcher import external_prediction_record, match_external_pairs, validate_pair_input
+from .metrics import evaluate_pairs
 from .pair_labels import assignment_targets
 from .resume import random_state, restore_random_state
 from .semantics import HEAD_TARGET_SEMANTICS, MATCHER_TARGET_SEMANTICS, target_instance
@@ -54,26 +55,59 @@ def build_training_examples(pair_labels, view_labels, prediction_groups, fit_hou
     return examples, dict(excluded)
 
 
+def reviewed_selection_ap(pairs, labels, predictions, auxiliary, index, root, checkpoint, device):
+    """House-macro AP of correct, accepted cross-room top-1 pairs; misses stay in recall."""
+    if not pairs:
+        raise ValueError("controlled fine tuning needs reviewed cross-room selection pairs")
+    public = [validate_pair_input(dict(schema_version="opening-benchmark.pair-input.v1",
+              **{k: p[k] for k in ("pair_id","house_id","floor_id","pano_a","pano_b")})) for p in pairs]
+    decisions = match_external_pairs(public, predictions, auxiliary, index, root, checkpoint, 0.,
+                                     device, diagnostic_allow_unverified=True)
+    report = evaluate_pairs(pairs, labels, predictions, decisions, ("door","opening"))
+    confidence = {d["pair_id"]: d.get("confidence") for d in decisions}
+    from portallayout.evaluation.opening_matching import average_precision
+    by_house = defaultdict(list)
+    for row in report["per_pair"]:
+        if not row["eligible"]:
+            continue
+        score = confidence[row["pair_id"]]
+        known = row["status"] not in ("indeterminate_selected","other_closed_door","other_valid_category")
+        matches = [dict(confidence=score, target=int(row["correct"]))] if score is not None and known else []
+        by_house[row["house_id"]].append(dict(positive_cells=int(row["label"]=="positive"), matches=matches))
+    scores = [average_precision(rows) for rows in by_house.values()]
+    valid = [v for v in scores if v is not None]
+    if not valid:
+        raise ValueError("no evaluable cross-room positive selection houses")
+    return dict(house_macro_ap=sum(valid)/len(valid), positive_houses=len(valid),
+                manifest_pairs=len(pairs), eligible_pairs=report["eligible_pairs"])
+
+
 def train_common_matcher(pair_labels, view_labels, prediction_groups, auxiliary_predictions,
                          feature_index, cache_root, protocol, auxiliary_checkpoint, output,
                          steps=200, seed=123, device="cpu", diagnostic_allow_unverified=False, artifact_hashes=None,
-                         resume=False, checkpoint_interval=25):
+                         resume=False, checkpoint_interval=25, controlled_sources=False, initialization=None):
     if type(steps) is not int or steps < 1 or type(checkpoint_interval) is not int or checkpoint_interval < 1:
         raise ValueError("steps and checkpoint interval must be positive")
-    if set(prediction_groups) != {"A", "B", "C", "D"}: raise ValueError("all four candidate sources are required")
+    if controlled_sources:
+        allowed = {"E1_equal_C", "E2_equal_C", "E2_high_recall", "C"}
+        if not prediction_groups or set(prediction_groups) - allowed:
+            raise ValueError("unknown controlled frontend")
+    elif set(prediction_groups) != {"A", "B", "C", "D"}: raise ValueError("all four candidate sources are required")
     roles = {k: set(map(str, protocol[k])) for k in ("fit", "selection", "calibration", "test_candidate")}
     if any(a & b for i, a in enumerate(roles.values()) for b in list(roles.values())[i+1:]):
         raise ValueError("house protocol overlaps")
     by_view = {x["pano_id"]: {i["instance_id"]: i for i in x.get("instances", [])} for x in view_labels}
-    has_open_door_pair = any(
+    target_categories = {"door", "opening"} if controlled_sources else {"door"}
+    has_target_pair = any(
         pair.get("house_id") in roles["fit"] and pair.get("review_status") == "confirmed" and
         pair.get("label") == "positive" and pair.get("correspondence_complete") is True and
-        any(c.get("category") == "door" and
+        any(c.get("category") in target_categories and
             target_instance(by_view.get(pair["pano_a"], {}).get(c.get("instance_a"), {})) and
             target_instance(by_view.get(pair["pano_b"], {}).get(c.get("instance_b"), {}))
             for c in pair.get("correspondences", [])) for pair in pair_labels)
-    if not has_open_door_pair:
-        raise ValueError("matcher fit data has no confirmed open-door correspondence")
+    if not has_target_pair:
+        raise ValueError("matcher fit data has no confirmed open-door or opening correspondence" if controlled_sources
+                         else "matcher fit data has no confirmed open-door correspondence")
     aux = {x["pano_id"]: x for x in auxiliary_predictions}
     features = {x["pano_id"]: x for x in feature_index["items"]}
     if len(aux) != len(auxiliary_predictions) or len(features) != len(feature_index["items"]):
@@ -83,7 +117,12 @@ def train_common_matcher(pair_labels, view_labels, prediction_groups, auxiliary_
     if checkpoint.get("schema_version") != "opening-benchmark.head-checkpoint.v1" or checkpoint.get("model_type") != "A":
         raise ValueError("common auxiliary checkpoint must be benchmark A")
     if checkpoint.get("cache_contract_fingerprint") != feature_index["contract_fingerprint"]:
-        raise ValueError("auxiliary model and feature contract mismatch")
+        compatible = (controlled_sources and diagnostic_allow_unverified and
+                      checkpoint.get("backbone_checkpoint_sha256") == feature_index["backbone_checkpoint_sha256"] and
+                      feature_index["contract"].get("branch_order") == "extended_first" and
+                      feature_index["contract"].get("matcher_features") == {"pyramid_level": 2, "adaptive_pool_hw": [16, 64]})
+        if not compatible:
+            raise ValueError("auxiliary model and feature contract mismatch")
     if any(x.get("source_method") != "A" or x.get("checkpoint_sha256") != aux_sha
            for x in aux.values() if x.get("status") in ("ok", "no_candidates")):
         raise ValueError("auxiliary predictions must use the same A checkpoint")
@@ -91,6 +130,8 @@ def train_common_matcher(pair_labels, view_labels, prediction_groups, auxiliary_
               checkpoint.get("target_semantics") == HEAD_TARGET_SEMANTICS and
               protocol.get("test_freshness_status") == "audit_complete" and
               not set(checkpoint.get("training_house_ids", [])) & (roles["selection"] | roles["calibration"] | roles["test_candidate"]))
+    if initialization is not None:
+        proven = False  # A new warm start has its own upstream training exposure.
     if not proven and not diagnostic_allow_unverified:
         raise ValueError("auxiliary model or test exposure unverified")
     examples, excluded = build_training_examples(pair_labels, view_labels, prediction_groups, roles["fit"])
@@ -102,6 +143,10 @@ def train_common_matcher(pair_labels, view_labels, prediction_groups, auxiliary_
     out.mkdir(parents=True, exist_ok=True)
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
     encoder, matcher = OpeningRepresentationEncoder().to(device), OpeningPairMatcher().to(device)
+    if initialization is not None:
+        encoder, matcher, initial_state = load_checkpoint(initialization, device)
+        if initial_state.get("matcher_type", "new") != "new":
+            raise ValueError("review fine tuning requires the opening pair matcher")
     optimizer = torch.optim.AdamW(list(encoder.parameters()) + list(matcher.parameters()), lr=1e-4, weight_decay=1e-4)
     contract = {"source_contract": feature_index["contract_fingerprint"], "auxiliary_checkpoint_sha256": aux_sha,
                 "target_semantics": MATCHER_TARGET_SEMANTICS,
@@ -115,6 +160,16 @@ def train_common_matcher(pair_labels, view_labels, prediction_groups, auxiliary_
                     "view_labels": fingerprint(view_labels), "predictions": fingerprint(prediction_groups),
                     "auxiliary_predictions": fingerprint(auxiliary_predictions), "feature_index": fingerprint(feature_index),
                     "protocol": fingerprint(protocol)}}
+    if initialization is not None:
+        contract["initialization_sha256"] = content_hash(initialization)
+    pools = {}
+    if controlled_sources:
+        contract["sampler"] = "source_then_house_then_reviewed_pair_relation"
+        relations = {p["pair_id"]: (p["label"], p.get("sampling_stratum", "unstratified")) for p in pair_labels}
+        for method, rows in examples.items():
+            pools[method] = defaultdict(lambda: defaultdict(list))
+            for row in rows:
+                pools[method][row["house_id"]][relations[row["pair_id"]]].append(row)
     root = Path(cache_root).resolve(); cached = OrderedDict()
     def prepared(method, uid, prediction):
         key = (method, uid)
@@ -148,9 +203,19 @@ def train_common_matcher(pair_labels, view_labels, prediction_groups, auxiliary_
         if weights_hash(encoder, matcher) != state["weights_hash"]: raise ValueError("matcher checkpoint weights changed")
         optimizer.load_state_dict(state["optimizer_state"])
         restore_random_state(state["random_state"], generator, device)
+    selection = [p for p in pair_labels if p["house_id"] in roles["selection"] and
+                 p.get("relation_scope") == "cross_complete_room" and p.get("review_status") == "confirmed"
+                 and p.get("correspondence_complete") is True] if controlled_sources else []
+    if controlled_sources and not any(p.get("label") == "positive" for p in selection):
+        raise ValueError("controlled fine tuning requires reviewed positive cross-room selection pairs")
+    best_ap = max((v["selection"]["house_macro_ap"] for v in history if "selection" in v), default=-1.)
     for step in range(start_step, steps):
         method = methods[step % len(methods)]
-        example = random.choice(examples[method])
+        if controlled_sources:
+            by_relation = random.choice([pools[method][h] for h in sorted(pools[method])])
+            example = random.choice(by_relation[random.choice(sorted(by_relation))])
+        else:
+            example = random.choice(examples[method])
         entries = [prepared(method, example["pano_" + side], example["prediction_" + side]) for side in ("a", "b")]
         batch = prepare_opening_representation_batch([x[0] for x in entries], [x[1] for x in entries], device)
         encoder.train(); matcher.train(); optimizer.zero_grad()
@@ -170,6 +235,16 @@ def train_common_matcher(pair_labels, view_labels, prediction_groups, auxiliary_
             partial = checkpoint_payload(encoder, matcher, training_status="smoke_trained", calibration=None,
                 step=step+1, training_contract=contract, history=history, updates=updates,
                 optimizer_state=optimizer.state_dict(), random_state=random_state(generator, device))
+            if controlled_sources:
+                save_checkpoint(out / "matcher.selection-input.pt", partial)
+                if len(methods) != 1:
+                    raise ValueError("controlled fine tuning selects a checkpoint for one candidate source")
+                score = reviewed_selection_ap(selection, view_labels, prediction_groups[method], auxiliary_predictions,
+                    feature_index, cache_root, out / "matcher.selection-input.pt", device)
+                history[-1]["selection"] = score
+                if score["house_macro_ap"] > best_ap:
+                    best_ap = score["house_macro_ap"]
+                    save_checkpoint(out / "matcher.best.pt", dict(partial, selection=score))
             save_checkpoint(out / "matcher.last.pt", partial)
             write_json_atomic(out / "progress.json", {"status": "running" if step+1 < steps else "complete_pending_export",
                 "step": step+1, "total_steps": steps, "updates": updates})
@@ -178,6 +253,11 @@ def train_common_matcher(pair_labels, view_labels, prediction_groups, auxiliary_
         step=steps, training_contract=contract, history=history,
         supervision_counts={k: len(v) for k, v in examples.items()}, excluded=excluded,
         note="training completed; accuracy and calibration remain unverified")
+    if controlled_sources:
+        best = torch.load(str(out / "matcher.best.pt"), map_location="cpu")
+        for key in ("matcher_state", "encoder_state", "weights_hash"):
+            payload[key] = best[key]
+        payload.update(selection=best["selection"], selected_step=best["step"])
     save_checkpoint(out / "matcher.pt", payload)
     report = {"schema_version": "opening-benchmark.matcher-training.v1", "status": "trained_not_calibrated",
               "steps": steps, "updates": updates, "seed": seed, "training_contract": contract,

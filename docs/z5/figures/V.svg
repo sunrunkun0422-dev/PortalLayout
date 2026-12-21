@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2000" height="1080" viewBox="0 0 2000 1080"><title>同一候选点，其他机位看到什么？</title>
+<rect x="0" y="0" width="2000" height="1080" rx="0" fill="#fff" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="55" y="55" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#1360a8" >PortalLayout    /    Z5      +      多视图观测</text>
+<text x="1945" y="55" text-anchor="end" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#4b6579" >01    /    08</text>
+<text x="52" y="125" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="700" fill="#172e45" >同一候选点，其他机位看到什么？</text>
+<text x="55" y="182" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#314d63" >在每条射线上放置 80 个距离格。用五个高度比较同一空间位置的图像特征，再与邻机预测的边界距离一起判断。</text>
+<path d="M55,207 L1945,207" stroke="#e3eaf1" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<g id="step-V.01-53-258">
+<rect x="53" y="258" width="278" height="164" rx="12" fill="#fff" stroke="#1360a8" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="71" y="291" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#1360a8" >V.01</text>
+<text x="192" y="313" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >冻结前端</text>
+<text x="192" y="354" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >Bi-Layout</text>
+<text x="192" y="389" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >双头与图像金字塔</text>
+</g>
+<g id="step-V.04-53-672">
+<rect x="53" y="672" width="278" height="161" rx="12" fill="#fff" stroke="#1360a8" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="71" y="705" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#1360a8" >V.04</text>
+<text x="192" y="727" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >机位分窗</text>
+<text x="192" y="768" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >每个主机位</text>
+<text x="192" y="803" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >最多配 3 个邻机</text>
+</g>
+<g id="step-V.05-434-243">
+<rect x="434" y="243" width="320" height="158" rx="12" fill="#fff" stroke="#1360a8" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="452" y="276" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#1360a8" >V.05</text>
+<text x="594" y="298" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >外观特征分支</text>
+<text x="594" y="339" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >本列 32 → 8 维</text>
+<text x="594" y="374" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >匹配图 → 64 通道</text>
+</g>
+<g id="step-V.02 / V.03-434-468">
+<rect x="434" y="468" width="320" height="150" rx="12" fill="#fff" stroke="#1360a8" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="452" y="501" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#1360a8" >V.02 / V.03</text>
+<text x="594" y="523" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >基础观测</text>
+<text x="594" y="564" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >两支墙距 n、f</text>
+<text x="594" y="599" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >开口概率与房高</text>
+</g>
+<g id="step-V.06-434-688">
+<rect x="434" y="688" width="320" height="154" rx="12" fill="#fff" stroke="#1360a8" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="452" y="721" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#1360a8" >V.06</text>
+<text x="594" y="743" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >构造三维采样点</text>
+<text x="594" y="784" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >c + gₖ r</text>
+<text x="594" y="819" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >相对高度 −1 至 1 m</text>
+</g>
+<path d="M331,338 L377,338 L377,321 L432,321" stroke="#1360a8" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M432,321 L417,314.1 L417,327.9 Z" stroke="#1360a8" fill="#1360a8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M377,338 L377,544 L432,544" stroke="#1360a8" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M432,544 L417,537.1 L417,550.9 Z" stroke="#1360a8" fill="#1360a8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="377" cy="338" r="5" fill="#15559d" stroke="none" stroke-width="2"/>
+<path d="M331,754 L432,754" stroke="#1360a8" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M432,754 L417,747.1 L417,760.9 Z" stroke="#1360a8" fill="#1360a8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<g id="step-V.07-858-353">
+<rect x="858" y="353" width="330" height="166" rx="12" fill="#fff" stroke="#1360a8" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="876" y="386" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#1360a8" >V.07</text>
+<text x="1023" y="408" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >同点相关</text>
+<text x="1023" y="449" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >全景双线性取样</text>
+<text x="1023" y="484" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >归一化后求余弦</text>
+</g>
+<g id="step-V.08-858-650">
+<rect x="858" y="650" width="330" height="166" rx="12" fill="#fff" stroke="#1360a8" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="876" y="683" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#1360a8" >V.08</text>
+<text x="1023" y="705" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >邻机几何</text>
+<text x="1023" y="746" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >连续方位列插值</text>
+<text x="1023" y="781" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >距离、夹角与基线</text>
+</g>
+<path d="M754,327 L807,327 L807,403 L856,403" stroke="#1360a8" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M856,403 L841,396.1 L841,409.9 Z" stroke="#1360a8" fill="#1360a8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M754,765 L814,765 L814,472 L856,472" stroke="#1360a8" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M856,472 L841,465.1 L841,478.9 Z" stroke="#1360a8" fill="#1360a8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M754,545 L788,545 L788,694 L856,694" stroke="#1360a8" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M856,694 L841,687.1 L841,700.9 Z" stroke="#1360a8" fill="#1360a8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M814,678 L814,710" stroke="#fff" fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M814,676 L814,712" stroke="#1360a8" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M814,765 L856,765" stroke="#1360a8" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M856,765 L841,758.1 L841,771.9 Z" stroke="#1360a8" fill="#1360a8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="814" cy="765" r="5" fill="#15559d" stroke="none" stroke-width="2"/>
+<g id="step-V.09-1292-478">
+<rect x="1292" y="478" width="290" height="197" rx="12" fill="#fff" stroke="#1360a8" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="1310" y="511" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#1360a8" >V.09</text>
+<text x="1437" y="533" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >编码邻机证据</text>
+<text x="1437" y="574" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >5 个相关值</text>
+<text x="1437" y="609" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >+ 11 个几何量</text>
+<text x="1437" y="644" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >MLP 16 → 32 → 32</text>
+</g>
+<path d="M1188,435 L1238,435 L1238,526 L1290,526" stroke="#1360a8" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1290,526 L1275,519.1 L1275,532.9 Z" stroke="#1360a8" fill="#1360a8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1188,737 L1238,737 L1238,627 L1290,627" stroke="#1360a8" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1290,627 L1275,620.1 L1275,633.9 Z" stroke="#1360a8" fill="#1360a8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<g id="step-V.10-1660-438">
+<rect x="1660" y="438" width="281" height="191" rx="12" fill="#fff" stroke="#1360a8" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="1678" y="471" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#1360a8" >V.10</text>
+<text x="1800.5" y="493" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >三态回注</text>
+<text x="1800.5" y="534" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >墙面 / 空闲 / 墙后</text>
+<text x="1800.5" y="569" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >3 → 32 加回证据</text>
+<text x="1800.5" y="604" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >排除退化投影</text>
+</g>
+<path d="M1582,564 L1658,564" stroke="#1360a8" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1658,564 L1643,557.1 L1643,570.9 Z" stroke="#1360a8" fill="#1360a8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<g id="step-V.10-1660-688">
+<rect x="1660" y="688" width="281" height="154" rx="12" fill="#fff" stroke="#1360a8" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="1678" y="721" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#1360a8" >V.10</text>
+<text x="1800.5" y="743" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >按邻机聚合</text>
+<text x="1800.5" y="784" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >均值 32 维</text>
+<text x="1800.5" y="819" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >方差 32 维</text>
+</g>
+<path d="M1800,629 L1800,686" stroke="#1360a8" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1800,686 L1806.9,671 L1793.1,671 Z" stroke="#1360a8" fill="#1360a8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M754,274 L1795,274 L1795,298" stroke="#4b6579" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1795,298 L1801.9,283 L1788.1,283 Z" stroke="#4b6579" fill="#4b6579" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1270" y="262" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#4b6579" >单图外观 8 维直达 P.01</text>
+<rect x="1659" y="302" width="281" height="74" rx="9" fill="#e4efff" stroke="#84a9d9" stroke-width="2" stroke-dasharray="none"/>
+<text x="1800" y="350" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#15559d" >送到 P.01 拼接</text>
+<text x="1318" y="802" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#4b6579" >64 维送入 P.01</text>
+<path d="M1660,761 L1275,761" stroke="#4b6579" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1275,761 L1290,767.9 L1290,754.1 Z" stroke="#4b6579" fill="#4b6579" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M55,893 L1945,893" stroke="#e3eaf1" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="54" y="924" width="7" height="109" rx="0" fill="#1360a8" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="87" y="961" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="700" fill="#1360a8" >同一位置产生两类证据。图像分支看外观能否对应，几何分支看墙距能否相互解释。</text>
+<text x="87" y="1019" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#172e45" >Z2 引入单图外观，Z3 引入同点相关，Z4 增加三态回注。三态是逐格软特征，不会把某列强制改回近墙。</text>
+</svg>

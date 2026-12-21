@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Predict/cache every RGB observation in selected official-train floor samples."""
+"""Predict/cache RGB observations in the selected official split."""
 from __future__ import annotations
 
 import argparse
@@ -24,9 +24,9 @@ def select_inputs(dataset, house_ids=None, floor_uids=None, max_floors=None):
             if (not house_ids or row['house_id'] in house_ids) and
                (not floor_uids or row['floor_uid'] in floor_uids)]
     if floor_uids and set(floor_uids) - {row['floor_uid'] for _, row in rows}:
-        raise ValueError('requested floor UID is absent from the selected train subset')
+        raise ValueError('requested floor UID is absent from the selected dataset subset')
     if house_ids and set(house_ids) - {row['house_id'] for _, row in rows}:
-        raise ValueError('requested house is absent from the selected train subset')
+        raise ValueError('requested house is absent from the selected dataset subset')
     if max_floors is not None:
         if max_floors < 1:
             raise ValueError('max floors must be positive')
@@ -45,6 +45,7 @@ def main(argv=None):
     p.add_argument('--house-ids', nargs='+')
     p.add_argument('--floor-uids', nargs='+')
     p.add_argument('--training-subset', choices=('fit', 'dev'))
+    p.add_argument('--official-split', choices=('train', 'val', 'test', 'all'), default='train')
     p.add_argument('--sample-view', choices=('all_panoramas', 'primary_only', 'one_per_space', 'sampled_N_views'),
                    default='all_panoramas')
     group = p.add_mutually_exclusive_group()
@@ -60,13 +61,16 @@ def main(argv=None):
         p.error('batch size and torch threads must be positive')
     cfg = json.loads(Path(args.config).read_text())
     settings = ObservationPredictionSettings(**cfg['prediction'])
+    if args.training_subset and args.official_split != 'train':
+        p.error('--training-subset is only defined for the train split')
     dataset = ZInDFloorDataset(args.dataset, sample_view=args.sample_view,
-                              official_split='train', training_subset=args.training_subset)
+                              official_split=None if args.official_split=='all' else args.official_split,
+                              training_subset=args.training_subset)
     limit = args.max_floors
     if limit is None and not args.all_floors and not args.floor_uids:
         limit = 1  # Full cache generation requires an explicit scope.
     manifests = select_inputs(dataset, args.house_ids, args.floor_uids, limit)
-    summary = {'floor_samples': len(manifests), 'official_split': 'train',
+    summary = {'floor_samples': len(manifests), 'official_split': args.official_split,
                'unique_observations': len({x['observation_id'] for m in manifests for x in m['observations']}),
                'sample_ids': [m['sample_id'] for m in manifests],
                'floor_uids': [m['floor_uid'] for m in manifests], 'ground_truth_read': False}

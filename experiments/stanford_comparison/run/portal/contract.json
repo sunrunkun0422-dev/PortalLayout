@@ -1,0 +1,64 @@
+{
+  "head": "8f9aa1a0f2aaf69430ac59e936fe99859d5b1fe2",
+  "sources": {
+    "experiments/polylayout_four_view/frontend.py": "1e333de1a1154c5465607bc2549a14a2caf498b261bb7e2f44c12aa407f06cbd",
+    "experiments/polylayout_continuation/data.py": "6d11cb8d756fcba7525d7052836f93b8b09974b3cd5571d9079620293fa1da3e",
+    "experiments/polylayout_continuation/evaluate.py": "c0da65ad6c8c69944a48f50839e168c7708df3ab724fb6db0dc5f9c9748800bc",
+    "experiments/polylayout_continuation/geometry.py": "fcf13f3c0af686ed6bcf2dbb8dbcff0fe2942e5a044d5b1344dee3187687c586",
+    "experiments/polylayout_four_view/radial.py": "f91a1411668f65435733b169ed82ec01ada5a804efc9d9721add7e64142f3f50",
+    "portallayout/continuation/verify.py": "9e4931153ab7cc910fdf61023ad68631dbc4d6ee2cd0b82586e3dc323a196911",
+    "tools/score_spatial_rooms.py": "42cf21095129b66b65417078ebeeadea22090ef17c0e1553724fa4bd7281f19d",
+    "portallayout/evaluation/stanford_portal.py": "25891a127ec50855dec528d98fec1b8b5970a748116415bb36c5b8adf9f73ed1",
+    "portallayout/evaluation/stanford_views.py": "c214ac66a68d1fdc200ea8fc4fd9bf9e38eee1ade376f62a62e9aa31497e272c",
+    "experiments/unified_evaluation_protocol/config/protocol.json": "df59b0268b350e376b853facc1c8208f1c50dcef27ad980ec01a7634d677170e",
+    "experiments/spatial_continuation/runs/frozen/gate.json": "d5038eadb64e50e1884e4e21774d18c785e2ef68073b7827fd3436d9fb59f5cc",
+    "portallayout/models/cross_scene_matcher.py": "b4c895cb79bf633a1b7b629d600348172a8f58b6652cb9dcb5b14a40457722e5",
+    "tools/evaluate_zind_portal_geometry_val.py": "3c0a2c873758ff0715904a9f1061bd02feb73523a516462993e55095ea26bf15",
+    "data/PortalLayout-2D3DS-v1/official_two/area_1.json": "f1e095c7b2f30fb97b01c90a637df6d7f1e35f501c943654f230d16b80d81661",
+    "data/PortalLayout-2D3DS-v1/official_two/area_2.json": "35d8f326309485769dc7d026382b4e695550de99b92342372331335cac20abf2",
+    "data/PortalLayout-2D3DS-v1/official_two/area_3.json": "15b99a0ee8c22b7877a4c2ada4e19134128c747e1d17f3b34f6cc6e4cb994059",
+    "data/PortalLayout-2D3DS-v1/official_two/area_4.json": "646458b6c62bce0eda599f82940db62906b1c009ec36db6bdea4457fd77c252f",
+    "data/PortalLayout-2D3DS-v1/official_two/area_5a.json": "36b137fcfe1a358748a5b196826b11fb8e545876c9abcaf0acb03557730391e1",
+    "data/PortalLayout-2D3DS-v1/official_two/area_5b.json": "09d46d7d19aec4268b247e7051cc9da02e0066d9bc62b1399b6d9b3c0a01adac",
+    "data/PortalLayout-2D3DS-v1/official_two/area_6.json": "3a5ae3b7db21c4cc3dc352f75142197cd8bd79ec6820c6e7190d743e398eb07b"
+  },
+  "pairs": "5b2da3eb4776c0573bb4006f9401976e35eedfc284d5acefb6d0f2682363fdce",
+  "models": {
+    "T2_123": {
+      "arm": "T2",
+      "seed": 123,
+      "epochs": 33,
+      "best_epoch": 21,
+      "best_iou": 0.8344405465775137,
+      "sha256": "2b55180b6d26f6fa74580a9a49c9f1c312f3bc17602454070197a8ec49183a44",
+      "train_rooms": 1722,
+      "val_rooms": 210
+    },
+    "T2_3407": {
+      "arm": "T2",
+      "seed": 3407,
+      "epochs": 43,
+      "best_epoch": 31,
+      "best_iou": 0.83229568404565,
+      "sha256": "2238386127390b8fb2498c66c7f2fc4388f878eed1597482c7659f3410981b25",
+      "train_rooms": 1722,
+      "val_rooms": 210
+    },
+    "T2_2026": {
+      "arm": "T2",
+      "seed": 2026,
+      "epochs": 43,
+      "best_epoch": 31,
+      "best_iou": 0.8351225446301223,
+      "sha256": "f94d5e0fb1df6c6f1cec050d25e1848cd196473cedc836716b200519c76d54de",
+      "train_rooms": 1722,
+      "val_rooms": 210
+    }
+  },
+  "frontend": "863af5221762b30a13e09d4d2581ffebe8a56b58ba09e086e8b249ccd2e3c1b9",
+  "height_m": 1.436695260877617,
+  "votes": 1,
+  "device": "cuda",
+  "torch": "1.12.0",
+  "hardware": "NVIDIA GeForce RTX 4060 Ti"
+}

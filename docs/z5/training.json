@@ -1,0 +1,49 @@
+{
+  "round1": {
+    "frontend": "Bi-Layout 20260910",
+    "python": "3.8.20",
+    "torch": "1.12.0",
+    "numpy": "1.24.3",
+    "manifest": "ece2d2903be44a33318f5f349b3d788e9ba1b801c4566f25e7fee13738a95505",
+    "rooms": "a9ba21109ea0202003a7870c18d358bc31caf1681e62fd7550609c8fb4bcad7b",
+    "sampling": "164c026874cc32a82c0d069d40a802df7d5e0c13f75151779d4651f43fe8cbbd",
+    "epochs": 60,
+    "seed": [
+      123,
+      3407,
+      2026
+    ]
+  },
+  "frontend_sha256": {
+    "checkpoints/End_To_End/zind_observable_v1/best1_balanced_seed123_20260910/best.pt": "863af5221762b30a13e09d4d2581ffebe8a56b58ba09e086e8b249ccd2e3c1b9"
+  },
+  "checkpoints": [
+    {
+      "arm": "Z5",
+      "seed": 123,
+      "epochs": 60,
+      "best_epoch": 30,
+      "parameters": 118609,
+      "sha256": "01728540a75d98f48c490272d83cf8f44281197cda383f9cde3feaf27a7567d4",
+      "trained_checkpoint": "experiments/layout_transfer/round1_20261220/visual/Z5_123/best.pt"
+    },
+    {
+      "arm": "Z5",
+      "seed": 3407,
+      "epochs": 60,
+      "best_epoch": 46,
+      "parameters": 118609,
+      "sha256": "738290716e6475635951b717a5eddd565b133f283d61664ce638d000d5660de5",
+      "trained_checkpoint": "experiments/layout_transfer/round1_20261220/visual/Z5_3407/best.pt"
+    },
+    {
+      "arm": "Z5",
+      "seed": 2026,
+      "epochs": 60,
+      "best_epoch": 58,
+      "parameters": 118609,
+      "sha256": "53eb44d9f356fb70b24749d61d014d6f21a5074d41726749ba297f4eb54bb317",
+      "trained_checkpoint": "experiments/layout_transfer/round1_20261220/visual/Z5_2026/best.pt"
+    }
+  ]
+}

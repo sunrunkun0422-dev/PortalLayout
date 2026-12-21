@@ -81,7 +81,7 @@ def export_frozen_features(inputs, raw_root, config, checkpoint, output_dir, dev
 def _load_head(checkpoint_path, device):
     from .semantics import HEAD_TARGET_SEMANTICS, RAW_HEAD_TARGET_SEMANTICS
     checkpoint = torch.load(str(checkpoint_path), map_location="cpu")
-    if checkpoint.get("schema_version") != "opening-benchmark.head-checkpoint.v1":
+    if checkpoint.get("schema_version") not in ("opening-benchmark.head-checkpoint.v1", "opening-benchmark.prior-ablation.v1"):
         raise ValueError("not an opening benchmark A/B checkpoint")
     if checkpoint.get("target_semantics") not in (HEAD_TARGET_SEMANTICS, RAW_HEAD_TARGET_SEMANTICS):
         raise ValueError("A/B checkpoint does not use the confirmed-open-door training contract")
@@ -93,6 +93,9 @@ def _load_head(checkpoint_path, device):
         head = VisualOnlyOpeningHead(*args)
     else:
         raise ValueError("unknown head model type")
+    if checkpoint.get("schema_version") == "opening-benchmark.prior-ablation.v1":
+        from .geometry_prior import GeometryPriorAblation
+        head = GeometryPriorAblation(head, checkpoint["geometry_prior"])
     head.load_state_dict(checkpoint["state_dict"], strict=True)
     return head.to(device).eval(), checkpoint
 

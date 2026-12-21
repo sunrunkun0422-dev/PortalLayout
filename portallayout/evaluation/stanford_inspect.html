@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanford 逐房布局对照</title>
+<style>
+:root{--ink:#173143;--muted:#516a78;--line:#d3dfe3;--ours:#00786e;--poly:#bc5017}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f8;color:var(--ink);font:15px/1.6 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1380px;margin:auto;padding:26px 3%}h1,h2,p{margin:0}h1{font-size:27px;letter-spacing:.5px}h2{font-size:18px}
+header{display:flex;align-items:flex-end;gap:16px;justify-content:space-between;flex-wrap:wrap}
+header small{letter-spacing:1.8px;color:var(--ours);font-weight:bold}p,.sub{color:var(--muted);font-size:14px}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:20px 0}
+.card{background:white;border:1px solid var(--line);border-radius:10px;padding:15px 20px}
+.card b{font-size:24px}.card div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.ours{color:var(--ours)}.poly{color:var(--poly)}
+.grid{display:grid;grid-template-columns:minmax(330px,35%) 1fr;gap:18px}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+select,button,input{font:inherit;border:1px solid #bacbd1;background:white;color:inherit;border-radius:6px;padding:5px 9px;cursor:pointer}input{width:100%;margin-bottom:8px}
+button:hover,select:hover{background:#eaf3f3}button:disabled{opacity:.4;cursor:auto}
+.list{height:447px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:8px 3px;border-bottom:1px solid #e7edef;text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}
+th{position:sticky;background:white;top:0}tr[data-i]{cursor:pointer}tr[data-i]:hover{background:#eaf2f5}tr[aria-selected=true]{background:#ddf1ed;font-weight:600}
+#room{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px}
+#plan{width:100%;height:345px;display:block;background:#fbfcfd;margin:10px auto}
+.legend{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:15px;font-size:14px}
+label{cursor:pointer;white-space:nowrap}label input{width:auto;accent-color:currentColor}
+footer{padding:16px 2px;color:var(--muted);font-size:13px}
+@media(max-width:970px){.grid{grid-template-columns:1fr}.list{height:210px}.summary{grid-template-columns:1fr}.card{padding:12px}.card b{font-size:20px}#plan{height:300px}}
+</style>
+<main><header><div><small>STANFORD 2D-3D-SEMANTICS　/　2026.12.16</small><h1>同一对全景，两个房间轮廓预测</h1></div>
+<p>7 个分区 · 160 个长方体空间 · 320 张全景<br>已知米制位姿和房间归属，按房间等权计分</p></header>
+<section class="summary" id="summary"></section>
+<div class="grid"><section class="card">
+<nav><select id="area" aria-label="选择分区"><option value="">全部分区</option></select>
+<select id="sort" aria-label="排序"><option value="name">按房间名</option><option value="asc">我方落后最多</option><option value="desc">我方领先最多</option></select>
+<select id="metric" aria-label="指标"><option value="iou2d">2D IoU</option><option value="iou3d">3D IoU</option></select></nav>
+<input id="query" aria-label="搜索房间" placeholder="按英文房间名搜索，如 office_10">
+<div class="list"><table><thead><tr><th id="count">房间</th><th class="ours">我方</th><th class="poly">Poly</th><th>差值</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>表中我方得分取三个种子均值。差值单位为百分点。</p></section>
+<section class="card"><div id="room"><h2 id="title"></h2><div><button id="prev">上一间</button> <button id="next">下一间</button>
+<select id="seed" aria-label="显示哪个训练种子"><option>123</option><option>3407</option><option>2026</option></select></div></div>
+<div class="legend"><label><input id="gt" type="checkbox" checked> 标注（虚线）</label>
+<label class="ours"><input id="portal" type="checkbox" checked> PortalLayout</label>
+<label class="poly"><input id="poly" type="checkbox" checked> PolyLayout</label>
+<label><input id="base" type="checkbox"> 仅融合</label><span>● 机位</span></div>
+<svg id="plan" viewBox="0 0 700 345" role="img" aria-label="相同世界坐标与比例下的房间平面对照"></svg>
+<table><thead><tr><th>图中轮廓</th><th>2D IoU</th><th>3D IoU</th></tr></thead><tbody id="scores"></tbody></table>
+</section></div>
+<footer>上方汇总始终显示全部共同有效房间。图中显示所选种子的实际轮廓，位置与尺度使用 Stanford 原坐标。PortalLayout 采用 ZInD 冻结相机高度先验并逐房拟合，PolyLayout 在同分区联合优化。分区未核实完整楼层覆盖。</footer></main>
+<script>
+const data=__DATA__, total=__TOTAL__, $=id=>document.getElementById(id);
+const pct=x=>x==null?'N/A':(100*x).toFixed(2)+'%', delta=x=>x==null?'N/A':(x>0?'+':'')+(100*x).toFixed(2);
+let active=0,filtered=[];
+$('summary').innerHTML=['iou2d','iou3d'].map(m=>'<div class="card"><h2>'+(m==='iou2d'?'平面':'三维')+' IoU　<span class="sub">共同有效 '+total['common_'+m]+' / 160</span></h2><div><span class="ours">PortalLayout　<b>'+pct(total['portal_'+m])+'</b></span><span class="poly">PolyLayout　<b>'+pct(total['poly_'+m])+'</b></span><span>'+delta(total['delta_'+m])+' 个百分点</span></div></div>').join('');
+for(const area of new Set(data.map(v=>v.scene.split(':')[0]))) $('area').add(new Option(area.replace('area_','Area '),area));
+function list(){
+ const m=$('metric').value, area=$('area').value, query=$('query').value.toLowerCase(), sort=$('sort').value;
+ filtered=data.filter(v=>(!area||v.scene.startsWith(area+':'))&&v.scene.toLowerCase().includes(query));
+ if(sort!=='name')filtered.sort((a,b)=>a['delta_'+m]==null?1:b['delta_'+m]==null?-1:(sort==='asc'?1:-1)*(a['delta_'+m]-b['delta_'+m]));
+ active=0;$('count').textContent='房间 · '+filtered.length;
+ $('rows').innerHTML=filtered.map((v,i)=>'<tr tabindex="0" data-i="'+i+'"><td>'+v.scene.replace('area_','').replace(':',' · ')+'</td><td>'+pct(v['portal_'+m])+'</td><td>'+pct(v['poly_'+m])+'</td><td>'+delta(v['delta_'+m])+'</td></tr>').join('');
+ for(const row of $('rows').children){row.onclick=()=>{active=+row.dataset.i;draw()};row.onkeydown=e=>{if(e.key==='Enter')row.click()}}
+ document.querySelector('.list').scrollTop=0;draw()
+}
+function draw(){
+ const room=filtered[active],seed=$('seed').value;
+ $('prev').disabled=active<=0;$('next').disabled=active>=filtered.length-1;
+ $('title').textContent=room?room.scene.replace('area_','Area ').replace(':','  /  '):'没有匹配的房间';
+ $('plan').innerHTML=$('scores').innerHTML='';if(!room)return;
+ Array.from($('rows').children).forEach((r,i)=>r.setAttribute('aria-selected',active===i));
+ const metrics=room.scores, models=[['portal','PortalLayout · '+seed,metrics['portal_'+seed],'#00786e'],['poly','PolyLayout',metrics.poly,'#bc5017'],['base','仅融合 · '+seed,metrics['base_'+seed],'#7752a0']];
+ const xy=room.gt.concat(...models.map(v=>v[2].pred_xy||[]),room.centers);
+ const range=i=>[Math.min(...xy.map(p=>p[i])),Math.max(...xy.map(p=>p[i]))], [x0,x1]=range(0),[y0,y1]=range(1);
+ const k=Math.min(628/(x1-x0),280/(y1-y0)), X=x=>350+k*(x-(x1+x0)/2),Y=y=>163-k*(y-(y1+y0)/2);
+ let svg='';function path(pts,col,dash){if(pts)svg+='<polygon points="'+pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')+'" stroke="'+col+'" stroke-width="2.7" stroke-dasharray="'+dash+'" fill="'+col+'" fill-opacity=".055"/>'}
+ for(const [id,name,v,col] of [...models].reverse())if($(id).checked)path(v.pred_xy,col,id==='base'?'3 5':'none');
+ if($('gt').checked)path(room.gt,'#173143','9 5');
+ for(const [x,y] of room.centers)svg+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="4.8" stroke="white" stroke-width="1.8" fill="#173143"/>';
+ const m=k<15?5:k<30?2:k>150?.5:1;
+ svg+='<path stroke="#173143" stroke-width="2" fill="none" d="M24 320v7h'+(k*m)+'v-7"/><text x="'+(34+k*m)+'" y="331" font-size="13">'+m+' m</text>';
+ $('plan').innerHTML=svg;
+ $('scores').innerHTML=models.filter(v=>$(v[0]).checked).map(([id,name,v,col])=>'<tr><td style="color:'+col+'">'+name+'</td><td>'+pct(v.iou2d)+'</td><td>'+pct(v.iou3d)+'</td></tr>').join('')
+}
+for(const id of ['area','query','sort','metric'])$(id).oninput=list;
+for(const id of ['gt','portal','poly','base','seed'])$(id).onchange=draw;
+for(const [id,n] of [['prev',-1],['next',1]])$(id).onclick=()=>{active+=n;draw();$('rows').children[active].scrollIntoView({block:'nearest'})};
+list();
+</script></html>

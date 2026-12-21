@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1080" viewBox="0 0 2000 1080"><title>消融对照与证据</title>
+<rect x="0" y="0" width="2000" height="1080" rx="0" fill="#fff" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="58" y="62" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#087560" >PortalLayout    /    Z5    /    证据边界</text>
+<text x="55" y="135" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="49" font-weight="700" fill="#172e45" >哪些模块真正改善了房间轮廓？</text>
+<text x="55" y="191" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#4b6579" >按房间配对，三个种子先在样本内平均。差值为 2D IoU 百分点，括号内为按住宅重采样的 95% 区间。</text>
+<text x="55" y="265" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="31" font-weight="700" fill="#1360a8" >网络训练变体    /    ZInD 选型集 103 房 · 四图</text>
+<text x="1044" y="265" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="31" font-weight="700" fill="#007861" >固定 Z5 后消融    /    ZInD 测试集 362 房 · 四图</text>
+<rect x="54" y="291" width="903" height="66" rx="0" fill="#1360a8" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="1043" y="291" width="903" height="66" rx="0" fill="#007861" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="112" y="334" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#fff" >配置</text>
+<text x="350" y="334" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#fff" >改变的设计</text>
+<text x="586" y="334" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#fff" >IoU (%)</text>
+<text x="801" y="334" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#fff" >与上一行的差值</text>
+<rect x="54" y="358" width="903" height="72" rx="0" fill="#f9fbfd" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="112" y="406" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#1360a8" >Z1</text>
+<text x="350" y="406" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#172e45" >80 格几何与残差</text>
+<text x="586" y="406" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#172e45" >84.115</text>
+<text x="802" y="404" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22.5" font-weight="400" fill="#172e45" >参照</text>
+<rect x="54" y="430" width="903" height="72" rx="0" fill="#f1f6fa" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="112" y="478" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#1360a8" >Z2</text>
+<text x="350" y="478" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#172e45" >加单视图外观</text>
+<text x="586" y="478" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#172e45" >84.229</text>
+<text x="802" y="476" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22.5" font-weight="400" fill="#172e45" >+0.114  [-0.22, +0.40]</text>
+<rect x="54" y="502" width="903" height="72" rx="0" fill="#f9fbfd" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="112" y="550" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#1360a8" >Z3</text>
+<text x="350" y="550" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#172e45" >加五高度同点相关</text>
+<text x="586" y="550" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#172e45" >84.306</text>
+<text x="802" y="548" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22.5" font-weight="400" fill="#172e45" >+0.077  [-0.14, +0.30]</text>
+<rect x="54" y="574" width="903" height="72" rx="0" fill="#f1f6fa" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="112" y="622" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#1360a8" >Z4</text>
+<text x="350" y="622" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#172e45" >加三态回注</text>
+<text x="586" y="622" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#172e45" >84.239</text>
+<text x="802" y="620" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22.5" font-weight="400" fill="#172e45" >-0.066  [-0.29, +0.15]</text>
+<rect x="54" y="646" width="903" height="72" rx="0" fill="#e4efff" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="112" y="694" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#1360a8" >Z5</text>
+<text x="350" y="694" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#172e45" >独立终止与穿越</text>
+<text x="586" y="694" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#172e45" >84.331</text>
+<text x="802" y="692" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22.5" font-weight="400" fill="#172e45" >+0.092  [-0.14, +0.32]</text>
+<rect x="54" y="718" width="903" height="72" rx="0" fill="#f1f6fa" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="112" y="766" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#1360a8" >Z6</text>
+<text x="350" y="766" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#172e45" >改为有序穿越</text>
+<text x="586" y="766" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#172e45" >84.185</text>
+<text x="802" y="764" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22.5" font-weight="400" fill="#172e45" >-0.146  [-0.35, +0.05]</text>
+<text x="1178" y="334" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#fff" >完整模型去掉一项</text>
+<text x="1387" y="334" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#fff" >配对对照</text>
+<text x="1618" y="334" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#fff" >差值与区间</text>
+<text x="1854" y="334" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23.5" font-weight="700" fill="#fff" >八组主效应</text>
+<rect x="1043" y="357" width="903" height="113" rx="0" fill="#f6fbfa" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="1177" y="422" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#1360a8" >① 墙距分布</text>
+<text x="1387" y="422" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#172e45" >A7 − A6</text>
+<text x="1618" y="406" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" fill="#172e45" >+0.7350</text>
+<text x="1618" y="444" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#314d63" >[+0.519, +0.978]</text>
+<text x="1854" y="422" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#172e45" >+0.7391</text>
+<rect x="1043" y="470" width="903" height="113" rx="0" fill="#edf7f4" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="1177" y="535" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#007861" >② 图像边缘</text>
+<text x="1387" y="535" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#172e45" >A7 − A5</text>
+<text x="1618" y="519" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" fill="#172e45" >+0.0434</text>
+<text x="1618" y="557" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#314d63" >[+0.032, +0.055]</text>
+<text x="1854" y="535" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#172e45" >+0.0474</text>
+<rect x="1043" y="583" width="903" height="113" rx="0" fill="#f6fbfa" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="1177" y="648" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#b05819" >③ 共享方向</text>
+<text x="1387" y="648" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#172e45" >A7 − A4</text>
+<text x="1618" y="632" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" fill="#172e45" >+0.00137</text>
+<text x="1618" y="670" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#314d63" >[-0.00148, +0.00411]</text>
+<text x="1854" y="648" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#172e45" >+0.0038</text>
+<rect x="1043" y="696" width="903" height="94" rx="0" fill="#ddf4ec" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="1494" y="754" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#007861" >逐房主表    A4 − A0      +0.3775    [+0.265, +0.514]</text>
+<text x="59" y="845" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#172e45" >网络各行均用五候选。相邻差值的区间均跨零。</text>
+<text x="59" y="891" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#314d63" >Z6 只作对照。Z5 的终止与穿越单独建模。</text>
+<text x="1045" y="845" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#172e45" >分布约束的提升最大。共享方向的净增益尚不明确。</text>
+<text x="1045" y="891" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#314d63" >每项主效应平均四对开关差，不能相加解释 A4 − A0。</text>
+<path d="M55,929 L1945,929" stroke="#e3eaf1" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="55" y="987" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#4b6579" >两组使用已知位姿、房间归属和冻结前端。左侧在开发数据上比较重训版本，右侧固定网络做几何消融。</text>
+<text x="55" y="1034" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#4b6579" >测试房经历过前期诊断。这里只报告本地配对结果，不能据此断定跨数据集优势或方法首创性。</text>
+</svg>

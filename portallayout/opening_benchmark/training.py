@@ -159,7 +159,8 @@ def _epoch(model, loader, optimizer, device, seed, train, progress_path=None, ep
 def train_head(train_labels, val_labels, cache_index, cache_root, protocol, provenance,
                output_dir, model_type, seed=123, epochs=25, batch_size=64, lr=1e-3,
                device="cpu", diagnostic_allow_unverified=False, artifact_hashes=None, resume=False,
-               raw_zind=False, initial_head_path=None, early_stop_patience=None, min_epochs=1):
+               raw_zind=False, initial_head_path=None, early_stop_patience=None, min_epochs=1,
+               geometry_prior="fixed", dataset_type=None):
     if model_type not in ("A", "B") or epochs < 1 or batch_size < 1 or lr <= 0:
         raise ValueError("invalid training settings")
     if raw_zind and model_type != "A": raise ValueError("raw ZInD mode currently supports A")
@@ -167,8 +168,9 @@ def train_head(train_labels, val_labels, cache_index, cache_root, protocol, prov
     if type(min_epochs) is not int or not 1 <= min_epochs <= epochs: raise ValueError("invalid minimum epochs")
     audit = audit_training_inputs(train_labels, val_labels, cache_index, protocol, provenance,
                                   diagnostic_allow_unverified, raw_zind=raw_zind)
-    train_data = FrozenFeatureDataset(train_labels, cache_index, cache_root, raw_zind=True) if raw_zind else FrozenFeatureDataset(train_labels, cache_index, cache_root)
-    val_data = FrozenFeatureDataset(val_labels, cache_index, cache_root, raw_zind=True) if raw_zind else FrozenFeatureDataset(val_labels, cache_index, cache_root)
+    dataset_type = dataset_type or FrozenFeatureDataset
+    train_data = dataset_type(train_labels, cache_index, cache_root, raw_zind=True) if raw_zind else dataset_type(train_labels, cache_index, cache_root)
+    val_data = dataset_type(val_labels, cache_index, cache_root, raw_zind=True) if raw_zind else dataset_type(val_labels, cache_index, cache_root)
     if (train_data.token_count, train_data.feature_dim) != (val_data.token_count, val_data.feature_dim):
         raise ValueError("train/selection feature shapes differ")
     out = Path(output_dir).resolve()
@@ -187,6 +189,11 @@ def train_head(train_labels, val_labels, cache_index, cache_root, protocol, prov
         expected = {"feature_dim":train_data.feature_dim, "hidden_dim":128, "kernel_size":5, "prior_strength":4.0, "prior_relative_scale":0.1, "branch_order":"extended_first"}
         if any(initial.get("model", {}).get(k) != v for k,v in expected.items()): raise ValueError("legacy opening head contract mismatch")
         model.load_state_dict(initial["opening_head_state_dict"], strict=True)
+    if geometry_prior != "fixed":
+        if model_type != "A":
+            raise ValueError("geometry prior ablation requires the A detector")
+        from .geometry_prior import GeometryPriorAblation
+        model = GeometryPriorAblation(model, geometry_prior).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     generator = torch.Generator().manual_seed(seed)
     train_loader = DataLoader(train_data, batch_size=batch_size, shuffle=True, generator=generator)
@@ -208,6 +215,9 @@ def train_head(train_labels, val_labels, cache_index, cache_root, protocol, prov
                             "selection_labels": fingerprint(val_labels), "cache_index": fingerprint(cache_index),
                             "protocol": fingerprint(protocol), "provenance": fingerprint(provenance)},
         "parameter_count": sum(p.numel() for p in model.parameters())}
+    if geometry_prior != "fixed":
+        metadata["geometry_prior"] = geometry_prior
+        metadata["schema_version"] = "opening-benchmark.prior-ablation.v1"
     if initial_head_path: metadata["initial_head_sha256"] = initial_head_sha256
     if early_stop_patience is not None: metadata["settings"].update(early_stop_patience=early_stop_patience, min_epochs=min_epochs, early_stop_metric="selection_loss", min_delta=0.0)
     start_epoch = 0

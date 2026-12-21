@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2000" height="1080" viewBox="0 0 2000 1080"><title>从同一份墙距生成五条候选轮廓</title>
+<rect x="0" y="0" width="2000" height="1080" rx="0" fill="#fff" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="55" y="55" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#087560" >PortalLayout    /    Z5      +      拓扑初始化</text>
+<text x="1945" y="55" text-anchor="end" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#4b6579" >03    /    08</text>
+<text x="52" y="125" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="700" fill="#172e45" >从同一份墙距生成五条候选轮廓</text>
+<text x="55" y="182" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#314d63" >改变初始采样的步长和起点，允许建形阶段探索不同墙段连接。评分重新使用全部方位列，保持比较口径一致。</text>
+<path d="M55,207 L1945,207" stroke="#e3eaf1" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<g id="step-T.01-55-248">
+<rect x="55" y="248" width="291" height="176" rx="12" fill="#fff" stroke="#087560" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="73" y="281" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#087560" >T.01</text>
+<text x="200.5" y="306" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >五套采样</text>
+<text x="200.5" y="347" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >同步截取各机位</text>
+<text x="200.5" y="382" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >不同列子集</text>
+</g>
+<g id="step-T.02-409-248">
+<rect x="409" y="248" width="291" height="176" rx="12" fill="#fff" stroke="#087560" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="427" y="281" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#087560" >T.02</text>
+<text x="554.5" y="306" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >估计主方向</text>
+<text x="554.5" y="347" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >端点连线方向</text>
+<text x="554.5" y="382" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >长度加权四倍角</text>
+</g>
+<g id="step-T.03-763-248">
+<rect x="763" y="248" width="291" height="176" rx="12" fill="#fff" stroke="#087560" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="781" y="281" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#087560" >T.03</text>
+<text x="908.5" y="306" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >合并可见区域</text>
+<text x="908.5" y="347" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >单机位星形闭环</text>
+<text x="908.5" y="382" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >房内求并集</text>
+</g>
+<g id="step-T.04-1117-248">
+<rect x="1117" y="248" width="291" height="176" rx="12" fill="#fff" stroke="#087560" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="1135" y="281" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#087560" >T.04</text>
+<text x="1262.5" y="306" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >正交建形</text>
+<text x="1262.5" y="347" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >简化并合并同向边</text>
+<text x="1262.5" y="382" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >4 至 24 条墙段</text>
+</g>
+<g id="step-T.05-1471-248">
+<rect x="1471" y="248" width="471" height="176" rx="12" fill="#fff" stroke="#087560" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="1489" y="281" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#087560" >T.05</text>
+<text x="1706.5" y="306" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >每条候选独立拟合</text>
+<text x="1706.5" y="347" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >首交残差 + 初值正则</text>
+<text x="1706.5" y="382" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >每机位最多取 96 列</text>
+</g>
+<path d="M346,336 L407,336" stroke="#087560" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M407,336 L392,329.1 L392,342.9 Z" stroke="#087560" fill="#087560" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M700,336 L761,336" stroke="#087560" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M761,336 L746,329.1 L746,342.9 Z" stroke="#087560" fill="#087560" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1054,336 L1115,336" stroke="#087560" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1115,336 L1100,329.1 L1100,342.9 Z" stroke="#087560" fill="#087560" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1408,336 L1469,336" stroke="#087560" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1469,336 L1454,329.1 L1454,342.9 Z" stroke="#087560" fill="#087560" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1706,424 L1706,478 L755,478 L755,537" stroke="#087560" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M755,537 L761.9,522 L748.1,522 Z" stroke="#087560" fill="#087560" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="55" y="540" width="1160" height="284" rx="14" fill="#fff" stroke="#77b9aa" stroke-width="2" stroke-dasharray="none"/>
+<rect x="77" y="548" width="212" height="266" rx="9" fill="#ddf4ec" stroke="#77b9aa" stroke-width="2" stroke-dasharray="none"/>
+<text x="183" y="590" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" fill="#087560" >(1, 0)</text>
+<path d="M97.5,732 L268.5,732 L268.5,675 L211.5,675 L211.5,618 L97.5,618 Z" stroke="#087560" fill="#d5eee9" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="183" y="785" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" fill="#172e45" >S1</text>
+<text x="408" y="590" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" fill="#087560" >(2, 0)</text>
+<path d="M322.5,732 L493.5,732 L493.5,656 L436.5,656 L436.5,618 L322.5,618 Z" stroke="#087560" fill="#d5eee9" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="408" y="785" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" fill="#172e45" >S2</text>
+<text x="633" y="590" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" fill="#087560" >(2, 1)</text>
+<path d="M547.5,732 L718.5,732 L718.5,675 L661.5,675 L661.5,618 L585.5,618 L585.5,656 L547.5,656 Z" stroke="#087560" fill="#d5eee9" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="633" y="785" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" fill="#172e45" >S3</text>
+<text x="858" y="590" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" fill="#087560" >(4, 0)</text>
+<path d="M772.5,732 L943.5,732 L943.5,618 L772.5,618 Z" stroke="#087560" fill="#d5eee9" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="858" y="785" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" fill="#172e45" >S4</text>
+<text x="1083" y="590" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" fill="#087560" >(4, 2)</text>
+<path d="M997.5,732 L1168.5,732 L1168.5,675 L1092.5,675 L1092.5,618 L997.5,618 Z" stroke="#087560" fill="#d5eee9" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1083" y="785" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" fill="#172e45" >S5</text>
+<text x="632" y="868" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#087560" >上行标注（步长，起始列），下行是全列代价符号</text>
+<g id="step-T.06-1285-575">
+<rect x="1285" y="575" width="300" height="222" rx="12" fill="#fff" stroke="#087560" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="1303" y="608" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#087560" >T.06</text>
+<text x="1435" y="636" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >全列统一评分</text>
+<text x="1435" y="677" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >首交距离误差</text>
+<text x="1435" y="712" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >过早截断罚项</text>
+<text x="1435" y="747" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >墙段数量罚项</text>
+</g>
+<g id="step-T.07-1655-575">
+<rect x="1655" y="575" width="287" height="222" rx="12" fill="#fff" stroke="#087560" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="1673" y="608" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#087560" >T.07</text>
+<text x="1798.5" y="636" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >取最低代价</text>
+<text x="1798.5" y="677" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >示意选中第 1 个</text>
+<text x="1798.5" y="712" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >输出 A0 初始轮廓</text>
+<text x="1798.5" y="747" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >全失败则无预测</text>
+</g>
+<path d="M1215,686 L1283,686" stroke="#087560" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1283,686 L1268,679.1 L1268,692.9 Z" stroke="#087560" fill="#087560" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1585,686 L1653,686" stroke="#087560" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1653,686 L1638,679.1 L1638,692.9 Z" stroke="#087560" fill="#087560" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M55,893 L1945,893" stroke="#e3eaf1" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="54" y="924" width="7" height="109" rx="0" fill="#087560" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="87" y="961" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="700" fill="#087560" >S = mean min(|h − d|, 1) + 0.25 mean clip(d − h − 0.10, 0, 1) + 0.0005 K</text>
+<text x="87" y="1019" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#172e45" >五种候选均为示意图。h 是候选轮廓上的首交距离，K 是边数。当前求解器始终给评分函数传全假检验掩码。</text>
+</svg>

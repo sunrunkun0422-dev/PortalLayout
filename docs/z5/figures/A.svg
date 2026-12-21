@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2000" height="1080" viewBox="0 0 2000 1080"><title>③  共享楼层主方向，保留每间房自己的墙位</title>
+<rect x="0" y="0" width="2000" height="1080" rx="0" fill="#fff" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="55" y="55" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#b05819" >PortalLayout    /    Z5      +      精修开关 ③</text>
+<text x="1945" y="55" text-anchor="end" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#4b6579" >06    /    08</text>
+<text x="52" y="125" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="700" fill="#172e45" >③  共享楼层主方向，保留每间房自己的墙位</text>
+<text x="55" y="182" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#314d63" >同一组内用各房间朝向估计共享主轴。每轮先固定这个参考方向，再让各房独立调整，避免强行共用一组墙坐标。</text>
+<path d="M55,207 L1945,207" stroke="#e3eaf1" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<g id="step-A.01-54-258">
+<rect x="54" y="258" width="324" height="177" rx="12" fill="#fff" stroke="#b05819" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="72" y="291" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#b05819" >A.01</text>
+<text x="216" y="316.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >组内有效房间</text>
+<text x="216" y="357.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >读取初始轮廓状态</text>
+<text x="216" y="392.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >每房仅贡献一个角度</text>
+</g>
+<path d="M599,247 L751,345 L599,443 L447,345 Z" stroke="#b05819" fill="#fcebdc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="599" y="336" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#172e45" >有效房间</text>
+<text x="599" y="372" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#172e45" >至少 2 间？</text>
+<path d="M378,345 L445,345" stroke="#b05819" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M445,345 L430,338.1 L430,351.9 Z" stroke="#b05819" fill="#b05819" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M751,345 L848,345" stroke="#b05819" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M848,345 L833,338.1 L833,351.9 Z" stroke="#b05819" fill="#b05819" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="802" y="326" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#b05819" >是</text>
+<g id="step-A.02-850-258">
+<rect x="850" y="258" width="285" height="177" rx="12" fill="#fff" stroke="#b05819" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="868" y="291" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#b05819" >A.02</text>
+<text x="992.5" y="316.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >四倍角映射</text>
+<text x="992.5" y="357.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >θᵣ → 4θᵣ</text>
+<text x="992.5" y="392.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >zᵣ = exp(4iθᵣ)</text>
+</g>
+<g id="step-A.02-1213-258">
+<rect x="1213" y="258" width="302" height="177" rx="12" fill="#fff" stroke="#b05819" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="1231" y="291" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#b05819" >A.02</text>
+<text x="1364" y="316.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >房间等权聚合</text>
+<text x="1364" y="357.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >z̄ = Σ zᵣ / R</text>
+<text x="1364" y="392.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >φ = arg(z̄) / 4</text>
+</g>
+<g id="step-A.03-1593-258">
+<rect x="1593" y="258" width="351" height="177" rx="12" fill="#fff" stroke="#b05819" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="1611" y="291" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#b05819" >A.03</text>
+<text x="1768.5" y="316.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >方向软约束</text>
+<text x="1768.5" y="357.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >每轮重估 φ</text>
+<text x="1768.5" y="392.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >仅更新角度对应项</text>
+</g>
+<path d="M1135,345 L1211,345" stroke="#b05819" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1211,345 L1196,338.1 L1196,351.9 Z" stroke="#b05819" fill="#b05819" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1515,345 L1591,345" stroke="#b05819" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1591,345 L1576,338.1 L1576,351.9 Z" stroke="#b05819" fill="#b05819" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M599,443 L599,529 L377,529" stroke="#4b6579" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M377,529 L392,535.9 L392,522.1 Z" stroke="#4b6579" fill="#4b6579" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="557" y="502" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#4b6579" >否</text>
+<rect x="54" y="478" width="321" height="100" rx="11" fill="#f3f6f9" stroke="#e3eaf1" stroke-width="2" stroke-dasharray="none"/>
+<text x="216" y="518" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#172e45" >关闭方向项</text>
+<text x="216" y="558" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#314d63" >继续其他项</text>
+<rect x="54" y="629" width="680" height="209" rx="12" fill="#fffaf3" stroke="#e5c4a5" stroke-width="2" stroke-dasharray="none"/>
+<text x="394" y="673" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#b05819" >方向等价示意</text>
+<circle cx="149" cy="739" r="40" fill="#fff" stroke="#edc69f" stroke-width="2"/>
+<path d="M104,739 L194,739" stroke="#e9d3ba" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M149,739 L184.7316614590876,734.6127036374147" stroke="#b05819" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M184.7316614590876,734.6127036374147 L169.00257071497228,729.5921753421668 L170.68436765396328,743.289312234817 Z" stroke="#b05819" fill="#b05819" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="149" y="816" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#172e45" >7°</text>
+<circle cx="309" cy="739" r="40" fill="#fff" stroke="#edc69f" stroke-width="2"/>
+<path d="M264,739 L354,739" stroke="#e9d3ba" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M309,739 L304.6127036374147,703.2683385409124" stroke="#b05819" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M304.6127036374147,703.2683385409124 L299.59217534216674,718.9974292850278 L313.28931223481703,717.3156323460368 Z" stroke="#b05819" fill="#b05819" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="309" y="816" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#172e45" >97°</text>
+<circle cx="469" cy="739" r="40" fill="#fff" stroke="#edc69f" stroke-width="2"/>
+<path d="M424,739 L514,739" stroke="#e9d3ba" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M469,739 L433.2683385409124,743.3872963625853" stroke="#b05819" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M433.2683385409124,743.3872963625853 L448.99742928502775,748.4078246578332 L447.3156323460367,734.710687765183 Z" stroke="#b05819" fill="#b05819" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="469" y="816" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#172e45" >187°</text>
+<circle cx="629" cy="739" r="40" fill="#fff" stroke="#edc69f" stroke-width="2"/>
+<path d="M584,739 L674,739" stroke="#e9d3ba" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M629,739 L633.3872963625853,774.7316614590876" stroke="#b05819" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M633.3872963625853,774.7316614590876 L638.4078246578332,759.0025707149722 L624.710687765183,760.6843676539632 Z" stroke="#b05819" fill="#b05819" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="629" y="816" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#172e45" >277°</text>
+<path d="M734,731 L844,731" stroke="#b05819" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M844,731 L829,724.1 L829,737.9 Z" stroke="#b05819" fill="#b05819" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="846" y="628" width="355" height="211" rx="11" fill="#fcebdc" stroke="#d5915f" stroke-width="2" stroke-dasharray="none"/>
+<text x="1023" y="682" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#b05819" >4θ 对 360° 取余</text>
+<text x="1023" y="743" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#172e45" >四个方向都得到 28°</text>
+<text x="1023" y="799" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#172e45" >主轴 φ = 7°</text>
+<path d="M1767,435 L1767,529" stroke="#b05819" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1767,529 L1773.9,514 L1760.1,514 Z" stroke="#b05819" fill="#b05819" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<g id="step-A.03-1280-531">
+<rect x="1280" y="531" width="663" height="308" rx="12" fill="#fff" stroke="#b05819" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="1298" y="564" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#b05819" >A.03</text>
+<text x="1611.5" y="595" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >单房局部方程的角度分量</text>
+<text x="1611.5" y="636" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >a = 2(θᵣ − φ)</text>
+<text x="1611.5" y="671" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >ΔHθθ = 16 λₐ cos²(a)</text>
+<text x="1611.5" y="706" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >Δgθ = 4 λₐ sin(2a)</text>
+<text x="1611.5" y="741" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >各房保留独立的角度与墙位</text>
+<text x="1611.5" y="776" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >未增加共墙、无重叠或门口对齐条件</text>
+</g>
+<path d="M55,893 L1945,893" stroke="#e3eaf1" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="54" y="924" width="7" height="109" rx="0" fill="#b05819" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="87" y="961" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="700" fill="#b05819" >Eₐ = 1 − cos[4(θᵣ − φ)]    ·    λₐ = 0.03    ·    A4 关闭，A7 按组启用</text>
+<text x="87" y="1019" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#172e45" >A7 相对 A4 仅高 0.00137 个百分点，95% 区间 [−0.00148, +0.00411]。四图 362 房中，136 房所在组仅有一间有效房。</text>
+</svg>

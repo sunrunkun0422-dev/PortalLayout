@@ -1,0 +1,54 @@
+{
+  "choices": {
+    "1": {
+      "stats": {
+        "base": {
+          "iou2d": 0.8346571170438559,
+          "weak_wall_recall": 0.7546636095463634,
+          "false_extension": 0.3316478154584895,
+          "retention": 0.8943242665353449,
+          "extreme": 0.0029875563290843337,
+          "external": 0.023354745571328106,
+          "missing": 0
+        },
+        "adaptive": {
+          "iou2d": 0.8364173366687726,
+          "weak_wall_recall": 0.7678821340567635,
+          "false_extension": 0.30593556474623873,
+          "retention": 0.8859463756339101,
+          "extreme": 0.002908404279495896,
+          "external": 0.021134594594111482,
+          "missing": 0
+        }
+      },
+      "protected": true,
+      "improved": true
+    },
+    "2": {
+      "stats": {
+        "base": {
+          "iou2d": 0.8346571170438559,
+          "weak_wall_recall": 0.7546636095463634,
+          "false_extension": 0.3316478154584895,
+          "retention": 0.8943242665353449,
+          "extreme": 0.0029875563290843337,
+          "external": 0.023354745571328106,
+          "missing": 0
+        },
+        "adaptive": {
+          "iou2d": 0.8336579469430546,
+          "weak_wall_recall": 0.7544825297678422,
+          "false_extension": 0.31544411175478576,
+          "retention": 0.8937835755614856,
+          "extreme": 0.002981471827526701,
+          "external": 0.023329597737944904,
+          "missing": 0
+        }
+      },
+      "protected": true,
+      "improved": true
+    }
+  },
+  "minimum": 1,
+  "training_allowed": true
+}

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2000" height="1080" viewBox="0 0 2000 1080"><title>五项监督如何训练 Z5？</title>
+<rect x="0" y="0" width="2000" height="1080" rx="0" fill="#fff" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="55" y="55" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#91498b" >PortalLayout    /    Z5      +      训练监督</text>
+<text x="1945" y="55" text-anchor="end" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#4b6579" >08    /    08</text>
+<text x="52" y="125" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="700" fill="#172e45" >五项监督如何训练 Z5？</text>
+<text x="55" y="182" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#314d63" >真值只用于训练标签和离线评价。穿越监督与终止监督共用特征。三态软预测会回注网络，穿越输出不传给轮廓求解器。</text>
+<path d="M55,207 L1945,207" stroke="#e3eaf1" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="52" y="247" width="385" height="96" rx="9" fill="#fbf6fb" stroke="#cd9bc7" stroke-width="2" stroke-dasharray="none"/>
+<text x="245" y="304" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#172e45" >有效 GT 墙距 y</text>
+<path d="M437,295 L492,295" stroke="#91498b" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M492,295 L477,288.1 L477,301.9 Z" stroke="#91498b" fill="#91498b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="495" y="247" width="499" height="96" rx="10" fill="#fff" stroke="#91498b" stroke-width="2" stroke-dasharray="none"/>
+<text x="744" y="286" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#91498b" >L.01   距离回归</text>
+<text x="744" y="325" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#314d63" >Smooth L1(d − y)</text>
+<path d="M994,295 L1114,295" stroke="#91498b" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1114,295 L1099,288.1 L1099,301.9 Z" stroke="#91498b" fill="#91498b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1055" y="279" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#91498b" >× 1.0</text>
+<circle cx="1114" cy="295" r="4" fill="#91498b" stroke="none" stroke-width="2"/>
+<rect x="52" y="376" width="385" height="96" rx="9" fill="#fbf6fb" stroke="#cd9bc7" stroke-width="2" stroke-dasharray="none"/>
+<text x="245" y="433" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#172e45" >两侧可见的 GT 端点</text>
+<path d="M437,424 L492,424" stroke="#91498b" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M492,424 L477,417.1 L477,430.9 Z" stroke="#91498b" fill="#91498b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="495" y="376" width="499" height="96" rx="10" fill="#fff" stroke="#91498b" stroke-width="2" stroke-dasharray="none"/>
+<text x="744" y="415" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#91498b" >L.02   跨视图一致性</text>
+<text x="744" y="454" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#314d63" >邻机重投影误差</text>
+<path d="M994,424 L1114,424" stroke="#91498b" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1114,424 L1099,417.1 L1099,430.9 Z" stroke="#91498b" fill="#91498b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1055" y="408" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#91498b" >× 0.2</text>
+<circle cx="1114" cy="424" r="4" fill="#91498b" stroke="none" stroke-width="2"/>
+<rect x="52" y="505" width="385" height="96" rx="9" fill="#fbf6fb" stroke="#cd9bc7" stroke-width="2" stroke-dasharray="none"/>
+<text x="245" y="562" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#172e45" >GT 所在相邻距离格</text>
+<path d="M437,553 L492,553" stroke="#91498b" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M492,553 L477,546.1 L477,559.9 Z" stroke="#91498b" fill="#91498b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="495" y="505" width="499" height="96" rx="10" fill="#fff" stroke="#91498b" stroke-width="2" stroke-dasharray="none"/>
+<text x="744" y="544" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#91498b" >L.03   首次终止</text>
+<text x="744" y="583" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#314d63" >80 格软标签 NLL</text>
+<path d="M994,553 L1114,553" stroke="#91498b" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1114,553 L1099,546.1 L1099,559.9 Z" stroke="#91498b" fill="#91498b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1055" y="537" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#91498b" >× 0.2</text>
+<circle cx="1114" cy="553" r="4" fill="#91498b" stroke="none" stroke-width="2"/>
+<rect x="52" y="634" width="385" height="96" rx="9" fill="#fbf6fb" stroke="#cd9bc7" stroke-width="2" stroke-dasharray="none"/>
+<text x="245" y="691" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#172e45" >候选点距与邻机 GT 差值</text>
+<path d="M437,682 L492,682" stroke="#91498b" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M492,682 L477,675.1 L477,688.9 Z" stroke="#91498b" fill="#91498b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="495" y="634" width="499" height="96" rx="10" fill="#fff" stroke="#91498b" stroke-width="2" stroke-dasharray="none"/>
+<text x="744" y="673" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#91498b" >L.04   邻机三态</text>
+<text x="744" y="712" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#314d63" >三分类交叉熵</text>
+<path d="M994,682 L1114,682" stroke="#91498b" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1114,682 L1099,675.1 L1099,688.9 Z" stroke="#91498b" fill="#91498b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1055" y="666" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#91498b" >× 0.1</text>
+<circle cx="1114" cy="682" r="4" fill="#91498b" stroke="none" stroke-width="2"/>
+<rect x="52" y="763" width="385" height="96" rx="9" fill="#fbf6fb" stroke="#cd9bc7" stroke-width="2" stroke-dasharray="none"/>
+<text x="245" y="820" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#172e45" >首个匹配通口或无穿越</text>
+<path d="M437,811 L492,811" stroke="#91498b" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M492,811 L477,804.1 L477,817.9 Z" stroke="#91498b" fill="#91498b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="495" y="763" width="499" height="96" rx="10" fill="#fff" stroke="#91498b" stroke-width="2" stroke-dasharray="none"/>
+<text x="744" y="802" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#91498b" >L.05   首次穿越</text>
+<text x="744" y="841" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#314d63" >79 格软 NLL 或无穿越 NLL</text>
+<path d="M994,811 L1114,811" stroke="#91498b" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1114,811 L1099,804.1 L1099,817.9 Z" stroke="#91498b" fill="#91498b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1055" y="795" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#91498b" >× 0.1</text>
+<circle cx="1114" cy="811" r="4" fill="#91498b" stroke="none" stroke-width="2"/>
+<path d="M1114,295 L1114,811" stroke="#91498b" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<g id="step-L.06-1205-381">
+<rect x="1205" y="381" width="310" height="332" rx="12" fill="#fff7fc" stroke="#91498b" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="1223" y="414" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#91498b" >L.06</text>
+<text x="1360" y="437" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >每项独立聚合</text>
+<text x="1360" y="478" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >有效列平均</text>
+<text x="1360" y="513" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >↓</text>
+<text x="1360" y="548" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >有效机位平均</text>
+<text x="1360" y="583" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >↓</text>
+<text x="1360" y="618" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >有效房间平均</text>
+<text x="1360" y="653" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >再按对应系数求和</text>
+</g>
+<path d="M1114,553 L1203,553" stroke="#91498b" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1203,553 L1188,546.1 L1188,559.9 Z" stroke="#91498b" fill="#91498b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<g id="step-L.06-1605-381">
+<rect x="1605" y="381" width="335" height="332" rx="12" fill="#fff" stroke="#91498b" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="1623" y="414" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#91498b" >L.06</text>
+<text x="1772.5" y="457" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >反向传播</text>
+<text x="1772.5" y="498" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >微批累积</text>
+<text x="1772.5" y="533" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >还原梯度尺度</text>
+<text x="1772.5" y="568" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >梯度范数裁剪到 1</text>
+<text x="1772.5" y="603" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >AdamW 更新 Z5</text>
+<text x="1772.5" y="638" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >冻结图像前端</text>
+</g>
+<path d="M1515,553 L1603,553" stroke="#91498b" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1603,553 L1588,546.1 L1588,559.9 Z" stroke="#91498b" fill="#91498b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1566" y="781" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#314d63" >候选打分与五轮精修均无反向传播</text>
+<path d="M55,893 L1945,893" stroke="#e3eaf1" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="54" y="924" width="7" height="109" rx="0" fill="#91498b" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="87" y="961" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="700" fill="#91498b" >L = Ld + 0.2 Lcons + 0.2 Lstop + 0.1 Lstate + 0.1 Lcross</text>
+<text x="87" y="1019" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#172e45" >没有强化学习奖励。训练优化上述损失，选型按双图与四图的一次拟合 IoU 等权评分，推理只读图像观测与已知几何信息。</text>
+</svg>

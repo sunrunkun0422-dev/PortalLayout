@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2000" height="1080" viewBox="0 0 2000 1080"><title>把三个约束写入同一个更新方程</title>
+<rect x="0" y="0" width="2000" height="1080" rx="0" fill="#fff" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="55" y="55" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#28465e" >PortalLayout    /    Z5      +      联合更新</text>
+<text x="1945" y="55" text-anchor="end" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#4b6579" >07    /    08</text>
+<text x="52" y="125" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="700" fill="#172e45" >把三个约束写入同一个更新方程</text>
+<text x="55" y="182" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="400" fill="#314d63" >各实验从相同的 A0 轮廓出发。五轮中只更新房间朝向和每条墙的法向位置。相机位姿、房高、边数和相邻关系固定。</text>
+<path d="M55,207 L1945,207" stroke="#e3eaf1" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<g id="step-D-55-243">
+<rect x="55" y="243" width="328" height="158" rx="12" fill="#e4efff" stroke="#1360a8" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="73" y="276" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#1360a8" >D</text>
+<text x="219" y="298" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >墙距项</text>
+<text x="219" y="339" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >完整分布或鲁棒点</text>
+<text x="219" y="374" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >每轮重新求首交</text>
+</g>
+<g id="step-E-55-467">
+<rect x="55" y="467" width="328" height="158" rx="12" fill="#ddf4ec" stroke="#007861" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="73" y="500" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#007861" >E</text>
+<text x="219" y="522" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >边缘项</text>
+<text x="219" y="563" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >可见时加入</text>
+<text x="219" y="598" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >权重 0.10</text>
+</g>
+<g id="step-A-55-693">
+<rect x="55" y="693" width="328" height="158" rx="12" fill="#fcebdc" stroke="#b05819" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="73" y="726" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#b05819" >A</text>
+<text x="219" y="748" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >方向项</text>
+<text x="219" y="789" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >多房软轴可用时</text>
+<text x="219" y="824" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >权重 0.03</text>
+</g>
+<path d="M383,323 L473,323 L473,516" stroke="#1360a8" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M473,516 L479.9,501 L466.1,501 Z" stroke="#1360a8" fill="#1360a8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M383,546 L442,546" stroke="#007861" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M442,546 L427,539.1 L427,552.9 Z" stroke="#007861" fill="#007861" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M383,772 L473,772 L473,576" stroke="#b05819" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M473,576 L466.1,591 L479.9,591 Z" stroke="#b05819" fill="#b05819" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="473" cy="546" r="27" fill="#28465e" stroke="#fff" stroke-width="1.8"/>
+<text x="473" y="555.52" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#fff" >Σ</text>
+<g id="step-U.01-565-427">
+<rect x="565" y="427" width="353" height="237" rx="12" fill="#fff" stroke="#28465e" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="583" y="460" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#28465e" >U.01</text>
+<text x="741.5" y="495.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >组装 H 与 g</text>
+<text x="741.5" y="536.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >叠加三个局部系统</text>
+<text x="741.5" y="571.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >加入起点正则</text>
+<text x="741.5" y="606.5" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >对角线乘 1.01</text>
+</g>
+<path d="M501,546 L563,546" stroke="#28465e" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M563,546 L548,539.1 L548,552.9 Z" stroke="#28465e" fill="#28465e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<g id="step-U.02-1014-432">
+<rect x="1014" y="432" width="325" height="220" rx="12" fill="#fff" stroke="#28465e" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="1032" y="465" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#28465e" >U.02</text>
+<text x="1176.5" y="492" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#172e45" >独立求解每个房间</text>
+<text x="1176.5" y="533" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >H Δx = −g</text>
+<text x="1176.5" y="568" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >α = 1, 1/2, 1/4, 1/8</text>
+<text x="1176.5" y="603" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#314d63" >x′ = x + αΔx</text>
+</g>
+<path d="M918,546 L1012,546" stroke="#28465e" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1012,546 L997,539.1 L997,552.9 Z" stroke="#28465e" fill="#28465e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1552,423 L1711,546 L1552,669 L1393,546 Z" stroke="#4b6579" fill="#edf2f7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1552" y="510" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#172e45" >几何有效？</text>
+<text x="1552" y="552" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#314d63" >面积 > 0.01 m²</text>
+<text x="1552" y="590" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#314d63" >覆盖全部机位</text>
+<path d="M1339,546 L1391,546" stroke="#28465e" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1391,546 L1376,539.1 L1376,552.9 Z" stroke="#28465e" fill="#28465e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1552,669 L1552,771 L1177,771 L1177,654" stroke="#4b6579" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1177,654 L1170.1,669 L1183.9,669 Z" stroke="#4b6579" fill="#4b6579" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1364" y="815" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#4b6579" >否，减小步长。全部失败则保持 x。</text>
+<path d="M1552,423 L1552,346 L742,346 L742,425" stroke="#087560" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M742,425 L748.9,410 L735.1,410 Z" stroke="#087560" fill="#087560" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1147" y="324" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#087560" >接受首个可行步长，下一轮重算各项，合计 5 轮</text>
+<path d="M1711,546 L1762,546" stroke="#28465e" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M1762,546 L1747,539.1 L1747,552.9 Z" stroke="#28465e" fill="#28465e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1738" y="523" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#28465e" >结束</text>
+<rect x="1764" y="399" width="184" height="291" rx="11" fill="#fff" stroke="#77b9aa" stroke-width="2" stroke-dasharray="none"/>
+<text x="1856" y="448" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#087560" >U.03 输出</text>
+<path d="M1786,603.17 L1926,603.17 L1926,556.5 L1879.33,556.5 L1879.33,509.83 L1786,509.83 Z" stroke="#087560" fill="#ddf4ec" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1856" y="663" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#314d63" >还原坐标</text>
+<path d="M55,893 L1945,893" stroke="#e3eaf1" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="54" y="924" width="7" height="109" rx="0" fill="#28465e" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="87" y="961" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="700" fill="#28465e" >E = Eᴅ + 0.10 Eₑ + λₐ Eₐ + ½ ‖R(x − x₀)‖²    ·    R = diag(0.10, 0.15, …)</text>
+<text x="87" y="1019" text-anchor="start" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#172e45" >回退只检查几何可行性，不能保证每轮 IoU 上升。A4 相比 A0 平均提高 0.3775 点。输出轮廓为示意图。</text>
+</svg>

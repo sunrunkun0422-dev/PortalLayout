@@ -198,6 +198,29 @@ class CrossSceneEngineeringTest(unittest.TestCase):
         )
         self.assertIn("selectorProbability", result.candidates[0].metrics)
 
+    def test_selector_ties_preserve_geometric_order_and_confidence_in_json(self):
+        layout = make_layout([[-3, -2], [1, -2], [3, -1], [3, 2], [1, 3], [-3, 1]])
+        config = CrossScenePipelineConfig(top_k=24, use_passability=False)
+        original = CrossScenePipeline(config).run(layout, layout).candidates
+        self.assertEqual(len(original), 24)
+        probabilities = torch.softmax(torch.arange(24).remainder(2).float(), dim=0)
+        selector = FixedSelector()
+        with patch.object(selector, "forward", return_value={"selector_probability": probabilities}):
+            result = CrossScenePipeline(config, selector=selector).run(layout, layout)
+
+        exported = result.candidates_json()["candidates"]
+        self.assertEqual(len(exported), 24)
+        expected_order = list(range(1, 24, 2)) + list(range(0, 24, 2))
+        for rank, index in enumerate(expected_order, start=1):
+            prior = original[index]
+            row = exported[rank - 1]
+            self.assertEqual((row["wallA"], row["wallB"]), (prior.wall_a, prior.wall_b))
+            self.assertEqual(row["rank"], rank)
+            self.assertEqual(row["confidence"], probabilities[index].item())
+            self.assertEqual(row["metrics"]["selectorProbability"], row["confidence"])
+            self.assertEqual(row["metrics"]["pre_selector_confidence"], prior.confidence)
+        self.assertEqual(result.best_joint_layout["selection"]["metrics"], exported[0]["metrics"])
+
     def test_pair_dataset_batches_manifest_records(self):
         with TemporaryDirectory() as directory:
             image_a = f"{directory}/a.png"

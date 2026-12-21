@@ -113,12 +113,13 @@ class CrossScenePipeline:
         with torch.no_grad():
             selector_output = self.selector(metrics)
         probabilities = selector_output["selector_probability"].detach().cpu().numpy()
-        order = np.argsort(-probabilities)
+        order = np.argsort(-probabilities, kind="stable")
 
         reranked = []
         for rank, index in enumerate(order.tolist(), start=1):
             candidate = candidates[index]
             updated_metrics = dict(candidate.metrics)
+            updated_metrics["pre_selector_confidence"] = candidate.confidence
             updated_metrics["selectorProbability"] = float(probabilities[index])
             reranked.append(replace(
                 candidate,

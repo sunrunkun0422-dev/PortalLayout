@@ -1,0 +1,13 @@
+{
+  "height_m": 1.436695260877617,
+  "direction": "T_A_from_B",
+  "unit": "m",
+  "rotation_deg": 10,
+  "translation_m": 0.5,
+  "bootstrap_seed": 123,
+  "bootstrap_draws": 2000,
+  "gst_thresholds": [
+    null,
+    0.1
+  ]
+}

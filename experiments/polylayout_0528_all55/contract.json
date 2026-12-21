@@ -1,0 +1,24 @@
+{
+  "config": "52d1851b409c56dd4f75d152a08ec7ba3b82fe71c0bf10cb8c5a2f1b5b56afff",
+  "weights": "1852608e66c0b28b5de42b2612a2f824c405ebcb37e0c1dace1a4695438c44dd",
+  "deeplsd_weights": "56e9bae263977caa289ae49802987a67d4f00f376ae7e542176c8ae0a6cc2083",
+  "poly_commit": "e4220b702fa01181802f001a28fb7ff8631fd0da",
+  "mvrl_commit": "cb45ace442b6f988216f9607a67f7ab2b8608968",
+  "deeplsd_commit": "f7d9d6258c0cd25d4f6eea882853565403d289be",
+  "omnicv_commit": "5ca430df2beb057607b11a91f292ce7293f11e03",
+  "torch": "2.4.1+cu118",
+  "yaw_order": [
+    0,
+    180,
+    270,
+    90
+  ],
+  "model": "polylayout_scannetpp_fine_tuned",
+  "loader": "21ae7f1b79ec5053447ac16ed708bd7ea95b920a2a707b5d43701e6de3dce2af",
+  "sampler_source_sha256": "72d12bd2955c5e3b791a3f99bf04d9a4efd52b311e4053a25a6c48ac319a1c5d",
+  "gpu": "NVIDIA GeForce RTX 4060 Ti",
+  "dinov2": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "contract": "f7281e794b4bb9f75bde4c2b4d9be291ce81ddf0cb2f69910862fb94a1391485",
+  "dtype": "FP32",
+  "portal_commit": "8f9aa1a0f2aaf69430ac59e936fe99859d5b1fe2"
+}
